@@ -8,16 +8,15 @@
 <title>No Black Boxes — Understand Technology. Build It.</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="No Black Boxes teaches you how modern technology really works — from atoms to AI — by building it. Courses for students, adults, and researchers worldwide.">
+<meta name="description" content="No Black Boxes sends you the parts to build a robot that sees, hears and thinks, and teaches you how every part works. Kits and courses for students, adults and researchers worldwide.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/">
 
 <!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/">
 <meta property="og:title" content="No Black Boxes — Understand Technology. Build It.">
-<meta property="og:description" content="No Black Boxes teaches you how modern technology really works — from atoms to AI — by building it. Courses for students, adults, and researchers worldwide.">
+<meta property="og:description" content="No Black Boxes sends you the parts to build a robot that sees, hears and thinks, and teaches you how every part works. Kits and courses for students, adults and researchers worldwide.">
 <meta property="og:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
@@ -26,482 +25,263 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://www.noblackboxes.org/">
 <meta name="twitter:title" content="No Black Boxes — Understand Technology. Build It.">
-<meta name="twitter:description" content="No Black Boxes teaches you how modern technology really works — from atoms to AI — by building it. Courses for students, adults, and researchers worldwide.">
+<meta name="twitter:description" content="No Black Boxes sends you the parts to build a robot that sees, hears and thinks, and teaches you how every part works. Kits and courses for students, adults and researchers worldwide.">
 <meta name="twitter:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
 
-{% include head.html %}
+{% include head-new.html %}
 
 <!-- Styles used only on this page -->
-<style>
-/* SHARED */
-.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;font-weight:500}
-.eyebrow::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
-
-.lead{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:600px;margin-top:1.25rem}
-
-/* HERO */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:64px;overflow:hidden}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 4rem;z-index:2}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-
-h1{font-family:var(--font-serif);font-size:clamp(3rem,5vw,5.5rem);font-weight:900;line-height:1.02;margin-bottom:1.5rem}
-
-.hero-sub{font-size:1.1rem;color:var(--text-2);line-height:1.85;max-width:460px;margin-bottom:2.5rem}
-.hero-cta{display:flex;gap:1rem;align-items:center;margin-bottom:3.5rem}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border);padding-top:2rem}
-.hero-stat-num{font-family:var(--font-serif);font-size:2.2rem;font-weight:900;color:var(--gold);line-height:1}
-.hero-stat-num sup{font-size:1rem}
-.hero-stat-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-top:.25rem}
-.hero-right{border-left:1px solid var(--border);background:var(--bg-2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.hero-robot-img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.9}
-
-/* TRUST STRIP */
-.trust-strip{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 0 1.25rem;overflow:hidden}
-.trust-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;display:block;margin-bottom:1.25rem}
-.trust-track{overflow:hidden;width:100%}
-.trust-logos{display:flex;align-items:center;gap:4rem;flex-shrink:0;width:max-content;animation:marquee 30s linear infinite}
-.trust-logo{height:28px;opacity:1;transition:opacity .2s;flex-shrink:0}
-.trust-logo:hover{opacity:.7}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-/* FORK */
-.fork-section{padding:5rem 0;border-bottom:1px solid var(--border)}
-.fork-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.fork-header{text-align:center;margin-bottom:3rem}
-.fork-cards{display:grid;grid-template-columns:1fr auto 1fr;gap:0;border:1px solid var(--border);align-items:stretch}
-.fork-or{display:flex;align-items:center;justify-content:center;padding:0 1.5rem;background:var(--bg-2);border-left:1px solid var(--border);border-right:1px solid var(--border)}
-.fork-or span{font-family:var(--font-mono);font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2);font-weight:500}
-.fork-card{background:var(--bg-card);padding:2rem 3.5rem;display:grid;grid-template-rows:auto 1fr auto;gap:1.5rem;position:relative;overflow:hidden}
-.fork-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
-.fork-card:first-child::before{background:#6ba8c4}
-.fork-card:last-child::before{background:#c86828}
-.fork-card-tag{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
-.fork-card:first-child .fork-card-tag{color:#6ba8c4}
-.fork-card:last-child .fork-card-tag{color:#c86828}
-.fork-card-title{font-family:var(--font-serif);font-size:2rem;font-weight:700;color:var(--text);line-height:1.1;margin-top:.75rem}
-.fork-card-title em{font-style:italic}
-.fork-card:first-child .fork-card-title em{color:#6ba8c4}
-.fork-card:last-child .fork-card-title em{color:#c86828}
-.fork-card-desc{font-size:.95rem;color:var(--text-2);line-height:1.85;margin-top:.75rem}
-.fork-card-details{display:flex;flex-direction:column;gap:.4rem;padding:1.25rem;background:var(--bg-2);border:1px solid var(--border)}
-.fork-card-detail{font-size:.85rem;color:var(--text-2);display:flex;align-items:center;gap:.5rem}
-.fork-card:first-child .fork-card-detail::before{content:'→';color:#6ba8c4;font-family:var(--font-mono);font-size:.7rem;flex-shrink:0}
-.fork-card:last-child .fork-card-detail::before{content:'→';color:#c86828;font-family:var(--font-mono);font-size:.7rem;flex-shrink:0}
-.fork-card-bottom{display:flex;flex-direction:column;gap:1.5rem}
-.fork-card-cta{display:flex;gap:1rem;flex-wrap:wrap}
-
-/* HOW IT WORKS */
-.how-section{padding:3rem 0 5rem;background:var(--bg-2);border-bottom:1px solid var(--border)}
-.how-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.how-header{text-align:center;margin-bottom:2rem}
-.how-header h2{max-width:500px;margin:0 auto}
-.how-steps{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:1px;background:var(--border);border:1px solid var(--border)}
-.how-step{background:var(--bg-card);padding:2rem 2.5rem;position:relative;overflow:hidden}
-.how-step-bg-num{font-family:var(--font-serif);font-size:8rem;font-weight:900;color:var(--gold);opacity:.05;position:absolute;top:-1rem;right:1rem;line-height:1;pointer-events:none}
-.how-step-num{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block;font-weight:500}
-.how-step-title{font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.2}
-.how-step-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
-.how-step-list li{font-size:.85rem;color:var(--text-2);display:flex;align-items:flex-start;gap:.5rem;line-height:1.5}
-.how-step-list li::before{content:'→';color:var(--gold);font-family:var(--font-mono);font-size:.7rem;margin-top:.15rem;flex-shrink:0}
-
-/* MISSION SPLIT */
-.mission-section{padding:5rem 0;border-bottom:1px solid var(--border)}
-.mission-inner{display:grid;grid-template-columns:1fr 1fr;max-width:none}
-.mission-left{min-height:320px;background:var(--bg-2);border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.mission-img-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3rem;text-align:center}
-.mission-img-text{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);border:1px dashed var(--border-2);padding:1rem 1.5rem;line-height:1.8;max-width:280px}
-.mission-right{padding:3rem 5rem;display:flex;flex-direction:column;justify-content:center}
-.mission-title{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;line-height:1.15;margin-bottom:1.5rem;color:var(--text)}
-.mission-title em{font-style:italic;color:var(--gold)}
-.mission-body{font-size:.95rem;color:var(--text-2);line-height:1.85;margin-bottom:2rem}
-
-/* TESTIMONIALS */
-.testimonials-section{padding:3rem 0;border-bottom:1px solid var(--border)}
-.testimonials-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.testimonials-header{text-align:center;margin-bottom:2rem}
-.testimonials-carousel{position:relative;overflow:hidden;border:1px solid var(--border)}
-.testimonials-track{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);transition:opacity .6s ease}
-.testimonials-track.fade{opacity:0}
-.testimonial{background:var(--bg-card);padding:2.5rem;position:relative}
-.testimonial-quote-mark{font-family:var(--font-serif);font-size:4rem;color:var(--gold);opacity:.2;line-height:.5;margin-bottom:1rem;display:block}
-.testimonial-source{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:block;font-weight:500}
-.testimonial-text{font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--text-2);line-height:1.75;margin-bottom:1.25rem}
-.testimonial-stars{color:var(--gold);font-size:.85rem;letter-spacing:.2em}
-.testimonials-dots{display:flex;justify-content:center;gap:.5rem;margin-top:1.5rem}
-.testimonials-dot{width:6px;height:6px;border-radius:50%;background:var(--border-2);border:none;cursor:pointer;padding:0;transition:background .3s}
-.testimonials-dot.active{background:var(--gold)}
-
-/* NEWSLETTER */
-.newsletter-section{padding:5rem 2rem;background:var(--bg-2);border-top:1px solid var(--border);text-align:center}
-.newsletter-inner{max-width:700px;margin:0 auto}
-.newsletter-inner h2{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:var(--text);margin-bottom:2rem;line-height:1.2}
-.newsletter-inner h2 em{font-style:italic;color:var(--gold)}
-.newsletter-form{display:flex;gap:.5rem;max-width:600px;margin:0 auto}
-.newsletter-input{flex:1;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.9rem 1.25rem;outline:none;transition:border-color .2s}
-.newsletter-input::placeholder{color:var(--text-3)}
-.newsletter-input:focus{border-color:var(--gold)}
-.newsletter-btn{background:var(--gold);color:var(--bg);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.9rem 1.75rem;cursor:pointer;font-weight:500;white-space:nowrap;transition:opacity .2s}
-.newsletter-btn:hover{opacity:.85}
-
-/* CTA */
-.cta-section{padding:5rem 0;text-align:center}
-.cta-inner{max-width:700px;margin:0 auto;padding:0 2rem}
-.cta-section h2{font-size:clamp(2.2rem,4vw,3.8rem);margin-top:.5rem}
-.cta-body{font-size:1.05rem;color:var(--text-2);margin:1.5rem auto 2.5rem;line-height:1.85}
-.cta-acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;margin-top:2.5rem}
-.cta-fine{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--text-3);line-height:2.2}
-.cta-fine span{margin:0 .6rem}
-
-/* FOOTER */
-
-@media(max-width:960px){
-  /* HERO */
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-left{padding:5rem 1.5rem 3rem}
-  .hero-right{display:block!important;height:280px;border-left:none;border-top:1px solid var(--border)}
-
-  /* FORK */
-  .fork-inner{padding:0 1.5rem}
-  .fork-cards{grid-template-columns:1fr}
-  .fork-or{display:none}
-  .fork-card{padding:2rem 1.5rem}
-
-  /* HOW IT WORKS */
-  .how-inner{padding:0 1.5rem}
-  .how-steps{grid-template-columns:1fr}
-  .how-step[style*="grid-column"]{grid-column:1!important;grid-template-columns:1fr!important;gap:2rem!important}
-
-  /* MISSION */
-  .mission-inner{grid-template-columns:1fr}
-  .mission-left{display:block;min-height:240px}
-  .mission-right{padding:2.5rem 1.5rem}
-
-  /* TESTIMONIALS */
-  .testimonials-inner{padding:0 1.5rem}
-  .testimonials-track{grid-template-columns:1fr}
-
-  /* NEWSLETTER */
-  .newsletter-form{flex-direction:column}
-  .newsletter-input{width:100%}
-  .newsletter-btn{width:100%}
-
-  }
-
-/* MOBILE NAV */
-
-@media(max-width:960px){
-
-  .hero-stats{gap:0 3rem}
-
-}
-</style>
+<link rel="stylesheet" href="/assets/css/home.css">
 </head>
 <body>
 
-{% include nav.html %}
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">No Black Boxes</div>
-    <h1>Don't just use<br>technology.<br><em>Understand it.</em></h1>
-    <p class="hero-sub">From atoms to AI, understand how modern technology really works, by building it. The technical foundation that opens doors to industry, research, and AI careers.</p>
-    <div class="hero-cta">
-      <a href="/#learn" class="btn btn-primary">Start learning ↓</a>
-    </div>
-    <div class="hero-stats">
-      <div>
-        <div class="hero-stat-num">2000<sup>+</sup></div>
-        <div class="hero-stat-label">Students reached</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">60<sup>+</sup></div>
-        <div class="hero-stat-label">Countries</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">15<sup>+</sup></div>
-        <div class="hero-stat-label">Years of research</div>
+<!-- ============ 1. HERO ============ -->
+<section class="hero wall" id="top">
+  {% include nav-new.html %}
+  <div class="heroin">
+    <div class="herotext">
+      <h1>Don't just use technology. <mark>Understand it.</mark></h1>
+      <p>We send you the parts. You build a robot that sees, hears and thinks, then create your own project and get noticed.</p>
+      <div class="cta herocta">
+        <a class="buy" href="/order-kit/">Order the kit</a>
+        <!-- jumps down to the "How to start" section -->
+        <a class="ghost" href="#ways">Apply for a course</a>
       </div>
     </div>
-  </div>
-  
-<div class="hero-right">
-  <img src="image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp" alt="Students building NB3 robot" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover">
-</div>
-
-  
-</section>
-
-<!-- TRUST STRIP -->
-<div class="trust-strip">
-  <span class="trust-label">Trusted by:</span>
-  <div class="trust-track">
-    <div class="trust-logos">
-      <img class="trust-logo" src="image/SWC_Logo.png" alt="Sainsbury Wellcome Centre" style="filter:brightness(0) invert(1)">
-      <img class="trust-logo" src="image/LAIC-Logo.png" alt="London AI Campus" >
-      <img class="trust-logo" src="image/CNP_logo.png" alt="Champalimaud Foundation">
-      <!-- <img class="trust-logo" src="image/elevenlabs-logo-white.png" alt="ElevenLabs" style="height:15px"> -->
-      <img class="trust-logo" src="image/CAMDEN_LEARNING_RGB-tran.png" alt="Camden Learning" style="filter:brightness(0) invert(1)">
-      <img class="trust-logo" src="image/Neurogears-Box-Lens-Logo-GC-v2-11.svg" alt="Neurogears">
-      <img class="trust-logo" src="image/SWC_Logo.png" alt="Sainsbury Wellcome Centre" style="filter:brightness(0) invert(1)">
-      <img class="trust-logo" src="image/LAIC-Logo.png" alt="London AI Campus">
-      <img class="trust-logo" src="image/CNP_logo.png" alt="Champalimaud Foundation">
-       <!-- <img class="trust-logo" src="image/elevenlabs-logo-white.png" alt="ElevenLabs" style="height:15px"> -->
-      <img class="trust-logo" src="image/CAMDEN_LEARNING_RGB-tran.png" alt="Camden Learning" style="filter:brightness(0) invert(1)">
-      <img class="trust-logo" src="image/Neurogears-Box-Lens-Logo-GC-v2-11.svg" alt="Neurogears">
-    </div>
-  </div>
-</div>
-
-
-<!-- THE FORK -->
-<section class="fork-section" id="learn">
-  <div class="fork-inner">
-    <div class="fork-header reveal">
-      <div class="eyebrow center">How would you like to get started?</div>
-      <h2>Two ways to<br><em>learn.</em></h2>
-    </div>
-    <div class="fork-cards">
-      <div class="fork-card reveal">
-        <div>
-          <span class="fork-card-tag">Self-paced</span>
-          <div class="fork-card-title">Order the kit.<br><em>Start anytime.</em></div>
-          <p class="fork-card-desc">Buy the NB3 kit and follow the full curriculum at your own pace, hands-on builds, practical projects, open source and yours forever. No deadlines, no applications.</p>
-        </div>
-        <div class="fork-card-bottom">
-          <div class="fork-card-details">
-            <div class="fork-card-detail">Ships worldwide</div>
-            <div class="fork-card-detail">Start the day it arrives</div>
-            <div class="fork-card-detail">All levels, from 15+ to researcher</div>
-            <div class="fork-card-detail">Certificate on completion</div>
-          </div>
-          <div class="fork-card-cta">
-            <a href="/order-kit/" class="btn btn-primary" style="background:#6ba8c4;color:#0a0a0a;padding:.9rem 1.4rem">Order the Kit</a>
-          </div>
-        </div>
-      </div>
-      <div class="fork-or"><span>or</span></div>
-      <div class="fork-card reveal rd1">
-        <div>
-          <span class="fork-card-tag">Intensive course</span>
-          <div class="fork-card-title">Apply for an<br><em>online course.</em></div>
-          <p class="fork-card-desc">Join a 5-day online intensive course taught by the No Black Boxes team. Limited places, selected applicants. Build alongside students, researchers and makers worldwide.</p>
-        </div>
-        <div class="fork-card-bottom">
-          <div class="fork-card-details">
-            <div class="fork-card-detail">5 days · live online</div>
-            <div class="fork-card-detail">Limited places · application required</div>
-            <div class="fork-card-detail">All levels, from 15+ to researcher</div>
-            <div class="fork-card-detail">Certificate on completion</div>
-          </div>
-          <div class="fork-card-cta">
-            <a href="/online-courses/" class="btn btn-primary" style="background:#c86828;color:#0a0a0a">Apply now</a>
-          </div>
-        </div>
-      </div>
+    <div class="heroart">
+      <img src="/image/home/hero-photo.webp" alt="Students holding the NB3 robots they built at a workshop">
     </div>
   </div>
 </section>
 
+<!-- ============ 2. TRUSTED BY ============ -->
+<section class="trust" aria-label="Trusted by">
+  <span class="tag">Trusted by</span>
+  <img src="/image/home/logo-swc.png" alt="Sainsbury Wellcome Centre">
+  <img class="box" src="/image/home/logo-laic.png" alt="London AI Campus">
+  <img src="/image/home/logo-cnp.png" alt="Champalimaud Foundation">
+  <img src="/image/home/logo-camden.png" alt="Camden Learning">
+  <img class="box" src="/image/home/logo-neurogears.png" alt="Neurogears">
+</section>
 
-  
-<!-- HOW IT WORKS -->
-<section class="how-section" id="how">
-  <div class="how-inner">
-    <div class="how-header reveal">
-      <div class="eyebrow center">More than a course</div>
-      <h2>Real skills.<br><em>Real recognition.</em></h2>
+<!-- ============ 3. THE HARDWARE (3D robot, drawn by home-robot.js) ============ -->
+<section class="stage" id="stage" aria-label="The NB3 robot, taken apart">
+  <div class="pin dots" id="hardware">
+    <canvas id="gl" aria-label="Interactive drawing of the NB3 robot. Scroll to take it apart."></canvas>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <div class="nogl" id="nogl">This drawing needs WebGL, which this browser has switched off.</div>
+    <div class="loading tag" id="loading">Loading the robot…</div>
+    <div class="hwcopy">
+      <span class="kicker">The hardware</span>
+      <h2>What you get, <mark>taken apart.</mark></h2>
+      <p>Real hardware. No toys. No shortcuts. Every component is the same technology used by researchers and engineers.</p>
+      <p class="more">Hardware worth £350+ in one box: Raspberry Pi, Arduino, cameras, microphones, motors and sensors. By the end you will have built a robot that sees, hears, and thinks.</p>
+      <div class="cta"><a class="buy small" href="/hardware/">See the hardware</a></div>
     </div>
-    <div class="how-steps">
-      <div class="how-step reveal">
-        <div class="how-step-bg-num">1</div>
-        <span class="how-step-num">Step 01</span>
-        <div class="how-step-title">Receive your kit</div>
-        <ul class="how-step-list">
-          <li>Everything you need in one box</li>
-          <li>Hardware, guides, and full curriculum access</li>
-          <li>Start building on day one</li>
-          <li style="margin-top:.75rem;border-top:1px solid var(--border);padding-top:.75rem">
-            <a href="/hardware/" style="color:var(--gold);font-style:italic;text-decoration:none;font-size:.85rem">→ Check the hardware</a>
-          </li>
-          
-        </ul>
+    <!-- the window that names and describes the highlighted part -->
+    <div class="panel" id="panel" aria-live="polite"><h3><b id="pname"></b><span id="pwhat"></span></h3><p id="ptext"></p></div>
+    <div class="hint tag" id="hint">Scroll to take it apart<br>Drag to turn · Click a part</div>
+  </div>
+</section>
+
+<div class="slant" aria-hidden="true"></div>
+
+<!-- ============ 4. THE CURRICULUM (the brain of 28 boxes, animated by home.js) ============ -->
+<section class="learn dots" id="curriculum">
+  <div class="learnin">
+    <div class="brain">
+      <!-- one button per box: its name, where it sits in the brain, and where it flies in from -->
+      <div class="boxes" id="boxes">
+        <button type="button" class="bx" data-n="Atoms" aria-label="Atoms" style="--i:0;--dx:25px;--dy:-171px;--r:-3deg;left:24.26%;top:46.71%"></button>
+        <button type="button" class="bx" data-n="Electrons" aria-label="Electrons" style="--i:1;--dx:-116px;--dy:-181px;--r:24deg;left:42.36%;top:51.42%"></button>
+        <button type="button" class="bx" data-n="Magnets" aria-label="Magnets" style="--i:2;--dx:134px;--dy:-178px;--r:-5deg;left:44.77%;top:35.95%"></button>
+        <button type="button" class="bx" data-n="Light" aria-label="Light" style="--i:3;--dx:-111px;--dy:-74px;--r:4deg;left:61.05%;top:45.08%"></button>
+        <button type="button" class="bx" data-n="Sensors" aria-label="Sensors" style="--i:4;--dx:-31px;--dy:-186px;--r:-23deg;left:54.34%;top:31.54%"></button>
+        <button type="button" class="bx dk" data-n="Motors" aria-label="Motors" style="--i:5;--dx:82px;--dy:-137px;--r:-24deg;left:67.06%;top:37.10%"></button>
+        <button type="button" class="bx" data-n="Transistors" aria-label="Transistors" style="--i:6;--dx:-17px;--dy:-179px;--r:7deg;left:77.42%;top:50.82%"></button>
+        <button type="button" class="bx" data-n="Amplifiers" aria-label="Amplifiers" style="--i:7;--dx:77px;--dy:-183px;--r:24deg;left:81.80%;top:32.27%"></button>
+        <button type="button" class="bx" data-n="Circuits" aria-label="Circuits" style="--i:8;--dx:-77px;--dy:-162px;--r:12deg;left:76.78%;top:19.21%"></button>
+        <button type="button" class="bx" data-n="Data" aria-label="Data" style="--i:9;--dx:-109px;--dy:-117px;--r:9deg;left:69.48%;top:11.60%"></button>
+        <button type="button" class="bx" data-n="Logic" aria-label="Logic" style="--i:10;--dx:63px;--dy:-184px;--r:-14deg;left:62.62%;top:4.83%"></button>
+        <button type="button" class="bx" data-n="Memory" aria-label="Memory" style="--i:11;--dx:-117px;--dy:-119px;--r:26deg;left:50.59%;top:1.63%"></button>
+        <button type="button" class="bx" data-n="FPGAs" aria-label="FPGAs" style="--i:12;--dx:-72px;--dy:-153px;--r:-2deg;left:58.58%;top:22.90%"></button>
+        <button type="button" class="bx dk" data-n="Computers" aria-label="Computers" style="--i:13;--dx:-67px;--dy:-121px;--r:-21deg;left:44.08%;top:16.74%"></button>
+        <button type="button" class="bx" data-n="Control" aria-label="Control" style="--i:14;--dx:17px;--dy:-119px;--r:24deg;left:37.33%;top:0.00%"></button>
+        <button type="button" class="bx" data-n="Robotics" aria-label="Robotics" style="--i:15;--dx:-48px;--dy:-177px;--r:9deg;left:23.32%;top:3.44%"></button>
+        <button type="button" class="bx" data-n="Power" aria-label="Power" style="--i:16;--dx:-44px;--dy:-143px;--r:-22deg;left:30.18%;top:19.52%"></button>
+        <button type="button" class="bx" data-n="Systems" aria-label="Systems" style="--i:17;--dx:140px;--dy:-99px;--r:-24deg;left:22.09%;top:26.77%"></button>
+        <button type="button" class="bx" data-n="Linux" aria-label="Linux" style="--i:18;--dx:-110px;--dy:-111px;--r:-15deg;left:12.28%;top:8.04%"></button>
+        <button type="button" class="bx dk" data-n="Python" aria-label="Python" style="--i:19;--dx:114px;--dy:-103px;--r:6deg;left:4.29%;top:16.50%"></button>
+        <button type="button" class="bx" data-n="Networks" aria-label="Networks" style="--i:20;--dx:78px;--dy:-91px;--r:-8deg;left:0.00%;top:25.86%"></button>
+        <button type="button" class="bx" data-n="Websites" aria-label="Websites" style="--i:21;--dx:98px;--dy:-116px;--r:1deg;left:4.29%;top:37.10%"></button>
+        <button type="button" class="bx" data-n="Servers" aria-label="Servers" style="--i:22;--dx:45px;--dy:-152px;--r:-13deg;left:50.05%;top:63.44%"></button>
+        <button type="button" class="bx" data-n="Security" aria-label="Security" style="--i:23;--dx:-48px;--dy:-101px;--r:21deg;left:72.73%;top:59.27%"></button>
+        <button type="button" class="bx dk" data-n="Audio" aria-label="Audio" style="--i:24;--dx:-16px;--dy:-180px;--r:8deg;left:59.57%;top:67.73%"></button>
+        <button type="button" class="bx" data-n="Vision" aria-label="Vision" style="--i:25;--dx:13px;--dy:-123px;--r:3deg;left:66.17%;top:77.70%"></button>
+        <button type="button" class="bx" data-n="Learning" aria-label="Learning" style="--i:26;--dx:35px;--dy:-97px;--r:0deg;left:13.02%;top:41.93%"></button>
+        <button type="button" class="bx dk" data-n="Intelligence" aria-label="Intelligence" style="--i:27;--dx:7px;--dy:-113px;--r:-24deg;left:26.63%;top:35.95%"></button>
       </div>
-      <div class="how-step reveal rd1">
-        <div class="how-step-bg-num">2</div>
-        <span class="how-step-num">Step 02</span>
-        <div class="how-step-title">Build with real technology</div>
-        <ul class="how-step-list">
-          <li>28 boxes from atoms to AI</li>
-          <li>Hands-on builds at every stage</li>
-          <li>Self-paced or guided by our team</li>
-          <li style="margin-top:.75rem;border-top:1px solid var(--border);padding-top:.75rem">
-            <a href="/curriculum/" style="color:var(--gold);font-style:italic;text-decoration:none;font-size:.85rem">→ Check the curriculum</a>
-          </li>
-        </ul>
+      <div class="now" aria-live="polite"><span class="tag" id="bcount">Box 1 of 28</span><b id="bname">Atoms</b></div>
+      <div class="cta"><a class="buy small" href="/curriculum/">See the curriculum</a></div>
+    </div>
+    <div class="learntext">
+      <span class="kicker">The curriculum</span>
+      <h2>Most AI courses start with AI. <mark>Ours starts with atoms.</mark></h2>
+      <p>Each box in our logo is one topic, and you open all 28 in order. By the time you reach neural networks, you have built everything they run on.</p>
+      <ol class="parts">
+        <li><b>01&ndash;08</b>Physics and electronics</li>
+        <li><b>09&ndash;13</b>Circuits and digital logic</li>
+        <li><b>14&ndash;17</b>Computing and control</li>
+        <li><b>18&ndash;24</b>Systems and networks</li>
+        <li><b>25&ndash;28</b>Perception and intelligence</li>
+      </ol>
+      <p>50 hours of video lectures and hands-on exercises, at your own pace. Every topic is open-ended, so you can go as deep as you want.</p>
+      <p>You are not on your own. Our tutors give feedback online, with chat, video calls and a shared space for your data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. HOW TO START (three ways) ============ -->
+<section class="ways dots" id="ways">
+  <div class="waysin">
+    <span class="kicker">How to start</span>
+    <h2>Three ways to learn. <mark>Pick yours.</mark></h2>
+    <div class="waygrid">
+      <div class="way">
+        <span class="tag">On your own</span>
+        <h3>At your own pace</h3>
+        <p>Order the kit and start the day it arrives. The full curriculum is online. No deadlines, no application.</p>
+        <a class="buy" href="/order-kit/">Order the kit</a>
       </div>
-      <div class="how-step reveal rd2" style="grid-column:1/-1;background:#141414;border-top:3px solid #8ab87a;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
-        <div>
-          <div class="how-step-bg-num" style="font-size:12rem;opacity:.04">3</div>
-          <span class="how-step-num">Step 03</span>
-          <div style="font-family:var(--font-serif);font-size:2rem;font-weight:900;line-height:1.1;margin-bottom:.25rem">Your best project.</div>
-          <div style="font-family:var(--font-serif);font-size:2rem;font-weight:900;line-height:1.1;color:#8ab87a;font-style:italic;margin-bottom:1.5rem">Our best connections.</div>
-          <p style="font-family:var(--font-serif);font-style:italic;font-size:1.1rem;color:var(--text-2);line-height:1.75;margin-bottom:1.5rem">"The best projects are featured on our website and shared with our global network of research institutes, labs and companies. Outstanding work gets noticed."</p>
-          <a href="/certification/" class="btn btn-primary" style="font-size:.65rem;padding:.7rem 1.5rem;background:#8ab87a;color:#0a0a0a">Learn about recognition →</a>
-        </div>
-        <div>
-          <ul class="how-step-list" style="gap:.85rem">
-            <li style="font-size:.95rem">Submit your final project — a short video and summary</li>
-            <li style="font-size:.95rem">Outstanding project are featured on our "Wall of Fame" page</li>
-            <li style="font-size:.95rem">Top students are connected to companies and research labs worldwide</li>
-          </ul>
-        </div>
+      <div class="way">
+        <span class="tag">With us</span>
+        <h3>Join one of our courses</h3>
+        <p>Live courses taught by our team, online or in person, for school students, adults and researchers. Places are limited.</p>
+        <a class="line" href="/online-courses/">Apply for a course</a>
+      </div>
+      <div class="way">
+        <span class="tag">For your group</span>
+        <h3>Bring a course to you</h3>
+        <p>We run courses for schools, institutes and other groups, in person or online, in London and beyond. Tell us what you need.</p>
+        <a class="line" href="mailto:info@noblackboxes.org">Contact us</a>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- MISSION -->
-<section class="mission-section">
-  <div class="mission-inner">
-
-        
-    <div class="mission-left reveal">
-      <img src="image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3164.webp" alt="Students working with NB3 kit" style="width:100%;height:100%;object-fit:cover">
+<!-- ============ 6. AFTER THE COURSE ============ -->
+<section class="skills wall" id="recognition">
+  <div class="skillsin">
+    <div class="skintro">
+      <span class="kicker">After the course</span>
+      <h2>A certificate says you finished. <mark>A robot can start a career.</mark></h2>
+      <p class="sklede">Everyone builds a robot and understands it. How far you take it from there is up to you.</p>
     </div>
-    
-    <div class="mission-right reveal rd1">
-      <div class="eyebrow">Our mission</div>
-      <div class="mission-title">Technology shouldn't<br>be a <em>black box.</em></div>
-      <p class="mission-body">We believe everyone should understand how the technology shaping our world actually works, not just how to use it.</p>
-      <p class="mission-body">We also believe this knowledge should be open to everyone. Through our Foundation, we provide free access to those who cannot afford it. If that's you, get in touch.</p>
-      <a href="/our-story/" class="btn btn-ghost">Our story →</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- TESTIMONIALS -->
-<section class="testimonials-section">
-  <div class="testimonials-inner">
-    <div class="testimonials-header reveal">
-      <div class="eyebrow center">What our students say</div>
-      <h2>In their<br><em>own words.</em></h2>
-    </div>
-    <div class="testimonials-carousel reveal rd1">
-      <div class="testimonials-track" id="testimonialsTrack">
-        <div class="testimonial">
-          <span class="testimonial-quote-mark">"</span>
-          <span class="testimonial-source">Secondary school teacher</span>
-          <p class="testimonial-text">This was an ambitious programme to lay before a Year 10 group, but the combination of warm, enthusiastic, infinitely patient communication of the material and truly world-class resources brought the entire group on board.</p>
-          <div class="testimonial-stars">★★★★★</div>
-        </div>
-        <div class="testimonial">
-          <span class="testimonial-quote-mark">"</span>
-          <span class="testimonial-source">Neuroscience researcher · NeuroKit course</span>
-          <p class="testimonial-text">The course was fantastic. In just one week, we got to build our own acquisition systems and record EMGs at home. I am really glad to have participated.</p>
-          <div class="testimonial-stars">★★★★★</div>
-        </div>
+    <!-- student photos: one at a time, moved on by home.js. To add a photo, add one more <img> line. -->
+    <div class="starpic">
+      <div class="reel" id="reel" tabindex="0" aria-label="Students with the robots they built">
+          <img src="/image/students/student-2025-01.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-02.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-03.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-04.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-05.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-06.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-07.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-08.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-09.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-10.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2025-11.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2026-01.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2026-02.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2026-03.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2026-04.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2026-06.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
+          <img src="/image/students/student-2026-07.webp" alt="A student holding the robot they built" loading="lazy" width="800" height="920">
       </div>
+      <div class="reelnav"><button type="button" id="reelprev" aria-label="Previous student">←</button><span id="reelcount">1 / 17</span><button type="button" id="reelnext" aria-label="Next student">→</button></div>
     </div>
-    
-    <div class="testimonials-dots" id="testimonialsDots">
-      <button class="testimonials-dot active"></button>
-      <button class="testimonials-dot"></button>
-      <button class="testimonials-dot"></button>
-      <button class="testimonials-dot"></button>
-      <button class="testimonials-dot"></button>
+    <ol class="levels">
+      <li class="level"><span class="num" aria-hidden="true">1</span><div><h3><span>Take the course.</span> <span>Build the robot.</span></h3><p>You build the NB3 and learn how every part works. No project needed, no deadline.</p></div></li>
+      <li class="level"><span class="num" aria-hidden="true">2</span><div><h3><span>Send us a project.</span> <span>Get your certificate.</span></h3><p>Build something of your own, film it working, and send it to us. Every project we receive earns the No Black Boxes certificate of completion.</p></div></li>
+      <li class="level top"><span class="num" aria-hidden="true">3</span><div><h3><span>Stand out.</span> <mark>Earn an internship.</mark></h3><p>Every year we pick the students whose projects were brilliant, and we put them forward to our partner companies and research labs for internships.</p></div></li>
+    </ol>
+    <div class="cta">
+      <!-- TO DO: point this at the new student projects page when it exists. For now it jumps to the photos above. -->
+      <a class="buy" href="#recognition">See student projects</a>
+      <a class="ghost" href="/partners/">Meet our partners</a>
     </div>
-    
   </div>
 </section>
 
+<!-- ============ 7. IN THEIR OWN WORDS (quotes carousel, moved by home.js) ============ -->
+<section class="words dots" id="words">
+  <div class="wordsin">
+    <span class="kicker">What our students say</span>
+    <h2>In their <mark>own words.</mark></h2>
+    <!-- Large lead quote, switched off for now. To bring it back, remove this comment's first and last lines.
+    <figure class="lead">
+      <blockquote>“I never thought I could understand how a computer actually works. <mark>Now I understand</mark> why every part is there.”</blockquote>
+      <figcaption class="who">Student (age 16) · Build a Brain</figcaption>
+    </figure>
+    -->
+    <!-- one <figure> per quote. To add a quote, add one more <figure> line. -->
+    <div class="quotes" id="quotes" tabindex="0" aria-label="More student quotes">
+      <figure><blockquote>“I never thought I could understand how a computer actually works. Now I understand why every part is there.”</blockquote><figcaption class="who">Student (age 16) · Build a Brain</figcaption></figure>
+      <figure><blockquote>“This was an ambitious programme to lay before a Year 10 group, but the combination of warm, enthusiastic, infinitely patient communication of the material and truly world-class resources brought the entire group on board.”</blockquote><figcaption class="who">Secondary school teacher</figcaption></figure>
+      <figure><blockquote>“I have a Computer Science degree. This course taught me things I didn't know I didn't know. The neuroscience parallel is genuinely illuminating.”</blockquote><figcaption class="who">Independent learner · No Black Boxes</figcaption></figure>
+      <figure><blockquote>“Loved it, worst part was that it was too short.”</blockquote><figcaption class="who">Build a Brain participant · London</figcaption></figure>
+      <figure><blockquote>“I didn't know anything about coding or robotics before this course and always assumed I wouldn't enjoy it. But the instructors were so patient and knowledgeable. I stopped caring if I made mistakes because everyone was so supportive.”</blockquote><figcaption class="who">Build a Brain participant · London</figcaption></figure>
+      <figure><blockquote>“A breathless challenge, surprise and inspiration.”</blockquote><figcaption class="who">Experimental Neuroscience Bootcamp student</figcaption></figure>
+      <figure><blockquote>“The course was fantastic. In just one week, we got to build our own acquisition systems and record EMGs at home. I am really glad to have participated.”</blockquote><figcaption class="who">Neuroscience researcher · NeuroKit course</figcaption></figure>
+      <figure><blockquote>“One of the best opportunities for young people in London. Passionate instructors who teach hard to learn topics in a way that actually makes sense.”</blockquote><figcaption class="who">Build a Brain participant · London</figcaption></figure>
+      <figure><blockquote>“Would love to do it all again, it really helps you explore further and realise your own capabilities.”</blockquote><figcaption class="who">Build a Brain participant</figcaption></figure>
+      <figure><blockquote>“Great experience that has given a gateway introducing robotics and the fundamentals of technology. This course enhances independence and growth of skills that will be useful during everyday life and experimentation.”</blockquote><figcaption class="who">Build a Brain participant</figcaption></figure>
+    </div>
+    <div class="qnav"><button type="button" id="qprev" aria-label="Previous quotes">←</button><span id="qcount">1 / 4</span><button type="button" id="qnext" aria-label="Next quotes">→</button></div>
+  </div>
+</section>
 
-<!-- NEWSLETTER -->
-<section class="newsletter-section">
-  <div class="newsletter-inner">
-    <h2>Be the first to know.<br><em>Join our newsletter.</em></h2>
-    
-    <form action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank">
+<!-- ============ 8. OUR MISSION ============ -->
+<section class="mission wall" id="mission">
+  <div class="missionin">
+    <div class="mphoto"><img src="/image/home/mission-photo.webp" alt="A student programming the NB3 robot at a workshop" loading="lazy"></div>
+    <div class="mtext">
+      <span class="kicker">Our mission</span>
+      <h2>Your kit helps pay<br><mark>for someone else's.</mark></h2>
+      <p>Technology shouldn't be a black box for anyone, including people who cannot afford a course. So profit from the kits we sell supports the No Black Boxes Foundation, which gives schools free kits and runs courses for anyone, anywhere.</p>
+      <div class="cta">
+        <!-- Donate goes to the Foundation page until the JustGiving page is ready -->
+        <a class="buy" href="/nbb-foundation/">Donate</a>
+        <a class="quiet" href="/nbb-foundation/">See what the Foundation does</a>
+      </div>
+      <p class="aside">Can't afford a kit? <a href="mailto:info@noblackboxes.org">Get in touch.</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. NEWSLETTER (sends to the same JotForm as before) ============ -->
+<section class="news dots" id="newsletter">
+  <div class="newsin">
+    <div>
+      <span class="kicker">Newsletter</span>
+      <h2>Be the first to know<br><mark>about new courses.</mark></h2>
+      <p class="newsp">Course dates, new video lectures and student projects, straight to your inbox.</p>
+    </div>
+    <form class="newsform" action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank">
       <input type="hidden" name="formID" value="241096255305352">
-      <div class="newsletter-form">
-        <input class="newsletter-input" type="text" name="q4_name[first]" placeholder="First name">
-        <input class="newsletter-input" type="email" name="q5_email" placeholder="Email address">
-        <button type="submit" class="newsletter-btn">Subscribe</button>
-      </div>
+      <label class="fld"><span>First name</span><input type="text" name="q4_name[first]" autocomplete="given-name"></label>
+      <label class="fld"><span>Surname</span><input type="text" name="q4_name[last]" autocomplete="family-name"></label>
+      <label class="fld"><span>Email</span><input type="email" name="q5_email" placeholder="you@example.com" autocomplete="email" required></label>
+      <button type="submit">Subscribe</button>
     </form>
-    
   </div>
 </section>
 
+{% include footer-new.html %}
 
-{% include footer.html %}
-
-<script>
-
-const testimonialPairs = [
-  [
-    { source: 'Secondary school teacher', text: 'This was an ambitious programme to lay before a Year 10 group, but the combination of warm, enthusiastic, infinitely patient communication of the material and truly world-class resources brought the entire group on board.', stars: '★★★★★' },
-    { source: 'Neuroscience researcher · NeuroKit course', text: 'The course was fantastic. In just one week, we got to build our own acquisition systems and record EMGs at home. I am really glad to have participated.', stars: '★★★★★' }
-  ],
-  [
-    { source: 'Student (age 16) · Build a Brain', text: 'I never thought I could understand how a computer actually works. Now I\'ve built one. And I understand why every part is there.', stars: '★★★★★' },
-    { source: 'Independent learner · No Black Boxes', text: 'I have a Computer Science degree. This course taught me things I didn\'t know I didn\'t know. The neuroscience parallel is genuinely illuminating.', stars: '★★★★★' }
-  ],
-  [
-    { source: 'Build a Brain participant · London', text: 'I didn\'t know anything about coding or robotics before this course and always assumed I wouldn\'t enjoy it. But the instructors were so patient and knowledgeable. I stopped caring if I made mistakes because everyone was so supportive. Thank you so much!', stars: '★★★★★' },
-    { source: 'Experimental Neuroscience Bootcamp student', text: 'A breathless challenge, surprise and inspiration.', stars: '★★★★★' }
-  ],
-  [
-    { source: 'Build a Brain participant · London', text: 'One of the best opportunities for young people in London. Passionate instructors who teach hard to learn topics in a way that actually makes sense.', stars: '★★★★★' },
-    { source: 'Build a Brain participant', text: 'Great experience that has given a gateway introducing robotics and the fundamentals of technology. This course enhances independence and growth of skills that will be useful during everyday life and experimentation.', stars: '★★★★★' }
-  ],
-  [
-    { source: 'Build a Brain participant', text: 'Would love to do it all again, it really helps you explore further and realise your own capabilities.', stars: '★★★★★' },
-    { source: 'Build a Brain participant · London', text: 'Loved it, worst part was that it was too short', stars: '★★★★★' }
-  ]
-];
-
-let currentPair = 0;
-const track = document.getElementById('testimonialsTrack');
-const dots = document.querySelectorAll('.testimonials-dot');
-
-function renderPair(index) {
-  track.classList.add('fade');
-  setTimeout(() => {
-    const pair = testimonialPairs[index];
-    track.innerHTML = pair.map(t => `
-      <div class="testimonial">
-        <span class="testimonial-quote-mark">"</span>
-        <span class="testimonial-source">${t.source}</span>
-        <p class="testimonial-text">${t.text}</p>
-        <div class="testimonial-stars">${t.stars}</div>
-      </div>
-    `).join('');
-    dots.forEach((d, i) => d.classList.toggle('active', i === index));
-    track.classList.remove('fade');
-  }, 300);
-}
-
-dots.forEach((dot, i) => dot.addEventListener('click', () => {
-  currentPair = i;
-  renderPair(currentPair);
-  resetTimer();
-}));
-
-let timer = setInterval(() => {
-  currentPair = (currentPair + 1) % testimonialPairs.length;
-  renderPair(currentPair);
-}, 8000);
-
-function resetTimer() {
-  clearInterval(timer);
-  timer = setInterval(() => {
-    currentPair = (currentPair + 1) % testimonialPairs.length;
-    renderPair(currentPair);
-  }, 8000);
-}
-</script>
-  
+<!-- Scripts used only on this page -->
+<script src="/assets/js/home.js"></script>
+<script type="module" src="/assets/js/home-robot.js"></script>
 </body>
 </html>
