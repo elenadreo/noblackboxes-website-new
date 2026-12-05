@@ -166,7 +166,7 @@ function frame() {
     L.line.setAttribute('d', `M${it.x.toFixed(1)} ${it.y.toFixed(1)} L${(colX - 34).toFixed(1)} ${ly.toFixed(1)} L${(colX - 4).toFixed(1)} ${ly.toFixed(1)}`);
     L.line.style.opacity = show; L.dot.setAttribute('cx', it.x); L.dot.setAttribute('cy', it.y); L.dot.style.opacity = show;
   }
-  document.querySelector('.hwcopy').style.opacity = narrow ? 1 - explode : 1;
+  // (the heading and text stay visible the whole time, on phones too)
   requestAnimationFrame(frame);
 }
 window.__nb3 = {set:(t) => { target = explode = t; }, pick:select, hover:(s) => { hover = s; }, yaw:(y) => { yaw = yawTarget = y; }};
