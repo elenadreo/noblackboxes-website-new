@@ -57,11 +57,22 @@
 <!-- ============ 2. TRUSTED BY ============ -->
 <section class="trust" aria-label="Trusted by">
   <span class="tag">Trusted by</span>
-  <img src="/image/home/logo-swc.png" alt="Sainsbury Wellcome Centre">
-  <img class="box" src="/image/home/logo-laic.png" alt="London AI Campus">
-  <img src="/image/home/logo-cnp.png" alt="Champalimaud Foundation">
-  <img src="/image/home/logo-camden.png" alt="Camden Learning">
-  <img class="box" src="/image/home/logo-neurogears.png" alt="Neurogears">
+  <!-- On a phone the logos slide past "Trusted by" in one line. They are listed twice so the line can loop
+       without a gap; the second set (class "dup") is hidden on a laptop, where all five fit in a row. -->
+  <div class="logos">
+    <div class="track">
+      <img src="/image/home/logo-swc.png" alt="Sainsbury Wellcome Centre">
+      <img class="box" src="/image/home/logo-laic.png" alt="London AI Campus">
+      <img src="/image/home/logo-cnp.png" alt="Champalimaud Foundation">
+      <img src="/image/home/logo-camden.png" alt="Camden Learning">
+      <img class="box" src="/image/home/logo-neurogears.png" alt="Neurogears">
+      <img class="dup" src="/image/home/logo-swc.png" alt="">
+      <img class="box dup" src="/image/home/logo-laic.png" alt="">
+      <img class="dup" src="/image/home/logo-cnp.png" alt="">
+      <img class="dup" src="/image/home/logo-camden.png" alt="">
+      <img class="box dup" src="/image/home/logo-neurogears.png" alt="">
+    </div>
+  </div>
 </section>
 
 <!-- ============ 3. THE HARDWARE (3D robot, drawn by home-robot.js) ============ -->
