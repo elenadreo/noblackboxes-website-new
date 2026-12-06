@@ -40,7 +40,7 @@
   {% include nav-new.html %}
   <div class="heroin">
     <div class="herotext">
-      <!-- small label above the title: shown on phones only -->
+      <!-- small label above the title -->
       <span class="herokick">Hands-on tech and AI courses</span>
       <h1>Don't just use technology. <mark>Understand it.</mark></h1>
       <p>Learn by building a robot that sees, hears and thinks. Then get noticed.</p>
@@ -61,8 +61,9 @@
 <!-- ============ 2. TRUSTED BY ============ -->
 <section class="trust" aria-label="Trusted by">
   <span class="tag">Trusted by</span>
-  <!-- On a phone the logos slide past "Trusted by" in one line. They are listed twice so the line can loop
-       without a gap; the second set (class "dup") is hidden on a laptop, where all five fit in a row. -->
+  <!-- "Trusted by" stays still and the logos slide past it in one line.
+       The five logos are listed four times so the line is always full and can loop without a gap.
+       To add a partner, add its <img> line to each of the four sets. -->
   <div class="logos">
     <div class="track">
       <img src="/image/home/logo-swc.png" alt="Sainsbury Wellcome Centre">
@@ -70,11 +71,24 @@
       <img src="/image/home/logo-cnp.png" alt="Champalimaud Foundation">
       <img src="/image/home/logo-camden.png" alt="Camden Learning">
       <img class="box" src="/image/home/logo-neurogears.png" alt="Neurogears">
-      <img class="dup" src="/image/home/logo-swc.png" alt="">
-      <img class="box dup" src="/image/home/logo-laic.png" alt="">
-      <img class="dup" src="/image/home/logo-cnp.png" alt="">
-      <img class="dup" src="/image/home/logo-camden.png" alt="">
-      <img class="box dup" src="/image/home/logo-neurogears.png" alt="">
+      <!-- repeat 2 -->
+      <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
+      <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
+      <img src="/image/home/logo-cnp.png" alt="" aria-hidden="true">
+      <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
+      <img class="box" src="/image/home/logo-neurogears.png" alt="" aria-hidden="true">
+      <!-- repeat 3 -->
+      <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
+      <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
+      <img src="/image/home/logo-cnp.png" alt="" aria-hidden="true">
+      <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
+      <img class="box" src="/image/home/logo-neurogears.png" alt="" aria-hidden="true">
+      <!-- repeat 4 -->
+      <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
+      <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
+      <img src="/image/home/logo-cnp.png" alt="" aria-hidden="true">
+      <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
+      <img class="box" src="/image/home/logo-neurogears.png" alt="" aria-hidden="true">
     </div>
   </div>
 </section>
