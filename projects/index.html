@@ -1,0 +1,282 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student projects — No Black Boxes</title>
+
+<!-- SEO: Primary meta tags -->
+<meta name="description" content="Robots designed and built by No Black Boxes students. Open any project to watch it work and see how it senses, thinks and acts.">
+<meta name="author" content="No Black Boxes">
+<link rel="canonical" href="https://www.noblackboxes.org/projects/">
+
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.noblackboxes.org/projects/">
+<meta property="og:title" content="Student projects — No Black Boxes">
+<meta property="og:description" content="Robots designed and built by No Black Boxes students. Open any project to watch it work and see how it senses, thinks and acts.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
+<meta property="og:site_name" content="No Black Boxes">
+<meta property="og:locale" content="en_GB">
+
+{% include head-new.html %}
+
+<!-- Styles used only on this page -->
+<link rel="stylesheet" href="/assets/css/projects.css">
+</head>
+<body>
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="pagehero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">Student projects</span>
+    <h1>Built by students. <mark>Open the box.</mark></h1>
+    <p>Every robot here was designed and built by a No Black Boxes student. Open any project to watch it work and see how it senses, thinks and acts.</p>
+  </div>
+</section>
+
+<!-- ============ SEARCH, FILTERS AND THE PROJECT CARDS ============ -->
+<section class="projects dots" id="projects">
+  <div class="projectsin">
+
+    <!-- The Year, Topic and Level buttons are made automatically from the cards below (see projects.js) -->
+    <div class="filters">
+      <label class="fld"><span>Search</span><input type="search" id="q" placeholder="Robot or student" autocomplete="off"></label>
+      <div class="pillgroups">
+        <div class="pillrow"><span>Year</span><div class="pills" id="years"></div></div>
+        <div class="pillrow"><span>Topic</span><div class="pills" id="topics"></div></div>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <!-- HOW TO ADD A PROJECT
+         Copy one whole <article class="proj"> ... </article> block and change:
+           id          a short name with no spaces (it becomes the link: /projects/#that-name)
+           data-year   the year
+           data-tags   the topics, separated by commas (they become the Topic buttons)
+           data-video  the number from the Vimeo address (it appears twice in the block); leave empty if there is no video yet; leave empty if there is no video yet; leave empty if there is no video yet
+         then the texts inside. -->
+    <div class="grid">
+      <!-- ===== PROJECT: The banana follower ===== -->
+      <article class="proj" id="banana-follower" data-year="2026" data-tags="Vision, Systems" data-video="">
+        <!-- no video yet: when there is one, put its Vimeo number in data-video above and copy the <iframe> line from another card -->
+        <button class="projmedia novideo" type="button" aria-label="Open The banana follower"><span class="tag">Video coming soon</span></button>
+        <div class="projbody">
+          <span class="tag">2026 · LastBlackBox</span>
+          <h3>The banana follower</h3>
+          <p class="projsub">A robot that recognises a banana and follows it</p>
+          <p class="by">Zaman <span class="level">PhD student</span></p>
+          <p class="blurb">Recognises a banana and follows it around, with two Python programs passing camera images between them.</p>
+          <ul class="tags"><li>Vision</li><li>Systems</li></ul>
+          <button class="buy small open" type="button">Open the box</button>
+        </div>
+        <!-- shown when the box is opened -->
+        <div class="projmore" hidden>
+          <p class="long">I had my robot recognise and follow around a banana. The main challenge was hand-coding a pub/sub socket system to allow me to run the camera in one Python environment (Python 3.13) and then send the images to a different Python environment (running Python 3.9) so that I could analyse them on the TPU in parallel.</p>
+          <div class="inside">
+            <h3>Inside the box</h3>
+            <dl>
+              <div><dt>Sense</dt><dd>A camera, run from one Python environment.</dd></div>
+              <div><dt>Think</dt><dd>Images are sent over a hand-coded pub/sub socket system to a second Python environment and analysed on the TPU in parallel.</dd></div>
+              <div><dt>Act</dt><dd>Follows the banana around.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <!-- ===== PROJECT: The robot orchestra ===== -->
+      <article class="proj" id="robot-orchestra" data-year="2026" data-tags="Audio, Systems" data-video="">
+        <!-- no video yet: when there is one, put its Vimeo number in data-video above and copy the <iframe> line from another card -->
+        <button class="projmedia novideo" type="button" aria-label="Open The robot orchestra"><span class="tag">Video coming soon</span></button>
+        <div class="projbody">
+          <span class="tag">2026 · LastBlackBox</span>
+          <h3>The robot orchestra</h3>
+          <p class="projsub">Robots that find each other by sound, then play a tune together</p>
+          <p class="by">Luca <span class="level">PhD student</span></p>
+          <p class="blurb">Each robot chirps while the others listen. From the timing they work out where everyone is, take a part each, and play a tune.</p>
+          <ul class="tags"><li>Audio</li><li>Systems</li></ul>
+          <button class="buy small open" type="button">Open the box</button>
+        </div>
+        <!-- shown when the box is opened -->
+        <div class="projmore" hidden>
+          <p class="long">My robot uses inter-aural time differences (ITDs) to locate other vocalizing robots in the environment. Here, each robot emits a brief chirp while the others listen. The recorded ITDs are sent to a solver that jointly optimizes the position and heading of each emitter, estimating the relative locations of each robot in 2D space. This spatial map is used to assign each robot a part in an orchestra, which then synchronizes with the help of a server and plays a tune.</p>
+          <div class="inside">
+            <h3>Inside the box</h3>
+            <dl>
+              <div><dt>Sense</dt><dd>Its two ears record the time difference between them when another robot chirps.</dd></div>
+              <div><dt>Think</dt><dd>A solver jointly optimises the position and heading of every robot, giving a map of where each one is in 2D space.</dd></div>
+              <div><dt>Act</dt><dd>Chirps in turn, then plays its part of the tune in time with the others, synchronised through a server.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <!-- ===== PROJECT: Object melodies ===== -->
+      <article class="proj" id="object-melodies" data-year="2026" data-tags="Vision, Audio, Neural networks" data-video="">
+        <!-- no video yet: when there is one, put its Vimeo number in data-video above and copy the <iframe> line from another card -->
+        <button class="projmedia novideo" type="button" aria-label="Open Object melodies"><span class="tag">Video coming soon</span></button>
+        <div class="projbody">
+          <span class="tag">2026 · LastBlackBox</span>
+          <h3>Object melodies</h3>
+          <p class="projsub">A robot you play like a musical instrument</p>
+          <p class="by">Lucas <span class="level">PhD student</span></p>
+          <p class="blurb">Show it a pen or a mug and it gives that object its own melody, then plays it whenever the object comes back into view.</p>
+          <ul class="tags"><li>Vision</li><li>Audio</li><li>Neural networks</li></ul>
+          <button class="buy small open" type="button">Open the box</button>
+        </div>
+        <!-- shown when the box is opened -->
+        <div class="projmore" hidden>
+          <p class="long">It detected new objects that stayed in frame for a few seconds (say, a pen or a mug) and assigned a melody unique to it based on a chord progression that was set for the session. It could remember the item and play the melody whenever it was in view, so that I could use the robot as a kind of musical instrument, fading objects in and out of view.</p><p class="long">I had an image embedding running on the Coral, from which I could get distances on this embedding space between pictures that the robot captures. If the distance was persistently above some threshold from all the objects it had seen before (this includes the background, i.e. no object) then it detected a new object and assigned a melody to it. If the image was close enough to what was detected before, besides detecting the object and playing its melody, new pictures of the item would be taken as samples to identify it more robustly next time, for example at multiple angles from which the object could be seen.</p>
+          <div class="inside">
+            <h3>Inside the box</h3>
+            <dl>
+              <div><dt>Sense</dt><dd>A camera watches for objects that stay in frame for a few seconds.</dd></div>
+              <div><dt>Think</dt><dd>An image embedding running on the Coral measures how far each picture is from everything seen before, to tell a new object from a known one.</dd></div>
+              <div><dt>Act</dt><dd>Plays the melody that belongs to the object in view, built on the chord progression set for the session.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <!-- ===== PROJECT: The target finder ===== -->
+      <article class="proj" id="target-finder" data-year="2026" data-tags="Vision, Navigation" data-video="">
+        <!-- no video yet: when there is one, put its Vimeo number in data-video above and copy the <iframe> line from another card -->
+        <button class="projmedia novideo" type="button" aria-label="Open The target finder"><span class="tag">Video coming soon</span></button>
+        <div class="projbody">
+          <span class="tag">2026 · LastBlackBox</span>
+          <h3>The target finder</h3>
+          <p class="projsub">A robot that searches for an object and reports back</p>
+          <p class="by">Fengzhe <span class="level">PhD student</span></p>
+          <p class="blurb">Navigates by itself, detects and identifies the objects it meets, and reports whether it has found its target.</p>
+          <ul class="tags"><li>Vision</li><li>Navigation</li></ul>
+          <button class="buy small open" type="button">Open the box</button>
+        </div>
+        <!-- shown when the box is opened -->
+        <div class="projmore" hidden>
+          <p class="long">I built a robot that can navigate autonomously, detect and identify objects, and report whether it has successfully located a target object.</p>
+          <div class="inside">
+            <h3>Inside the box</h3>
+            <dl>
+              <div><dt>Sense</dt><dd>Detects and identifies the objects around it.</dd></div>
+              <div><dt>Think</dt><dd>Navigates autonomously and checks each object against its target.</dd></div>
+              <div><dt>Act</dt><dd>Reports whether it has found the target.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <!-- ===== PROJECT: CoRA ===== -->
+      <article class="proj" id="cora" data-year="2025" data-tags="Vision, Audio, Hardware" data-video="1189170801">
+        <button class="projmedia" type="button" aria-label="Open CoRA">
+          <iframe src="https://player.vimeo.com/video/1189170801?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0" title="" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </button>
+        <div class="projbody">
+          <span class="tag">2025 · LastBlackBox</span>
+          <h3>CoRA</h3>
+          <p class="projsub">Corporate Remote Assistant</p>
+          <p class="by">Barnabas Berez <span class="level">PhD student</span></p>
+          <p class="blurb">Spots when you pick up your phone, asks if you want a break, then presses a key for you so you still look busy.</p>
+          <ul class="tags"><li>Vision</li><li>Audio</li><li>Hardware</li></ul>
+          <button class="buy small open" type="button">Open the box</button>
+        </div>
+        <!-- shown when the box is opened -->
+        <div class="projmore" hidden>
+          <p class="long">CoRA rethinks what remote work support means. Using an object-detection model to identify a phone-like object, CoRA monitors for distraction, and when the threshold is crossed, politely asks if the user wants a break. If yes, a servo-powered wooden peg physically presses a key on the keyboard: an analogue, slightly mischievous way to keep the user "online" while they rest. CoRA can also play football, commentate a match, and cheer.</p>
+          <div class="inside">
+            <h3>Inside the box</h3>
+            <dl>
+              <div><dt>Sense</dt><dd>A camera watches the desk for a phone-like object.</dd></div>
+              <div><dt>Think</dt><dd>An object-detection model tracks how long the phone is in view. Past a threshold, CoRA asks whether you want a break.</dd></div>
+              <div><dt>Act</dt><dd>A servo pushes a wooden peg onto a keyboard key. A speaker talks, commentates and cheers.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <!-- ===== PROJECT: Find Me ===== -->
+      <article class="proj" id="find-me" data-year="2025" data-tags="Vision, Neural networks, Hardware" data-video="1189170750">
+        <button class="projmedia" type="button" aria-label="Open Find Me">
+          <iframe src="https://player.vimeo.com/video/1189170750?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0" title="" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </button>
+        <div class="projbody">
+          <span class="tag">2025 · LastBlackBox</span>
+          <h3>Find Me</h3>
+          <p class="projsub">Person-following robot with voice command</p>
+          <p class="by">Ziyue Liu <span class="level">PhD student</span></p>
+          <p class="blurb">Follows a person around the room, and when they come close it stops to take spoken orders: "left" or "right".</p>
+          <ul class="tags"><li>Vision</li><li>Neural networks</li><li>Hardware</li></ul>
+          <button class="buy small open" type="button">Open the box</button>
+        </div>
+        <!-- shown when the box is opened -->
+        <div class="projmore" hidden>
+          <p class="long">A robot that follows people using an object-detection model, tracking movement in real time. When a person comes close, it raises an alert and switches into voice-command mode, listening for "left" or "right" and executing a clean turn on command. A complete perception-to-action loop built from scratch in three weeks.</p>
+          <div class="inside">
+            <h3>Inside the box</h3>
+            <dl>
+              <div><dt>Sense</dt><dd>A camera tracks a person in real time. A microphone listens for "left" and "right".</dd></div>
+              <div><dt>Think</dt><dd>An object-detection model keeps the person in view. When they come close, the robot switches to voice-command mode.</dd></div>
+              <div><dt>Act</dt><dd>Drives after the person, raises an alert, and turns on command.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+      <!-- ===== PROJECT: Wall-E Learns to Fetch ===== -->
+      <article class="proj" id="wall-e" data-year="2025" data-tags="Vision, Neural networks, Hardware, Systems" data-video="1189170849">
+        <button class="projmedia" type="button" aria-label="Open Wall-E Learns to Fetch">
+          <iframe src="https://player.vimeo.com/video/1189170849?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0" title="" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </button>
+        <div class="projbody">
+          <span class="tag">2025 · LastBlackBox</span>
+          <h3>Wall-E Learns to Fetch</h3>
+          <p class="projsub">A robot with place cells</p>
+          <p class="by">Barnopriyo Dutta &amp; Jake Laherty <span class="level">PhD student</span></p>
+          <p class="blurb">Recognises objects, drives to them, scoops them up, and finds its own way home from what it saw on the way out.</p>
+          <ul class="tags"><li>Vision</li><li>Neural networks</li><li>Hardware</li><li>Systems</li></ul>
+          <button class="buy small open" type="button">Open the box</button>
+        </div>
+        <!-- shown when the box is opened -->
+        <div class="projmore" hidden>
+          <p class="long">Inspired by Pixar's Wall-E, this robot recognises objects with a convolutional neural net, moves toward targets using visual features for depth sensing, scoops items into an internal chamber, and navigates home by path-integrating from those same visual features. A smartphone served as both camera and gyroscope, combining real-time vision with spatial feedback for a full perception-to-action loop, built from scratch in under three weeks.</p>
+          <div class="inside">
+            <h3>Inside the box</h3>
+            <dl>
+              <div><dt>Sense</dt><dd>A smartphone serves as both camera and gyroscope.</dd></div>
+              <div><dt>Think</dt><dd>A convolutional neural network recognises objects. Visual features give depth, and path integration keeps track of the way home.</dd></div>
+              <div><dt>Act</dt><dd>Drives to the target, scoops it into an internal chamber, and returns home.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="none" id="none" hidden>No projects match. <button type="button" id="clear">Clear the search and filters</button></p>
+  </div>
+</section>
+
+<!-- ============ THE OPENED BOX: filled in by projects.js when a card is opened ============ -->
+<dialog class="box" id="box" aria-label="Project">
+  <div class="boxbar"><span class="tag" id="boxlabel"></span><button type="button" id="boxclose">Close</button></div>
+  <div class="boxvideo" id="boxvideo"></div>
+  <div class="boxtext">
+    <div id="boxtext"></div>
+    <div class="boxactions"><button class="line" type="button" id="copylink">Copy link to this project</button><span class="copied" id="copied" aria-live="polite"></span></div>
+  </div>
+</dialog>
+
+<!-- ============ YOUR TURN ============ -->
+<section class="turn wall">
+  <div class="turnin">
+    <span class="kicker">Your turn</span>
+    <h2>Build something <mark>worth featuring.</mark></h2>
+    <p>Order the kit. Follow the curriculum. Send us your project. Every year the best ones go on this page.</p>
+    <div class="cta">
+      <a class="buy" href="/order-kit/">Order the kit</a>
+      <a class="ghost" href="/online-courses/">Apply for a course</a>
+    </div>
+  </div>
+</section>
+
+{% include footer-new.html %}
+
+<!-- Script used only on this page -->
+<script src="/assets/js/projects.js"></script>
+</body>
+</html>
