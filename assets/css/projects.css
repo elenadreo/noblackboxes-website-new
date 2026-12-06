@@ -115,3 +115,4 @@ dialog.box::backdrop{background:rgba(16,16,16,.78)}
   .inside dl{grid-template-columns:1fr}
   .turn{padding:72px 24px 80px}
 }
+.proj[data-year="2026"]{order:1}
