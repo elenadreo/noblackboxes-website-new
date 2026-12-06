@@ -85,7 +85,7 @@
 .pin{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden}
 .hwcopy{position:absolute;z-index:4;left:36px;top:50%;transform:translateY(-62%);width:min(410px,36vw)}
 .hwcopy p{margin:20px 0 0;font-size:16px;line-height:1.7;color:#3b3a37}
-.hwcopy p.more{margin-top:12px}
+.hwcopy p.real,.hwcopy p.more{margin-top:12px}
 .hwcopy .cta{margin-top:26px}
 canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 canvas#gl.drag{cursor:grabbing}
@@ -150,15 +150,22 @@ svg#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .parts{list-style:none;margin:22px 0 22px;padding:0;max-width:460px;border-top:1px solid var(--ink);font-family:var(--mono);font-size:13.5px}
 .parts li{display:flex;gap:22px;padding:8px 0;border-bottom:1px solid var(--line)}
 .parts b{flex:0 0 58px;font-weight:700}
-/* on a phone: brain, box name, text, then the button */
+/* on a phone: label, title and first paragraph, then the brain and its box name,
+   then the list of topics, the rest of the text and the button.
+   "display:contents" lets the pieces inside .brain and .learntext be ordered one by one. */
 @media (max-width:860px){
-  .brain{display:contents}
-  .learnin>*,.brain>*{flex:0 0 100%}
+  .learnin{gap:0}
+  .brain,.learntext{display:contents}
+  .learnin>*,.brain>*,.learntext>*{flex:0 0 100%}
+  .learntext .kicker{order:1}
+  .learntext h2{order:2}
+  .learntext p{order:3}
   /* the brain is smaller on a phone, in proportion to the robot above it */
-  .brain .boxes{order:1;flex:0 0 auto;width:70%;max-width:260px;margin:0 auto}
-  .brain .now{order:2;margin-top:0}
-  .learntext{order:3}
-  .brain .cta{order:4;margin-top:0}
+  .brain .boxes{order:4;flex:0 0 auto;width:70%;max-width:260px;margin:40px auto 0}
+  .brain .now{order:5;margin-top:28px}
+  .learntext .parts{order:6;margin-top:32px}
+  .learntext .parts~p{order:7}
+  .brain .cta{order:8;margin-top:28px}
 }
 
 /* 5. How to start (three ways) ------------------------------ */

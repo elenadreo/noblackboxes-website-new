@@ -1,17 +1,58 @@
-<!-- Shared top bar for pages on the NEW design: logo, menu and Donate button.
-     Edit here once and every new-design page updates. -->
+<!-- Shared top bar for pages on the NEW design: logo, menu and the Donate button.
+     Edit here once and every new-design page updates.
+
+     How the menu is built:
+     - a "group" is one tab that opens a small list (the tab name is the button, the list is the "sub" block)
+     - a plain link without a group (like Projects) is a tab that goes straight to a page
+     To add a page to a list, copy one <a href="...">...</a> line inside the right "sub" block. -->
 <header class="bar">
   <a class="brand" href="/"><img src="/image/logo-nbb-mark.svg" alt="" width="211" height="174">No Black Boxes</a>
   <div class="barright">
     <nav class="menu" id="menu" aria-label="Main">
-      <a href="/hardware/">The kit</a>
-      <a href="/online-courses/">Learn</a>
-      <a href="/our-story/">About</a>
-      <a href="/nbb-foundation/">Foundation</a>
+
+      <div class="group">
+        <button class="grouphead" type="button" aria-expanded="false">Courses</button>
+        <div class="sub">
+          <a href="/order-kit/">Order the kit</a>
+          <a href="/online-courses/">Online course</a>
+          <a href="/curriculum/">The curriculum</a>
+          <a href="/hardware/">The hardware</a>
+        </div>
+      </div>
+
+      <!-- These three pages do not exist yet: the links will work once the pages are added -->
+      <div class="group">
+        <button class="grouphead" type="button" aria-expanded="false">Partner courses</button>
+        <div class="sub">
+          <a href="/ai-campus-course/">AI Campus</a>
+          <a href="/crick-course/">The Crick</a>
+          <a href="/swc-course/">SWC</a>
+        </div>
+      </div>
+
+      <a href="/projects/">Projects</a>
+
+      <div class="group">
+        <button class="grouphead" type="button" aria-expanded="false">About</button>
+        <div class="sub">
+          <a href="/our-story/">Our story</a>
+          <a href="/our-team/">Our team</a>
+        </div>
+      </div>
+
+      <div class="group">
+        <button class="grouphead" type="button" aria-expanded="false">Foundation</button>
+        <div class="sub">
+          <a href="/nbb-foundation/">Our mission</a>
+          <a href="/governance/">Governance</a>
+          <a href="/partners/">Partner with us</a>
+        </div>
+      </div>
+
     </nav>
     <!-- Donate goes to the Foundation page until the JustGiving page is ready -->
     <a class="buy" href="/nbb-foundation/">Donate</a>
-    <!-- shown on phones only: opens and closes the list of links (see site.js) -->
+    <!-- shown on phones only: opens and closes the whole menu (see site.js) -->
     <button class="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>

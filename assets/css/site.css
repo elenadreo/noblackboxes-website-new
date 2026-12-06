@@ -84,34 +84,56 @@ mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:inherit
 
 /* 6. Top bar: logo and menu -------------------------------- */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 36px;position:relative;z-index:5}
-.brand{display:flex;align-items:center;gap:16px;text-decoration:none;font-family:var(--mono);font-weight:700;font-size:17px}
+.brand{display:flex;align-items:center;gap:16px;white-space:nowrap;text-decoration:none;font-family:var(--mono);font-weight:700;font-size:17px}
 .brand img{height:64px;width:auto;display:block}
-.barright{display:flex;align-items:center;gap:34px}
-.menu{display:flex;align-items:center;gap:34px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.barright{display:flex;align-items:center;gap:30px}
+.menu{display:flex;align-items:center;gap:30px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.12em}
 .menu a{text-decoration:none;padding:10px 0}
 .menu a:hover{text-decoration:underline;text-underline-offset:5px}
-.bar .buy{padding:11px 18px}
-/* the "Menu" button only exists on phones */
+/* a tab that opens a list: the tab name is a button with a small arrow, the list sits under it */
+.group{position:relative}
+.grouphead{background:none;border:0;padding:10px 0;cursor:pointer;white-space:nowrap;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;display:flex;align-items:center;gap:8px}
+.grouphead::after{content:"";width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
+.sub{display:none;position:absolute;left:-20px;top:100%;min-width:230px;background:var(--night);border:1px solid #2e2e2c;border-top:2px solid var(--yellow);padding:8px 20px 10px}
+.sub a{display:block;padding:11px 0;border-bottom:1px solid #2e2e2c;white-space:nowrap}
+.sub a:last-child{border-bottom:0}
+/* the list shows when the mouse is over the tab, when the keyboard is inside it, or after a click (site.js adds "open") */
+.group:hover .sub,.group:focus-within .sub,.group.open .sub{display:block}
+.bar .buy{padding:11px 18px;white-space:nowrap}
+/* the "Menu" button only exists on phones and small screens */
 .menubtn{display:none;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:none;border:1.5px solid var(--chalk);padding:9px 12px;cursor:pointer}
+
+/* screens too narrow for five tabs in a row: the tabs are hidden until "Menu" is pressed,
+   then everything drops down as one list under the bar, each tab name followed by its pages */
+@media (max-width:1240px){
+  .menubtn{display:block}
+  .barright{gap:12px}
+  .menu{display:none}
+  .menu.open{display:block;position:absolute;left:0;right:0;top:100%;background:var(--night);border-top:1px solid #2e2e2c;border-bottom:1px solid #2e2e2c;padding:6px 36px 16px;max-height:calc(100vh - 80px);overflow-y:auto}
+  .menu.open>a{display:block;padding:14px 0;border-top:1px solid #2e2e2c}
+  .menu.open .group{border-top:1px solid #2e2e2c;padding:14px 0 6px}
+  .menu.open .group:first-child{border-top:0}
+  /* here the tab name is only a small heading: its pages are always listed, no second tap */
+  .menu.open .grouphead{padding:0;font-size:11px;color:#8f8d86;cursor:default;pointer-events:none}
+  .menu.open .grouphead::after{display:none}
+  .menu.open .sub{display:block;position:static;min-width:0;background:none;border:0;padding:4px 0 0}
+  .menu.open .sub a{padding:9px 0;border:0}
+}
 @media (max-width:820px){
   .bar{padding:12px 24px;gap:12px}
   .brand{font-size:14px;white-space:nowrap;gap:10px}
   .brand img{height:44px}
   .barright{gap:8px}
-  .bar .buy{padding:9px 12px;font-size:12px;white-space:nowrap}
-  .menubtn{display:block}
-  /* the links are hidden until "Menu" is pressed, then they drop down as a list under the bar */
-  .menu{display:none}
-  .menu.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--night);border-top:1px solid #2e2e2c;border-bottom:1px solid #2e2e2c;padding:4px 24px 12px}
-  .menu.open a{padding:15px 0;border-bottom:1px solid #2e2e2c}
-  .menu.open a:last-child{border-bottom:0}
+  .bar .buy{padding:9px 12px;font-size:12px}
+  .menu.open{padding:6px 24px 16px;max-height:calc(100vh - 68px)}
 }
 
-/* narrow phones: a slightly smaller logo and name, so Donate and Menu still fit */
+/* narrow phones: a slightly smaller logo and name, so the button and Menu still fit */
 @media (max-width:380px){
   .bar{padding:12px 16px}
   .brand{font-size:12px;gap:8px}
   .brand img{height:38px}
+  .bar .buy,.menubtn{padding:9px 9px}
 }
 
 /* 7. Footer ------------------------------------------------ */
