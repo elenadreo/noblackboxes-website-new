@@ -72,7 +72,7 @@ mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:inherit
 /* black with the wallpaper of little robot parts.
    The wallpaper is drawn by ::before, so whatever sits inside the section needs position:relative to stay on top of it. */
 .wall{position:relative;background:var(--night);color:var(--chalk)}
-.wall::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(/image/parts-pattern.svg) 0 0/540px 540px;opacity:.17}
+.wall::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(/image/parts-pattern.svg) 0 0/540px 540px;opacity:.09}
 /* on black: labels turn light, highlighted words become yellow text, buttons lose their dark outline */
 .wall .kicker{color:var(--chalk)}
 .wall .kicker::before{background:var(--chalk)}
