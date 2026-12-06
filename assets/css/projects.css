@@ -40,7 +40,13 @@
 /* the picture at the top of the card: the video's still frame, with a drawn placeholder behind it */
 .projmedia{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;border-bottom:1px solid var(--ink);padding:0;cursor:pointer;overflow:hidden;
   background:#e9e7e0 radial-gradient(circle,#cfcdc6 1px,transparent 1.2px) 7px 7px/14px 14px}
-.projmedia iframe,.projmedia img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;pointer-events:none}
+.projmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* The video's still frame fills the whole picture area, cropped to fit, with no empty bands.
+   A video player cannot be cropped directly, so it is made larger than the area and centred; the area hides the overflow.
+   tall (filmed upright, 9:16): as wide as the card, top and bottom cropped. */
+.projmedia iframe{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:9/16;transform:translateY(-50%);border:0;pointer-events:none}
+/* wide (landscape, 16:9): as tall as the area, left and right cropped */
+.projmedia.wide iframe{left:50%;top:0;width:auto;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
 /* the round "play" mark in the middle */
 .projmedia::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.500z' fill='%23141414'/%3E%3C/svg%3E") center/26px no-repeat;border:1.5px solid var(--ink)}
 /* a project without a video yet: no play mark, just a small note */
@@ -70,6 +76,8 @@ dialog.box::backdrop{background:rgba(16,16,16,.78)}
 .boxbar button:hover{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
 .boxvideo{position:relative;aspect-ratio:16/9;background:#000}
 .boxvideo[hidden]{display:none}
+/* an upright video gets a taller area in the opened box, so it is shown large */
+.boxvideo.tall{aspect-ratio:auto;height:min(72vh,680px)}
 .boxvideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .boxtext{padding:28px 32px 34px}
 .boxtext h2{font-size:clamp(24px,2.6vw,34px);line-height:1.15}

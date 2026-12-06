@@ -56,6 +56,7 @@
     document.getElementById('boxlabel').textContent = card.querySelector('.projbody .tag').textContent;
     // the video only starts loading when the box is opened
     video.hidden = !card.dataset.video;   // some projects have no video yet
+    video.classList.toggle('tall', !!card.querySelector('.projmedia.tall'));   // upright videos get a taller area
     video.innerHTML = !card.dataset.video ? '' : '<iframe src="https://player.vimeo.com/video/' + card.dataset.video + '?badge=0&autopause=0&title=0&byline=0&portrait=0" title="Video of ' +
       card.querySelector('h3').textContent.replace(/"/g, '') + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     // title, builder and the longer text are copied from the card

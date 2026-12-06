@@ -42,7 +42,7 @@
 <section class="projects dots" id="projects">
   <div class="projectsin">
 
-    <!-- The Year, Topic and Level buttons are made automatically from the cards below (see projects.js) -->
+    <!-- The Year and Topic buttons are made automatically from the cards below (see projects.js) -->
     <div class="filters">
       <label class="fld"><span>Search</span><input type="search" id="q" placeholder="Robot or student" autocomplete="off"></label>
       <div class="pillgroups">
@@ -57,6 +57,7 @@
            id          a short name with no spaces (it becomes the link: /projects/#that-name)
            data-year   the year
            data-tags   the topics, separated by commas (they become the Topic buttons)
+           tall/wide   in class='projmedia tall': tall for a video filmed upright, wide for a landscape one
            data-video  the number from the Vimeo address (it appears twice in the block); leave empty if there is no video yet; leave empty if there is no video yet; leave empty if there is no video yet
          then the texts inside. -->
     <div class="grid">
@@ -166,7 +167,8 @@
       </article>
       <!-- ===== PROJECT: CoRA ===== -->
       <article class="proj" id="cora" data-year="2025" data-tags="Vision, Audio, Hardware" data-video="1189170801">
-        <button class="projmedia" type="button" aria-label="Open CoRA">
+        <!-- "tall" = the video was filmed upright (like a phone); use "wide" for a landscape video -->
+        <button class="projmedia tall" type="button" aria-label="Open CoRA">
           <iframe src="https://player.vimeo.com/video/1189170801?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0" title="" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
         </button>
         <div class="projbody">
@@ -193,7 +195,8 @@
       </article>
       <!-- ===== PROJECT: Find Me ===== -->
       <article class="proj" id="find-me" data-year="2025" data-tags="Vision, Neural networks, Hardware" data-video="1189170750">
-        <button class="projmedia" type="button" aria-label="Open Find Me">
+        <!-- "tall" = the video was filmed upright (like a phone); use "wide" for a landscape video -->
+        <button class="projmedia tall" type="button" aria-label="Open Find Me">
           <iframe src="https://player.vimeo.com/video/1189170750?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0" title="" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
         </button>
         <div class="projbody">
@@ -220,7 +223,8 @@
       </article>
       <!-- ===== PROJECT: Wall-E Learns to Fetch ===== -->
       <article class="proj" id="wall-e" data-year="2025" data-tags="Vision, Neural networks, Hardware, Systems" data-video="1189170849">
-        <button class="projmedia" type="button" aria-label="Open Wall-E Learns to Fetch">
+        <!-- "tall" = the video was filmed upright (like a phone); use "wide" for a landscape video -->
+        <button class="projmedia tall" type="button" aria-label="Open Wall-E Learns to Fetch">
           <iframe src="https://player.vimeo.com/video/1189170849?badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;controls=0" title="" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
         </button>
         <div class="projbody">
