@@ -106,6 +106,13 @@ mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:inherit
   .menu.open a:last-child{border-bottom:0}
 }
 
+/* narrow phones: a slightly smaller logo and name, so Donate and Menu still fit */
+@media (max-width:380px){
+  .bar{padding:12px 16px}
+  .brand{font-size:12px;gap:8px}
+  .brand img{height:38px}
+}
+
 /* 7. Footer ------------------------------------------------ */
 .foot{padding:56px 36px 0}
 .footin,.legal{position:relative}
