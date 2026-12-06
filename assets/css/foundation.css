@@ -38,7 +38,7 @@
 .fheroart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(to top,var(--night),transparent)}
 .fhero p{font-size:19px;max-width:520px}
 .fhero .cta{margin-top:44px}
-.fhero .tag{color:#b5b3ac}
+.fhero .charity{margin-top:36px;font-size:11px;line-height:1.4;color:#b5b3ac}
 
 /* 3. What we do -------------------------------------------- */
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
