@@ -7,502 +7,189 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Foundation — No Black Boxes</title>
 
-
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="The No Black Boxes Foundation makes deep technology education accessible to everyone. Registered charity 1218261. We are seeking philanthropic partners for our 2026 launch.">
+<meta name="description" content="The No Black Boxes Foundation pays for people from age 14 to take the hands-on technology course we taught to scientists for 15 years. Registered charity 1218261.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/nbb-foundation/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/nbb-foundation/">
-<meta property="og:title" content="The No Black Boxes Foundation — Making Technology Education Accessible">
-<meta property="og:description" content="The No Black Boxes Foundation makes deep technology education accessible to everyone. Registered charity 1218261. We are seeking philanthropic partners for our 2026 launch.">
+<meta property="og:title" content="The No Black Boxes Foundation">
+<meta property="og:description" content="The No Black Boxes Foundation pays for people from age 14 to take the hands-on technology course we taught to scientists for 15 years. Registered charity 1218261.">
 <meta property="og:image" content="https://www.noblackboxes.org/image/Foundation/230728_J-TYE_UCL_180_Robotics-Workshop_9593A.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/nbb-foundation/">
-<meta name="twitter:title" content="The No Black Boxes Foundation — Making Technology Education Accessible">
-<meta name="twitter:description" content="The No Black Boxes Foundation makes deep technology education accessible to everyone. Registered charity 1218261. We are seeking philanthropic partners for our 2026 launch.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/Foundation/230728_J-TYE_UCL_180_Robotics-Workshop_9593A.webp">
-
-{% include head.html %}
+{% include head-new.html %}
 
 <!-- Styles used only on this page -->
-<style>
-/* SHARED */
-
-.eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;font-weight:500}
-.eyebrow::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
-
-.lead{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:600px;margin-top:1.25rem}
-
-/* HERO */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:64px;overflow:hidden;position:relative}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 4rem;z-index:2}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-
-h1{font-family:var(--font-serif);font-size:clamp(2.4rem,3.5vw,4rem);font-weight:900;line-height:1.08;margin-bottom:1.5rem}
-
-.hero-sub{font-size:1.1rem;color:var(--text-2);line-height:1.85;max-width:460px;margin-bottom:2.5rem}
-.hero-cta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:3rem}
-.hero-note{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.08em;color:var(--text-3);line-height:1.7;max-width:400px}
-.hero-right{border-left:1px solid var(--border);background:var(--bg-2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.hero-img-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:3rem;text-align:center}
-.hero-img-text{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);border:1px dashed var(--border-2);padding:1rem 1.5rem;line-height:1.8}
-
-/* NAV PILLS */
-.nav-pills{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0}
-.nav-pills-inner{display:flex;max-width:1200px;margin:0 auto;padding:0 4rem}
-.nav-pill{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);padding:1.1rem 1.5rem;text-decoration:none;border-right:1px solid var(--border);transition:all .2s;border-bottom:2px solid transparent}
-.nav-pill:first-child{border-left:1px solid var(--border)}
-.nav-pill:hover{color:var(--text);background:var(--bg-3)}
-.nav-pill.active{color:var(--gold);border-bottom-color:var(--gold)}
-
-/* PROBLEM SECTION */
-.problem-section{padding:7rem 0;border-bottom:1px solid var(--border)}
-.problem-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.problem-header{margin-bottom:5rem}
-.problem-header h2{max-width:700px}
-
-.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.problem-card{background:var(--bg-card);padding:3rem 2.5rem;position:relative}
-.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4}
-.problem-num{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:block;font-weight:500}
-.problem-title{font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:1rem}
-.problem-body{font-size:.9rem;color:var(--text-2);line-height:1.8}
-.problem-body strong{color:var(--text);font-weight:600}
-
-/* IMAGE + PULL QUOTE */
-.pull-section{padding:0}
-.pull-inner{max-width:1200px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-top:none}
-.pull-image{min-height:360px;background:var(--bg-2);border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center}
-.pull-img-text{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);border:1px dashed var(--border-2);padding:1rem 1.5rem;line-height:1.8;text-align:center;max-width:280px}
-.pull-text{padding:3.5rem;display:flex;flex-direction:column;justify-content:center;background:var(--bg-card)}
-.pull-quote-text{font-family:var(--font-serif);font-size:clamp(1.3rem,2vw,1.9rem);font-weight:700;line-height:1.25;color:var(--text);margin-bottom:1.5rem}
-.pull-quote-text em{font-style:italic;color:var(--gold)}
-.pull-body{font-size:.92rem;color:var(--text-2);line-height:1.8}
-
-/* SOLUTION */
-.solution-section{padding:7rem 0;background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.solution-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.solution-header{margin-bottom:4rem}
-
-.solution-rows{display:flex;flex-direction:column;gap:2px}
-.solution-row{display:grid;grid-template-columns:80px 1fr 1fr;gap:0;border:1px solid var(--border);overflow:hidden}
-.solution-num-col{background:var(--gold-dim);border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
-.solution-num-text{font-family:var(--font-mono);font-size:1.8rem;font-weight:500;color:var(--gold);opacity:.5;writing-mode:vertical-rl;letter-spacing:.1em}
-.solution-title-col{padding:2.5rem;background:var(--bg-card);border-right:1px solid var(--border)}
-.solution-title{font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:.5rem}
-.solution-tag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500}
-.solution-body-col{padding:2.5rem;background:var(--bg-2)}
-.solution-body{font-size:.9rem;color:var(--text-2);line-height:1.8}
-.solution-body strong{color:var(--text);font-weight:600}
-
-/* THEORY OF CHANGE */
-.theory-section{padding:7rem 0}
-.theory-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.theory-header{text-align:center;margin-bottom:5rem}
-.theory-header h2{max-width:600px;margin:0 auto}
-.theory-header .lead{text-align:center;margin:1.25rem auto 0}
-
-.theory-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.theory-step{background:var(--bg-card);padding:2.5rem 2rem;position:relative;overflow:hidden}
-.theory-step-num{font-family:var(--font-serif);font-size:5rem;font-weight:900;color:var(--gold);opacity:.07;position:absolute;top:-1rem;right:1rem;line-height:1;pointer-events:none}
-.theory-step-tag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block;font-weight:500}
-.theory-step-title{font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:.75rem}
-.theory-step-body{font-size:.84rem;color:var(--text-2);line-height:1.7}
-
-/* THE RESULT */
-.result-section{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 0}
-.result-inner{max-width:1200px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
-.result-left{}
-.result-big{font-family:var(--font-serif);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;line-height:1.15;color:var(--text);margin-top:1.5rem}
-.result-big em{font-style:italic;color:var(--gold)}
-.result-right{display:flex;flex-direction:column;gap:1px;background:var(--border)}
-.result-stat{background:var(--bg-card);padding:2rem;display:flex;flex-direction:column;gap:.3rem}
-.result-stat-num{font-family:var(--font-serif);font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1}
-.result-stat-num sup{font-size:1.2rem}
-.result-stat-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-
-/* GLOBAL REACH */
-.reach-section{padding:7rem 0}
-.reach-inner{max-width:100%;margin:0;padding:0 4rem}
-.reach-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:4rem}
-.reach-map{background:var(--bg-2);border:1px solid var(--border);overflow:hidden}
-.reach-map-text{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);border:1px dashed var(--border-2);padding:1rem 1.5rem;line-height:1.8;text-align:center;max-width:300px}
-.reach-body{font-size:.95rem;color:var(--text-2);line-height:1.85}
-.reach-body strong{color:var(--text);font-weight:600}
-
-/* SUPPORT */
-.support-section{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:7rem 0}
-.support-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.support-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;margin-top:4rem}
-.support-left{}
-.support-ways{display:flex;flex-direction:column;gap:0;margin-top:2rem}
-.support-way{display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--border);align-items:start}
-.support-way:first-child{border-top:1px solid var(--border)}
-.support-way-num{font-family:var(--font-mono);font-size:.7rem;color:var(--gold)}
-.support-way-title{font-family:var(--font-serif);font-size:1rem;font-weight:700;margin-bottom:.3rem;color:var(--text)}
-.support-way-body{font-size:.85rem;color:var(--text-2);line-height:1.7}
-.support-way-body strong{color:var(--text);font-weight:600}
-.support-right{}
-.contact-block{border:1px solid var(--gold-line);background:var(--gold-dim);padding:2.5rem;margin-bottom:2px}
-.contact-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block;font-weight:500}
-.contact-title{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.2}
-.contact-title em{font-style:italic;color:var(--gold)}
-.contact-body{font-size:.9rem;color:var(--text-2);line-height:1.8;margin-bottom:1.5rem}
-.contact-email{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line);padding-bottom:2px;display:inline-block;margin-bottom:1.5rem}
-.contact-email:hover{opacity:.75}
-.partners-block{border:1px solid var(--border);background:var(--bg-card);padding:2rem}
-.partners-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:1.25rem;display:block}
-.partners-logos{display:flex;flex-wrap:wrap;gap:.5rem}
-.partner-logo{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.35rem .8rem}
-
-/* CTA */
-.cta-section{padding:8rem 0;text-align:center}
-.cta-inner{max-width:700px;margin:0 auto;padding:0 2rem}
-.cta-section h2{font-size:clamp(2.2rem,4vw,3.8rem);margin-top:.5rem}
-.cta-body{font-size:1.05rem;color:var(--text-2);margin:1.5rem auto 2.5rem;line-height:1.85}
-.cta-acts{display:flex;gap:1rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
-
-@media(max-width:960px){
-
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-left{padding:5rem 2rem 3rem}
-  .hero-right{display:block!important;height:280px;border-left:none;border-top:1px solid var(--border)}
-  .nav-pills-inner{padding:0 1rem;flex-wrap:wrap}
-  .nav-pill{flex:1 1 45%;text-align:center;border-right:none;border-left:none;border-bottom:1px solid var(--border)}
-  .problem-inner,.solution-inner,.theory-inner,.reach-inner,.support-inner,.pull-inner{padding:0 1.5rem}
-  .problem-grid{grid-template-columns:1fr}
-  .pull-inner{grid-template-columns:1fr}
-  .pull-image{display:block!important;height:280px;border-right:none;border-bottom:1px solid var(--border)}
-  .solution-row{grid-template-columns:1fr}
-  .solution-num-col{display:none}
-  .solution-title-col{border-right:none;border-bottom:1px solid var(--border)}
-  .theory-steps{grid-template-columns:1fr 1fr}
-  .result-inner{grid-template-columns:1fr;gap:3rem}
-  .reach-layout{grid-template-columns:1fr}
-  .support-layout{grid-template-columns:1fr}
-
-  section[style*="grid-template-columns"]{display:flex!important;flex-direction:column!important}
-  section[style*="grid-template-columns"] > div:last-child{height:280px}
-
-  .pull-text{padding:2.5rem 1.5rem}
-  .problem-section,.solution-section,.theory-section,.result-section,.reach-section,.support-section{padding:6rem 0}
-}
-</style>
+<link rel="stylesheet" href="/assets/css/foundation.css">
 </head>
 <body>
 
-{% include nav.html %}
-
-  
-<!-- HERO -->
-    
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">The No Black Boxes Foundation</div>
-    <h1>Those who understand technology<br>will shape <em>the future.</em></h1>
-    <p class="hero-sub">We're making sure no one is left out. The No Black Boxes Foundation is launching in 2026, and is now seeking philanthropic partners.</p>
-    <div class="hero-cta">
-      <a href="#support" class="btn btn-primary">Partner with us</a>
+<!-- ============ 1. HERO ============ -->
+<section class="pagehero fhero wall">
+  {% include nav-new.html %}
+  <div class="fheroin">
+    <div class="fherotext">
+      <span class="kicker">The No Black Boxes Foundation</span>
+      <h1>We taught elite scientists for 15 years. <mark>Now we teach any curious mind.</mark></h1>
+      <p>From age 14, the Foundation pays for people who could not otherwise afford it to build a robot that sees, hears and thinks, and to understand every part of it.</p>
+      <div class="cta">
+        <a class="buy" href="#partner">Partner with us</a>
+        <span class="tag">Registered charity 1218261</span>
+      </div>
     </div>
-    <p class="hero-note">Established in memory of Adam Kampff, the Foundation exists to make high-quality technology education accessible to everyone.</p>
+    <!-- the photograph fills the right of the hero and fades into the black on its left, as on the home page -->
+    <div class="fheroart"><img src="/image/Foundation/foundation-hero.webp" alt="Three participants look closely at a robot one of them is holding"></div>
   </div>
-<div class="hero-right">
-  <img src="../image/Foundation/230728_J-TYE_UCL_180_Robotics-Workshop_9593A.webp" alt="Students at London AI Campus" style="width:100%;height:100%;object-fit:cover;object-position:center">
-</div>
 </section>
 
-<!-- NAV PILLS -->
-<div class="nav-pills">
-  <div class="nav-pills-inner">
-    <a href="#problem" class="nav-pill active">The problem</a>
-    <a href="#solution" class="nav-pill">Our solution</a>
-    <a href="#theory" class="nav-pill">Theory of change</a>
-    <a href="#reach" class="nav-pill">Global reach</a>
-    <a href="#support" class="nav-pill">Partner with us</a>
-  </div>
-</div>
-
-<!-- THE PROBLEM -->
-<section class="problem-section" id="problem">
-  <div class="problem-inner">
-    <div class="problem-header reveal">
-      <div class="eyebrow">The problem</div>
-      <h2>Why we are failing the next<br>generation <em>in technology.</em></h2>
-      <p class="lead">AI and digital systems are accelerating faster than understanding. The gap between those who build technology and those who only use it is widening — and it begins in school.</p>
-    </div>
-
-    <div class="problem-grid">
-      <div class="problem-card reveal">
-        <span class="problem-num">01</span>
-        <div class="problem-title">A society that uses but doesn't understand</div>
-        <p class="problem-body">Most people are taught to use and trust technology, while only a few learn how it actually works. <strong>We are creating a society that relies on powerful systems it does not understand</strong>, at the exact moment those systems are reshaping power, work, and opportunity.</p>
+<!-- ============ 2. WHAT WE DO ============ -->
+<section class="fsec dots" id="what">
+  <div class="fin">
+    <span class="kicker">What we do</span>
+    <h2>Three things, all free to the participant.</h2>
+    <div class="three">
+      <div>
+        <h3>Fully funded courses</h3>
+        <p>Each participant gets the full kit, the lessons and a tutor. 60 participants from different London schools have already taken the course free at the London AI Campus.</p>
       </div>
-      <div class="problem-card reveal rd1">
-        <span class="problem-num">02</span>
-        <div class="problem-title">Exclusion starts in secondary school</div>
-        <p class="problem-body">By secondary school, many <strong>curious and capable students are already excluded from deep understanding</strong>, not because they lack talent or interest, but because education rarely invites them to explore how modern systems actually work.</p>
+      <div>
+        <h3>No expert teacher needed</h3>
+        <p>The usual limit on teaching technology in schools is finding someone who can teach it. We remove it: the lectures are already filmed and the materials are ready to use. Teachers can learn from the same open material, or train with us.</p>
       </div>
-      <div class="problem-card reveal rd2">
-        <span class="problem-num">03</span>
-        <div class="problem-title">Understanding stops where it matters most</div>
-        <p class="problem-body">Most available courses focus on a single technology, digital tool, or predefined project. They rarely explain <strong>how hardware, software, and AI are built, connected, and work together</strong>. Without this foundation, students struggle to move beyond surface-level projects.</p>
+      <div>
+        <h3>An open curriculum</h3>
+        <p>Every lesson is open source and kept up to date, so anyone can check what we teach, or use it.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PULL QUOTE -->
-<div style="border-bottom:1px solid var(--border);position:relative;z-index:1">
-  <div class="pull-inner">
-    <div class="pull-image">
-      <img src="../image/Foundation/230728_J-TYE_UCL_180_Robotics-Workshop_9728.webp" alt="Student at No Black Boxes course" style="width:100%;height:100%;object-fit:cover;object-position:center">
+<!-- ============ 3. THE PROBLEM ============ -->
+<section class="fsec problem wall" id="problem">
+  <div class="fin split">
+    <div>
+      <span class="kicker">The problem</span>
+      <h2>Most people are taught to use technology. <mark>Very few are shown how it works.</mark></h2>
+      <p>By secondary school, many curious and capable students are already shut out. They have the talent and the interest, but school rarely invites them to open the box.</p>
+      <p>Most courses cover one tool or one fixed project, and never explain how hardware, software and AI fit together. We are building a society that relies on powerful systems it does not understand.</p>
     </div>
-    <div class="pull-text reveal">
-      <div class="pull-quote-text">The No Black Boxes Foundation exists to create hands-on, fully open-source courses that explain how modern technology really works, <em>for everyone, everywhere, with no prior experience required.</em></div>
-      <p class="pull-body">We teach modern technology from first principles, atoms, electrons, circuits, with every layer explained clearly and in detail. Learners build real systems step by step, rather than relying on memorised formulas or abstract definitions. No prior experience is required, so no learner is left behind.</p>
-    </div>
-  </div>
-</div>
-
-<!-- THE SOLUTION -->
-<section class="solution-section" id="solution">
-  <div class="solution-inner">
-    <div class="solution-header reveal">
-      <div class="eyebrow">Our solution</div>
-      <h2>Teaching technology<br><em>deeper and earlier.</em></h2>
-      <p class="lead">Three principles that make No Black Boxes different from every other technology education programme.</p>
-    </div>
-
-    <div class="solution-rows">
-      <div class="solution-row reveal">
-        <div class="solution-num-col"><span class="solution-num-text">01</span></div>
-        <div class="solution-title-col">
-          <span class="solution-tag">First principle</span>
-          <div class="solution-title">Nothing is assumed.<br>Nothing is hidden.</div>
-        </div>
-        <div class="solution-body-col">
-          <p class="solution-body">We teach modern technology from first principles, atoms, electrons, circuits, with every layer explained clearly and in full. Learners build real systems step by step. <strong>No prior experience is required</strong>, so no learner is left behind, and confidence grows quickly. Strong foundations last longer: learners understand how technology works at its core, and can transfer that understanding across fields.</p>
-        </div>
-      </div>
-      <div class="solution-row reveal rd1">
-        <div class="solution-num-col"><span class="solution-num-text">02</span></div>
-        <div class="solution-title-col">
-          <span class="solution-tag">Second principle</span>
-          <div class="solution-title">Technology as a connected system,<br>not tools in isolation.</div>
-        </div>
-        <div class="solution-body-col">
-          <p class="solution-body">Most courses teach one platform or device at a time. No Black Boxes teaches how modern technology works <strong>as a connected system</strong>. Learners work with a range of open-source technologies, from commercially available ones (Arduino, Raspberry Pi) to our custom-built hardware, all integrated into one coherent building journey. They understand how hardware, software, and AI interact, depend on one another, and form real-world technologies.</p>
-        </div>
-      </div>
-      <div class="solution-row reveal rd2">
-        <div class="solution-num-col"><span class="solution-num-text">03</span></div>
-        <div class="solution-title-col">
-          <span class="solution-tag">Third principle</span>
-          <div class="solution-title">Direct access to<br>advanced technology.</div>
-        </div>
-        <div class="solution-body-col">
-          <p class="solution-body">Designed by neuroscientists and technologists, our curriculum translates the latest advances in computing, electronics, and AI into hands-on learning for secondary school students. <strong>Learners work directly with the kinds of technologies used in research labs and emerging industries today.</strong> This kind of early access to state-of-the-art technology is exceptionally rare, and it changes what young people believe is possible for them.</p>
-        </div>
-      </div>
-    </div>
+    <img src="/image/Foundation/230728_J-TYE_UCL_180_Robotics-Workshop_9593A.webp" alt="Hands wiring the camera of a robot" loading="lazy">
   </div>
 </section>
 
-<!-- THEORY OF CHANGE -->
-<section class="theory-section" id="theory">
-  <div class="theory-inner">
-    <div class="theory-header reveal">
-      <div class="eyebrow center">Our theory of change</div>
-      <h2>Four steps from<br><em>curiosity to confidence.</em></h2>
-      <p class="lead">We partner with schools, universities, and educational organisations to reach young people with curiosity and potential for technology, and give them a foundation that changes what they believe is possible.</p>
-    </div>
+<!-- ============ 4. OUR SOLUTION (with the theory of change) ============ -->
+<section class="fsec dots" id="solution">
+  <div class="fin">
+    <span class="kicker">Our solution</span>
+    <h2>Teach technology <mark>deeper and earlier.</mark></h2>
 
-    <div class="theory-steps">
-      <div class="theory-step reveal">
-        <div class="theory-step-num">1</div>
-        <span class="theory-step-tag">Step 01</span>
-        <div class="theory-step-title">Start with foundations</div>
-        <p class="theory-step-body">When learners understand technology from first principles, no prior knowledge is required and confidence grows quickly. Every concept is earned, never assumed.</p>
-      </div>
-      <div class="theory-step reveal rd1">
-        <div class="theory-step-num">2</div>
-        <span class="theory-step-tag">Step 02</span>
-        <div class="theory-step-title">Build real systems</div>
-        <p class="theory-step-body">Hands-on construction turns abstract ideas into intuition, making understanding durable and transferable. You only truly know something when you have built it yourself.</p>
-      </div>
-      <div class="theory-step reveal rd2">
-        <div class="theory-step-num">3</div>
-        <span class="theory-step-tag">Step 03</span>
-        <div class="theory-step-title">Connect everything</div>
-        <p class="theory-step-body">Seeing hardware, software, and AI as one connected system allows learners to move beyond isolated tools, and apply understanding across technologies and fields.</p>
-      </div>
-      <div class="theory-step reveal rd3">
-        <div class="theory-step-num">4</div>
-        <span class="theory-step-tag">Step 04</span>
-        <div class="theory-step-title">Expose early learners</div>
-        <p class="theory-step-body">Introducing frontier technology as early as secondary school keeps pathways open, before educational and career choices narrow. Access to the future should not depend on background.</p>
-      </div>
-    </div>
+    <!-- the three principles -->
+    <dl class="principles">
+      <div><dt>Nothing is assumed. Nothing is hidden.</dt><dd>We start from atoms, electrons and circuits and explain every layer. No experience is needed, so no one is left behind.</dd></div>
+      <div><dt>One connected system, not separate tools.</dt><dd>Participants build a single robot in which hardware, software and AI depend on each other, as they do in real technology.</dd></div>
+      <div><dt>The real thing, early.</dt><dd>The curriculum was designed by neuroscientists and engineers, and participants use the kind of hardware found in research labs.</dd></div>
+    </dl>
+
+    <!-- the theory of change, as one row of four steps -->
+    <h3 class="chainhead">Our theory of change</h3>
+    <ol class="chain">
+      <li>We fund a participant</li>
+      <li>They build a real system</li>
+      <li>They understand, not just use</li>
+      <li>Every year we select the participants who did brilliantly</li>
+    </ol>
+    <p class="chainnote">Starting as early as 14 keeps options open, before study and career choices narrow.</p>
   </div>
 </section>
 
-<!-- THE RESULT -->
-<section class="result-section">
-  <div class="result-inner">
-    <div class="result-left reveal">
-      <div class="eyebrow">The result</div>
-      <div class="result-big">Learners leave with a deep, transferable understanding of technology. The essential foundation for anyone who wants to go further in hardware, software, or <em>AI.</em></div>
-      <p style="font-size:.92rem;color:var(--text-2);line-height:1.8;margin-top:1.5rem">They gain the confidence to approach all future learning with clarity, not as users of technology, but as people who understand it well enough to build what comes next.</p>
+<!-- ============ 5. WHERE WE HAVE TAUGHT ============ -->
+<section class="fsec where" id="reach">
+  <div class="fin">
+    <span class="kicker">Where we have taught</span>
+    <h2>Proven with scientists first.</h2>
+    <p class="lead">Before the Foundation existed, this course trained researchers at some of the world's leading institutes. We have shipped kits and taught in every place on this map.</p>
+    <!-- the three results -->
+    <dl class="figures">
+      <div><dt>2,000+</dt><dd>people taught</dd></div>
+      <div><dt>60+</dt><dd>countries</dd></div>
+      <div><dt>15+</dt><dd>years</dd></div>
+    </dl>
+    <ul class="places">
+      <li>Cold Spring Harbor</li><li>UCL</li><li>Sainsbury Wellcome Centre</li><li>MBL</li><li>Cajal Programme</li><li>TENSS</li><li>CNP</li><li>London AI Campus</li>
+    </ul>
+    <img class="map" src="/image/Foundation/Map.webp" alt="World map with a pin on every place where the course has been taught" loading="lazy" width="1372" height="708">
+  </div>
+</section>
+
+<!-- ============ 6. WHAT NEEDS FUNDING ============ -->
+<section class="fsec funding wall" id="funding">
+  <div class="fin">
+    <span class="kicker">What needs funding</span>
+    <h2>Two things need funding: the participants and the people who teach them.</h2>
+    <div class="two">
+      <div class="fund">
+        <h3>Fund participants</h3>
+        <p class="price">£670</p>
+        <p>puts one participant through the whole course: the kit, the lessons and the tutoring. A class of 30 costs £20,100. Our goal is 1,000 participants a year.</p>
+        <!-- opens an email with the subject already filled in. When the JustGiving page is ready, put its address in place of the mailto: link -->
+        <a class="buy" href="mailto:info@noblackboxes.org?subject=I%20would%20like%20to%20fund%20a%20participant">Fund a participant</a>
+      </div>
+      <div class="fund">
+        <h3>Fund the team</h3>
+        <p>Core funding pays the salaries of the four people who write the curriculum and keep it up to date as technology changes.</p>
+        <p>That team does not need to grow as we do. The lectures are recorded and the teaching assistants are mainly volunteers, so reaching more participants means sending more kits, not hiring more staff.</p>
+        <a class="ghost" href="mailto:info@noblackboxes.org?subject=I%20would%20like%20to%20fund%20the%20team">Fund the team</a>
+      </div>
     </div>
-    <div class="result-right reveal rd2">
-      <div class="result-stat">
-        <div class="result-stat-num">2000<sup>+</sup></div>
-        <div class="result-stat-label">Students trained worldwide</div>
+    <p class="giving">Both buttons open an email to <a href="mailto:info@noblackboxes.org">info@noblackboxes.org</a>. We reply with bank details and a Gift Aid form.</p>
+    <p class="backers"><span class="tag">Supported by</span> Sainsbury Wellcome Centre <i></i> Allen Institute <i></i> OceanRe</p>
+  </div>
+</section>
+
+<!-- ============ 7. WHO WE ARE ============ -->
+<section class="fsec dots" id="who">
+  <div class="fin">
+    <span class="kicker">Who we are</span>
+    <h2>The people behind the Foundation.</h2>
+    <div class="two who">
+      <div>
+        <h3>In memory of Adam Kampff, 1979 – 2025</h3>
+        <p>For over 15 years, Adam Kampff and Elena Dreosti, both neuroscientists, taught advanced technologies to scientists and researchers all over the world.</p>
+        <p>Following Adam's death, Elena established the Foundation to preserve, develop and scale his approach, so it can reach future generations of learners.</p>
+        <p class="links"><a class="quiet" href="/our-story/">Read the story</a></p>
       </div>
-      <div class="result-stat">
-        <div class="result-stat-num">60<sup>+</sup></div>
-        <div class="result-stat-label">Countries reached</div>
-      </div>
-      <div class="result-stat">
-        <div class="result-stat-num">15<sup>+</sup></div>
-        <div class="result-stat-label">Years of curriculum development</div>
-      </div>
-      <div class="result-stat">
-        <div class="result-stat-num">1000</div>
-        <div class="result-stat-label">Target students per year</div>
+      <div>
+        <h3>Trustees</h3>
+        <dl class="trustees">
+          <div><dt>Elena Dreosti, Chair</dt><dd>Neuroscientist, co-founder of No Black Boxes and Honorary Senior Research Fellow at UCL.</dd></div>
+          <div><dt>Peter Vincent</dt><dd>Neuroscientist and entrepreneur. Founder and CEO of Veriphi Labs, formerly a researcher at the Sainsbury Wellcome Centre.</dd></div>
+          <div><dt>Giovanna Lalli</dt><dd>Neuroscientist and Director of Strategy &amp; Operations at LifeArc.</dd></div>
+        </dl>
+        <p class="links"><a class="quiet" href="/governance/">Governance and advisory boards</a></p>
+        <!-- add here when ready: a link to the theory of change PDF, and to the annual accounts -->
       </div>
     </div>
   </div>
 </section>
 
-<!-- GLOBAL REACH -->
-<section class="reach-section" id="reach">
-  <div class="reach-inner">
-    <div class="reveal">
-      <div class="eyebrow">Global reach</div>
-      <h2>A proven methodology,<br><em>delivered worldwide.</em></h2>
-      <p class="lead" style="max-width:none">This map is a record of our proven logistical and educational reach. We have successfully delivered high-level, hands-on training to every location shown, shipping physical hardware kits directly to partners and individuals around the world.</p>
-    </div>
-    
-    <div style="margin-top:2rem">
-      <div class="reach-map reveal" style="margin-bottom:2rem">
-        <img src="../image/Foundation/Map.webp" alt="World map of No Black Boxes reach" style="width:100%;height:auto;display:block">
-      </div>
-      <div class="reach-body reveal rd1">
-        
-        <p style="font-size:.95rem;color:var(--text-2);line-height:1.85;margin-bottom:1.5rem">Having already demonstrated that our hands-on, digital-physical methodology is <strong>globally scalable</strong> for the scientific community, we are now expanding our mission to secondary school students.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">Cold Spring Harbor</span>
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">TENSS</span>
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">CNP</span>
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">SWC</span>
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">UCL</span>
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">MBL</span>
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">Cajal Programme</span>
-          <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem">London AI Campus</span>
-        </div>
-      </div>
+<!-- ============ 8. PARTNER WITH US ============ -->
+<section class="fsec partner wall" id="partner">
+  <div class="fin">
+    <span class="kicker">Partner with us</span>
+    <h2>Fund one participant, one class, <mark>or the team behind them.</mark></h2>
+    <p class="lead">We are looking for foundations, companies and individuals who believe that understanding technology should not be a privilege. Tell us what you would like to fund, and we will show you what it paid for.</p>
+    <div class="cta">
+      <a class="buy" href="mailto:info@noblackboxes.org">Write to us</a>
+      <a class="quiet" href="mailto:info@noblackboxes.org">info@noblackboxes.org</a>
     </div>
   </div>
 </section>
 
-<!-- SUPPORT -->
-<section class="support-section" id="support">
-  <div class="support-inner">
-    <div class="reveal">
-      <div class="eyebrow">Partner with us</div>
-      <h2>Support the launch of<br><em>No Black Boxes Foundation.</em></h2>
-      <p class="lead">We are seeking philanthropic partners, foundations, and aligned supporters who share our belief that understanding technology should not be a privilege, and that early access to foundational knowledge can shape futures.</p>
-    </div>
-
-    <div class="support-layout">
-      <div class="support-left">
-        <p style="font-size:.95rem;color:var(--text-2);line-height:1.85;margin-bottom:2rem">We invite partners to help us launch this work at a moment when it matters most. Your support will help us to:</p>
-        <div class="support-ways">
-          <div class="support-way reveal rd1">
-            <div class="support-way-num">01</div>
-            <div>
-              <div class="support-way-title">Deliver fully funded courses</div>
-              <p class="support-way-body">So students can participate regardless of background. We aim to reach <strong>1,000 students per year</strong>.</p>
-            </div>
-          </div>
-          <div class="support-way reveal rd2">
-            <div class="support-way-num">02</div>
-            <div>
-              <div class="support-way-title">Train educators and mentors</div>
-              <p class="support-way-body">To run No Black Boxes in local schools and communities, building capacity that outlasts any single course.</p>
-            </div>
-          </div>
-          <div class="support-way reveal rd3">
-            <div class="support-way-num">03</div>
-            <div>
-              <div class="support-way-title">Expand the open-source curriculum</div>
-              <p class="support-way-body">Ensuring it remains current, rigorous, and widely accessible, updated as technology evolves.</p>
-            </div>
-          </div>
-          <div class="support-way reveal rd4">
-            <div class="support-way-num">04</div>
-            <div>
-              <div class="support-way-title">Build sustainable pathways</div>
-              <p class="support-way-body">Connecting learners to academia, research, and emerging technology careers, so early understanding translates into opportunity.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="support-right">
-        <div class="contact-block reveal rd1">
-          <span class="contact-label">Get in touch</span>
-          <div class="contact-title">Ready to partner?<br><em>We'd love to hear from you.</em></div>
-          <p class="contact-body">We invite those who share our belief to get in touch. Whether you are a foundation, a company, or an individual supporter, early partners help shape what this becomes.</p>
-          <a href="mailto:info@noblackboxes.org" class="contact-email">info@noblackboxes.org →</a>
-          <a href="mailto:info@noblackboxes.org" class="btn btn-primary" style="display:block;text-align:center">Partner with us</a>
-        </div>
-
-        <div class="partners-block reveal rd2" style="margin-top:2px">
-          <span class="partners-label">Early supporters and collaborators</span>
-          <div class="partners-logos">
-            <span class="partner-logo">Cajal Programme</span>
-            <span class="partner-logo">London AI Campus</span>
-            <span class="partner-logo">+ Your organisation</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- NEWSLETTER -->
-<section style="padding:5rem 2rem;background:var(--bg-2);border-top:1px solid var(--border);text-align:center">
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:.5rem">Be the first to know.</h2>
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;font-style:italic;color:var(--gold);margin-bottom:2.5rem">Join our newsletter.</h2>
-  
-  
-  <form action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank" style="max-width:580px;margin:0 auto">
-    <input type="hidden" name="formID" value="241096255305352">
-    <div style="display:flex;align-items:center;gap:.75rem">
-      <input type="text" name="q4_name[first]" placeholder="First name" style="flex:1;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <input type="email" name="q5_email" placeholder="Email address" style="flex:1.4;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <button type="submit" style="background:var(--gold);color:var(--bg);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.75rem 1.5rem;cursor:pointer;font-weight:500;white-space:nowrap">Subscribe</button>
-    </div>
-  </form>
-
-  
-</section>
-
-
-{% include footer.html %}
+{% include footer-new.html %}
 
 </body>
 </html>
