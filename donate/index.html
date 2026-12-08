@@ -42,108 +42,132 @@
   </div>
 </section>
 
-<!-- ============ 2. WHAT YOU CAN FUND: THE ROBOT, PART BY PART ============ -->
-<!-- "Fund a kit" on the Foundation page lands here (#kit).
-     Each step is one <li>: a drawing, an amount, a name and one sentence.
-     The drawings are made from the robot's own 3D model and live in /image/donate/ -->
+<!-- ============ 2. CHOOSE WHAT TO FUND ============ -->
+<!-- Each card is a choice the visitor can click. In the code a card is a <label> with a hidden round
+     button (<input type="radio">) inside it: value = the amount in pounds, data-ref = the payment reference.
+     "Fund a kit" on the Foundation page lands here (#kit). The drawings live in /image/donate/ -->
 <section class="fsec dots" id="kit">
   <div class="fin">
-    <span class="kicker">Fund a robot</span>
+    <span class="kicker">Step 1 · Choose</span>
     <h2>Build a robot with us, <mark>one part at a time.</mark></h2>
-    <p class="lead">Every amount helps. Here is what yours could pay for.</p>
-    <ol class="ladder">
-      <li>
+    <p class="lead">Click a part to fund it. Here is what your gift could pay for.</p>
+    <div class="ladder" role="radiogroup" aria-label="What would you like to fund?">
+      <label class="step">
+        <input type="radio" name="gift" value="15" data-for="the ears" data-ref="KIT">
         <img src="/image/donate/ears.webp" alt="Two small microphone boards" width="720" height="480" loading="lazy">
-        <p class="amount">£15</p>
-        <h3>The ears</h3>
-        <p>Two microphones, so one robot can hear.</p>
-      </li>
-      <li>
+        <span class="amount">£15</span>
+        <span class="name">The ears</span>
+        <span class="what">Two microphones, so one robot can hear.</span>
+      </label>
+      <label class="step">
+        <input type="radio" name="gift" value="25" data-for="the eyes" data-ref="KIT">
         <img src="/image/donate/eyes.webp" alt="A camera on its mount" width="720" height="480" loading="lazy">
-        <p class="amount">£25</p>
-        <h3>The eyes</h3>
-        <p>The camera that lets it see.</p>
-      </li>
-      <li>
+        <span class="amount">£25</span>
+        <span class="name">The eyes</span>
+        <span class="what">The camera that lets it see.</span>
+      </label>
+      <label class="step">
+        <input type="radio" name="gift" value="55" data-for="the brain" data-ref="KIT">
         <img src="/image/donate/brain.webp" alt="A small computer board" width="720" height="480" loading="lazy">
-        <p class="amount">£55</p>
-        <h3>The brain</h3>
-        <p>The computer at the centre of one robot.</p>
-      </li>
-      <li>
+        <span class="amount">£55</span>
+        <span class="name">The brain</span>
+        <span class="what">The computer at the centre of one robot.</span>
+      </label>
+      <label class="step">
+        <input type="radio" name="gift" value="120" data-for="the spine" data-ref="KIT">
         <img src="/image/donate/spine.webp" alt="The flat body of the robot with its power board" width="720" height="480" loading="lazy">
-        <p class="amount">£120</p>
-        <h3>The spine</h3>
-        <p>The body, the power board and the battery that carry everything else.</p>
-      </li>
-      <li>
+        <span class="amount">£120</span>
+        <span class="name">The spine</span>
+        <span class="what">The body, the power board and the battery that carry everything else.</span>
+      </label>
+      <label class="step">
+        <input type="radio" name="gift" value="670" data-for="a whole robot" data-ref="KIT">
         <img src="/image/donate/robot.webp" alt="The complete robot on its two wheels" width="720" height="480" loading="lazy">
-        <p class="amount">£670</p>
-        <h3>A whole robot</h3>
-        <p>Every part, shipped, with one participant's place on the course.</p>
-      </li>
-      <li>
+        <span class="amount">£670</span>
+        <span class="name">A whole robot</span>
+        <span class="what">Every part, shipped, with one participant's place on the course.</span>
+      </label>
+      <label class="step">
+        <input type="radio" name="gift" value="2000" data-for="a classroom set" data-ref="KIT">
         <img src="/image/donate/classroom.webp" alt="Three complete robots side by side" width="720" height="480" loading="lazy">
-        <p class="amount">£2,000</p>
-        <h3>A classroom set</h3>
-        <p>Three robots that stay in a school and are reused every year.</p>
-      </li>
-    </ol>
-    <p class="ref"><b>Payment reference</b> KIT</p>
+        <span class="amount">£2,000</span>
+        <span class="name">A classroom set</span>
+        <span class="what">Three robots that stay in a school and are reused every year.</span>
+      </label>
+
+      <!-- the seventh choice: the people. "Fund the course" on the Foundation page lands here (#course) -->
+      <label class="step wide" id="course">
+        <input type="radio" name="gift" value="other" data-for="the course" data-ref="COURSE">
+        <span class="name">Or back the people behind it</span>
+        <span class="what">The parts only become a robot because four people build the course, film the lectures and keep it at university level as technology changes. That team does not need to grow as we do, so your gift reaches further every year.</span>
+        <span class="other">I would like to give £ <input type="number" id="otheramount" min="1" step="1" inputmode="numeric" placeholder="amount" aria-label="Amount in pounds"> to the course</span>
+      </label>
+    </div>
   </div>
 </section>
 
-<!-- ============ 3. OR FUND THE PEOPLE ============ -->
-<!-- "Fund the course" on the Foundation page lands here (#course) -->
-<section class="fsec people" id="course">
-  <div class="fin">
-    <span class="kicker">Fund the course</span>
-    <h2>Or back the people behind it.</h2>
-    <p class="lead">The parts only become a robot because four people build the course, film the lectures and keep it at university level as technology changes.</p>
-    <p class="lead">Any amount helps, and because that team does not need to grow as we do, your gift reaches further every year.</p>
-    <p class="ref"><b>Payment reference</b> COURSE</p>
-    <div class="cta"><a class="buy" href="#how">How to give</a></div>
+<!-- ============ 3. YOUR GIFT: WHO IS GIVING, AND GIFT AID ============ -->
+<section class="fsec people" id="gift">
+  <div class="fin narrow">
+    <span class="kicker">Step 2 · Your gift</span>
+    <!-- this sentence is rewritten by donate.js when a card is chosen -->
+    <h2 id="summary">Choose a card above to begin.</h2>
+
+    <fieldset class="choice">
+      <legend>Donation type</legend>
+      <label><input type="radio" name="who" value="personal" checked> This is a personal donation</label>
+      <label><input type="radio" name="who" value="company"> This donation is made on behalf of a company</label>
+    </fieldset>
+
+    <!-- Gift Aid is for personal donations only: donate.js hides this block for a company -->
+    <fieldset class="choice" id="giftaid">
+      <legend>Gift Aid</legend>
+      <!-- this sentence is rewritten by donate.js with the real amounts -->
+      <p id="giftaidline">If you pay UK tax, Gift Aid adds 25% to your donation at no extra cost to you.</p>
+      <p class="small">Gift Aid is a government scheme that lets UK charities reclaim the tax you have already paid on your donation.</p>
+      <label><input type="radio" name="aid" value="yes"> I am a UK taxpayer and would like The No Black Boxes Foundation to claim Gift Aid on this donation</label>
+      <label><input type="radio" name="aid" value="no" checked> I do not wish to claim Gift Aid, or I am not a UK taxpayer</label>
+      <!-- shown only when "yes" is chosen -->
+      <p class="note" id="aidnote" hidden>Thank you. To claim it we need a short signed declaration from you. Write to <a href="mailto:info@noblackboxes.org?subject=Gift%20Aid%20declaration">info@noblackboxes.org</a> and we will send it by return.</p>
+    </fieldset>
+    <p class="note" id="companynote" hidden>Gift Aid applies to personal donations only. If your company needs a receipt or an invoice, write to <a href="mailto:info@noblackboxes.org?subject=Company%20donation">info@noblackboxes.org</a>.</p>
   </div>
 </section>
 
 <!-- ============ 4. HOW TO GIVE ============ -->
 <section class="fsec how wall" id="how">
   <div class="fin">
-    <span class="kicker">How to give</span>
-    <h2>By bank transfer, straight to the Foundation.</h2>
-    <p class="lead">Nothing is taken in fees, so the whole of your gift arrives.</p>
+    <span class="kicker">Step 3 · Give</span>
+    <h2>Two ways to give.</h2>
 
     <div class="two">
-      <!-- the Foundation's bank details -->
-      <dl class="bank">
-        <div><dt>Account name</dt><dd>The No Black Boxes Foundation</dd></div>
-        <div><dt>Bank</dt><dd>Barclays</dd></div>
-        <div><dt>Sort code</dt><dd>20-76-90</dd></div>
-        <div><dt>Account number</dt><dd>53801268</dd></div>
-        <div><dt>Reference</dt><dd>KIT or COURSE</dd></div>
-      </dl>
+      <!-- A. BY CARD. This panel stays hidden until a payment link exists for the chosen amount.
+           The links are listed at the top of /assets/js/donate.js -->
+      <div class="pay" id="cardpanel" hidden>
+        <h3>By card</h3>
+        <p>Pay securely by card, Apple Pay or Google Pay. The payment page opens in a new tab.</p>
+        <a class="buy" id="cardbutton" href="#" target="_blank" rel="noopener">Give by card</a>
+      </div>
 
-      <div class="extra">
-        <h3>UK taxpayer? Add 25% with Gift Aid</h3>
-        <p>If you pay UK tax, we can claim an extra 25p for every £1 you give, at no cost to you. Send us an email and we will reply with the short declaration form.</p>
-        <p class="links"><a href="mailto:info@noblackboxes.org?subject=Gift%20Aid%20declaration">info@noblackboxes.org</a></p>
+      <!-- B. BY BANK TRANSFER: the Foundation's bank details. The Amount and Reference lines follow the chosen card -->
+      <div class="pay">
+        <h3>By bank transfer</h3>
+        <p>Nothing is taken in fees, so the whole of your gift arrives.</p>
+        <dl class="bank">
+          <div><dt>Account name</dt><dd>The No Black Boxes Foundation</dd></div>
+          <div><dt>Bank</dt><dd>Barclays</dd></div>
+          <div><dt>Sort code</dt><dd>20-76-90</dd></div>
+          <div><dt>Account number</dt><dd>53801268</dd></div>
+          <div><dt>Amount</dt><dd id="bankamount">Your choice</dd></div>
+          <div><dt>Reference</dt><dd id="bankref">KIT or COURSE</dd></div>
+        </dl>
+      </div>
 
+      <div class="pay extra">
         <h3>Giving from outside the UK?</h3>
-        <p>Write to the same address and we will send the international payment details.</p>
+        <p>Write to <a href="mailto:info@noblackboxes.org?subject=International%20donation">info@noblackboxes.org</a> and we will send the international payment details.</p>
       </div>
     </div>
-
-    <!-- GIVE ONLINE BY CARD
-         When JustGiving (or another service) is ready:
-         1. put its address in place of PASTE-LINK-HERE below
-         2. delete the two lines marked "delete this line"
-         The button then appears on the page. -->
-    <!-- delete this line
-    <div class="cta online">
-      <a class="buy" href="PASTE-LINK-HERE" target="_blank" rel="noopener">Give online by card</a>
-      <span class="mailto">Opens our secure donation page in a new tab</span>
-    </div>
-    delete this line -->
   </div>
 </section>
 
@@ -162,6 +186,9 @@
 </section>
 
 {% include footer-new.html %}
+
+<!-- Script used only on this page: follows the chosen card and fills in the amounts -->
+<script src="/assets/js/donate.js"></script>
 
 </body>
 </html>

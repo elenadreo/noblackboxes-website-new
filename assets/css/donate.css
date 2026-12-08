@@ -5,54 +5,79 @@
 
    Contents
    1. Page header: the charity number
-   2. What you can fund: the ladder of six steps, and the people
-   3. How to give: the bank details
-   4. Phones and small screens
+   2. Step 1: the cards to choose from
+   3. Step 2: donation type and Gift Aid
+   4. Step 3: how to give (card and bank details)
+   5. Phones and small screens
    ============================================================ */
 
 /* 1. Page header ------------------------------------------- */
 .pagehero .charity{margin-top:32px;font-size:11px;line-height:1.4;color:#b5b3ac}
 .pagehero .charity a{color:inherit;text-underline-offset:4px}
 
-/* 2. What you can fund ------------------------------------- */
-/* the ladder: six steps, three to a row. Each is a drawing, an amount, a name and one sentence */
-.ladder{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.ladder li{background:var(--paper);border:1.5px solid var(--ink);padding:0 26px 28px;scroll-margin-top:24px}
-.ladder img{display:block;width:100%;height:auto;margin:10px 0 6px}
-.ladder .amount{margin:0;padding-top:18px;border-top:1.5px solid var(--ink);font-family:var(--mono);font-weight:700;font-size:44px!important;line-height:1;letter-spacing:-.04em}
+/* 2. Step 1: the cards ------------------------------------- */
+/* six cards, three to a row; each one is clickable */
+.ladder{margin:48px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.step{position:relative;display:block;background:var(--paper);border:1.5px solid var(--ink);padding:0 26px 28px;cursor:pointer;scroll-margin-top:24px}
+.step:hover{box-shadow:6px 6px 0 var(--ink)}
+/* the round button itself is hidden: the whole card is the button */
+.step input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+/* the chosen card: thick border, yellow corner tag saying "Chosen" */
+.step:has(input[type=radio]:checked){border-width:3px;padding:0 24.5px 26.5px;box-shadow:6px 6px 0 var(--yellow)}
+.step:has(input[type=radio]:checked)::after{content:"Chosen";position:absolute;top:-1.5px;right:-1.5px;background:var(--yellow);border:1.5px solid var(--ink);padding:5px 10px;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.step:has(input[type=radio]:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.step img{display:block;width:100%;height:auto;margin:10px 0 6px}
+.step span{display:block}
 /* the amount sits on a yellow marker stroke */
-.ladder .amount{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%) no-repeat left bottom/0 100%;display:inline-block;background-size:100% 100%;border-top:0;padding:0 4px;margin-top:18px}
-.ladder h3{margin-top:14px}
-.ladder h3+p{margin-top:6px;font-size:17px}
-/* the word to write as the payment reference */
-.ref{margin-top:36px!important;font-family:var(--mono);font-weight:700;font-size:20px!important}
-.ref b{display:block;margin-bottom:4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--soft)}
+.step .amount{display:inline-block;margin-top:18px;padding:0 4px;font-family:var(--mono);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.04em;background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%)}
+.step .name{margin-top:14px;font-family:var(--mono);font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.3}
+.step .what{margin-top:6px;font-size:17px;line-height:1.55}
+/* the seventh card (the people) runs the full width */
+.step.wide{grid-column:1/-1;padding-top:8px;border-top:6px solid var(--yellow)}
+.step.wide:has(input[type=radio]:checked){padding-top:6.5px;border-top-width:6px}
+.step.wide .what{max-width:70ch}
+.step .other{margin-top:20px;font-family:var(--mono);font-weight:700;font-size:18px}
+.step .other input{width:130px;margin:0 6px;padding:8px 10px;font:inherit;border:1.5px solid var(--ink);background:#fff;border-radius:0}
+
+/* 3. Step 2: donation type and Gift Aid --------------------- */
 .people{border-top:1px solid var(--ink)}
-/* the email address written out next to a button */
+.narrow{max-width:1180px}
+.narrow>*{max-width:760px}
+#summary{max-width:none}
+.choice{margin:36px 0 0;padding:0;border:0;border-top:2px solid var(--ink)}
+.choice legend{float:left;width:100%;padding:18px 0 6px;font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.choice label{clear:both;display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:18px;line-height:1.5;cursor:pointer}
+.choice input[type=radio]{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:var(--ink)}
+.choice p{clear:both;margin:8px 0 6px}
+#giftaidline{font-weight:600}
+.small{font-size:15px!important;color:var(--soft)}
+.note{margin-top:16px!important;padding:14px 18px;background:rgba(255,212,0,.22);border-left:4px solid var(--yellow);font-size:17px!important}
+
+/* 4. Step 3: how to give ----------------------------------- */
+.pay h3{color:var(--chalk)}
+.pay h3+p{margin-top:10px}
+.pay .buy{margin-top:22px}
+.pay a:not(.buy){color:var(--yellow);text-underline-offset:4px}
+/* the bank details: one line each, label on the left, value on the right in large type */
+.bank{margin:22px 0 0;border:1px solid #3a3a37;border-top:2px solid var(--yellow);background:rgba(16,16,16,.6);padding:6px 26px}
+.bank>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid #2e2e2c}
+.bank>div:first-child{border-top:0}
+.bank dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b5b3ac}
+.bank dd{margin:0;font-family:var(--mono);font-weight:700;font-size:19px!important;color:var(--chalk);text-align:right;user-select:all}
+/* the amount and reference light up once a card is chosen */
+.bank dd.set{color:var(--yellow)}
 .mailto{font-family:var(--mono);font-size:13px}
 .cta{align-items:center;gap:12px 20px}
 
-/* 3. How to give ------------------------------------------- */
-/* the bank details: one line each, label on the left, value on the right in large type */
-.bank{margin:0;border:1px solid #3a3a37;border-top:2px solid var(--yellow);background:rgba(16,16,16,.6);padding:10px 30px}
-.bank>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-top:1px solid #2e2e2c}
-.bank>div:first-child{border-top:0}
-.bank dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b5b3ac}
-.bank dd{margin:0;font-family:var(--mono);font-weight:700;font-size:20px!important;color:var(--chalk);text-align:right;user-select:all}
-.extra h3{color:var(--chalk)}
-.extra h3+p{margin-top:10px}
-.extra h3:not(:first-child){margin-top:36px}
-.extra .links{margin-top:12px!important}
-.extra a{color:var(--yellow);font-family:var(--mono);font-size:15px;text-underline-offset:4px}
-.online{margin-top:44px}
-
-/* 4. Phones and small screens ------------------------------ */
+/* 5. Phones and small screens ------------------------------ */
 @media (max-width:980px){
   .ladder{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 }
 @media (max-width:820px){
   .ladder{grid-template-columns:1fr;max-width:440px}
-  .ladder .amount{font-size:38px!important}
-  .bank{padding:6px 20px}
-  .bank dd{font-size:17px!important}
+  .step .amount{font-size:38px}
+  .step:hover{box-shadow:none}
+  .choice label{font-size:17px}
+  .bank{padding:4px 18px}
+  .bank dd{font-size:16px!important}
 }

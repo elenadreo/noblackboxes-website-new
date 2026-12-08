@@ -1,0 +1,91 @@
+/* No Black Boxes: script for the Donate page.
+   It follows what the visitor chooses, moves the page on to step 2, and rewrites four things on the page:
+   the sentence under "Your gift", the Gift Aid sentence, the bank transfer lines, and the card button.
+   Nothing is sent anywhere by this script. */
+
+/* ---- CARD PAYMENT LINKS -------------------------------------------------
+   Paste each Stripe payment link between the quotes, next to its amount.
+   "other" is the link where the donor types the amount (used for the course).
+   While a link is empty, the "By card" panel stays hidden for that amount. */
+const CARD_LINKS = {
+  15:    '',
+  25:    '',
+  55:    '',
+  120:   '',
+  670:   '',
+  2000:  '',
+  other: ''
+};
+
+(function () {
+  const pounds = n => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const el = id => document.getElementById(id);
+  const other = el('otheramount');
+
+  /* Reads the page and returns the current choice: the amount, what it is for, and the payment reference. */
+  function choice() {
+    const card = document.querySelector('input[name=gift]:checked');
+    if (!card) return null;
+    const typed = card.value === 'other';
+    const amount = typed ? parseFloat(other.value) : parseFloat(card.value);
+    return { amount: amount > 0 ? amount : 0, typed: typed, what: card.dataset.for, ref: card.dataset.ref };
+  }
+
+  /* Rewrites the page to match the current choice. Runs after every click or keystroke. */
+  function update() {
+    const c = choice();
+    const company = document.querySelector('input[name=who]:checked').value === 'company';
+    const aid = document.querySelector('input[name=aid]:checked').value === 'yes';
+
+    /* a company cannot use Gift Aid, so that block is swapped for a short note */
+    el('giftaid').hidden = company;
+    el('companynote').hidden = !company;
+    el('aidnote').hidden = !aid;
+
+    if (!c) return;   // nothing chosen yet: leave the opening text as it is
+
+    /* 1. the sentence under "Your gift" */
+    el('summary').textContent = c.amount
+      ? 'You are giving ' + pounds(c.amount) + ' for ' + c.what + '.'
+      : 'Type the amount you would like to give to the course.';
+
+    /* 2. the Gift Aid sentence: 25% on top */
+    el('giftaidline').textContent = c.amount
+      ? 'Your donation of ' + pounds(c.amount) + ' becomes ' + pounds(c.amount * 1.25) + ' with Gift Aid, at no extra cost to you.'
+      : 'If you pay UK tax, Gift Aid adds 25% to your donation at no extra cost to you.';
+
+    /* 3. the bank transfer lines */
+    el('bankamount').textContent = c.amount ? pounds(c.amount) : 'Your choice';
+    el('bankref').textContent = c.ref;
+    el('bankamount').classList.toggle('set', !!c.amount);
+    el('bankref').classList.add('set');
+
+    /* 4. the card button: shown only if a payment link exists for this amount */
+    const link = c.typed ? CARD_LINKS.other : (CARD_LINKS[c.amount] || CARD_LINKS.other);
+    el('cardpanel').hidden = !link;
+    if (link) {
+      el('cardbutton').href = link;
+      el('cardbutton').textContent = c.amount ? 'Give ' + pounds(c.amount) + ' by card' : 'Give by card';
+    }
+  }
+
+  document.querySelectorAll('input[name=gift], input[name=who], input[name=aid]').forEach(i => i.addEventListener('change', update));
+
+  /* After a card is chosen, the page moves down to step 2 ("Your gift").
+     The course card is the exception: there the cursor goes into the amount box first,
+     and the page moves on once an amount has been typed (on Enter, or on leaving the box). */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // some people switch animations off
+  const toStep2 = () => el('gift').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  document.querySelectorAll('input[name=gift]').forEach(i => i.addEventListener('change', () => {
+    if (i.value === 'other') other.focus(); else toStep2();
+  }));
+  other.addEventListener('change', () => { if (parseFloat(other.value) > 0) toStep2(); });
+  other.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); other.blur(); } });
+  /* typing an amount also chooses the course card */
+  other.addEventListener('input', () => { document.querySelector('#course input[type=radio]').checked = true; update(); });
+  other.addEventListener('focus', () => { document.querySelector('#course input[type=radio]').checked = true; update(); });
+
+  /* arriving from the "Fund the course" button (address ends in #course): choose that card */
+  if (location.hash === '#course') document.querySelector('#course input[type=radio]').checked = true;
+  update();
+})();
