@@ -1,7 +1,7 @@
 /* No Black Boxes: script for the Donate page.
    It follows what the visitor chooses, moves the page on to step 2, and rewrites four things on the page:
    the sentence under "Your gift", the Gift Aid sentence, the bank transfer lines, and the card button.
-   Nothing is sent anywhere by this script. */
+   When the visitor presses "Continue", the details they typed are sent to the Foundation's JotForm. */
 
 /* ---- CARD PAYMENT LINKS -------------------------------------------------
    Paste each Stripe payment link between the quotes, next to its amount.
@@ -40,7 +40,14 @@ const CARD_LINKS = {
     /* a company cannot use Gift Aid, so that block is swapped for a short note */
     el('giftaid').hidden = company;
     el('companynote').hidden = !company;
-    el('aidnote').hidden = !aid;
+
+    /* the home address is only asked for when Gift Aid is claimed; then name, address and postcode become compulsory */
+    const claim = aid && !company;
+    el('address').hidden = !claim;
+    ['f_first', 'f_last', 'f_addr1', 'f_post'].forEach(id => { el(id).required = claim; });
+    el('detailshint').textContent = claim
+      ? 'To claim Gift Aid we need your full name and home address.'
+      : 'Optional. Leave your email if you would like us to thank you and confirm your gift.';
 
     if (!c) return;   // nothing chosen yet: leave the opening text as it is
 
@@ -84,6 +91,31 @@ const CARD_LINKS = {
   /* typing an amount also chooses the course card */
   other.addEventListener('input', () => { document.querySelector('#course input[type=radio]').checked = true; update(); });
   other.addEventListener('focus', () => { document.querySelector('#course input[type=radio]').checked = true; update(); });
+
+  /* THE "CONTINUE" BUTTON
+     If the visitor typed any details, or claimed Gift Aid, they are sent to the Foundation's JotForm
+     (the browser has already checked that the compulsory boxes are filled). The page then moves to step 3.
+     If nothing was typed there is nothing to send, so the page just moves on. */
+  el('details').addEventListener('submit', e => {
+    const c = choice();
+    const company = document.querySelector('input[name=who]:checked').value === 'company';
+    const claim = !company && document.querySelector('input[name=aid]:checked').value === 'yes';
+    const typed = ['f_email', 'f_first', 'f_last'].some(id => el(id).value.trim());
+    if (!c || !c.amount) {            // no amount yet: go back to step 1
+      e.preventDefault(); el('kit').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return;
+    }
+    if (typed || claim) {
+      el('f_amount').value = c.amount;
+      el('f_what').value = c.what;
+      el('f_who').value = company ? 'Company' : 'Personal';
+      el('f_aid').value = claim ? 'Yes' : 'No';
+      el('f_updates').value = el('updates').checked ? 'Yes' : 'No';
+      el('sent').hidden = false;      // the form now goes to JotForm, inside the invisible frame
+    } else {
+      e.preventDefault();
+    }
+    el('how').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  });
 
   /* arriving from the "Fund the course" button (address ends in #course): choose that card */
   if (location.hash === '#course') document.querySelector('#course input[type=radio]').checked = true;

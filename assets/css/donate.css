@@ -6,7 +6,7 @@
    Contents
    1. Page header: the charity number
    2. Step 1: the tiles to choose from
-   3. Step 2: donation type and Gift Aid
+   3. Step 2: donation type, Gift Aid, and the boxes for name and address
    4. Step 3: how to give (card and bank details)
    5. Phones and small screens
    ============================================================ */
@@ -49,6 +49,19 @@
 .choice p{clear:both;margin:8px 0 6px}
 #giftaidline{font-weight:600}
 .small{font-size:15px!important;color:var(--soft)}
+/* the second sentence of the Gift Aid declaration, under its tick */
+.tax{display:block;margin-top:8px;font-size:16px;color:#3d3c39}
+/* the boxes to type in: label above, box below */
+.fields .field{display:block;padding:8px 0;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;cursor:default}
+.fields .field i{font-weight:400;font-style:normal;color:var(--soft)}
+.fields input{display:block;width:100%;margin-top:6px;padding:11px 12px;font:400 17px/1.3 var(--sans,Inter,system-ui,sans-serif);border:1.5px solid var(--ink);background:#fff;border-radius:0}
+.fields input:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.fields .pair{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.tick{display:flex;gap:12px;align-items:flex-start;margin-top:28px;font-size:17px;line-height:1.5;cursor:pointer}
+.tick input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink)}
+#details .cta{margin-top:28px}
+#details .small a{color:inherit}
+iframe[hidden]{display:none}
 .note{margin-top:16px!important;padding:14px 18px;background:rgba(255,212,0,.22);border-left:4px solid var(--yellow);font-size:17px!important}
 
 /* 4. Step 3: how to give ----------------------------------- */
@@ -78,6 +91,7 @@
   .step.wide{display:block}
   .step.wide .other{margin-top:14px}
   .choice label{font-size:17px}
+  .fields .pair{grid-template-columns:1fr}
   .bank{padding:4px 18px}
   .bank dd{font-size:16px!important}
 }

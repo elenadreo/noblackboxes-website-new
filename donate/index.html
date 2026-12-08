@@ -107,24 +107,71 @@
     <!-- this sentence is rewritten by donate.js when a card is chosen -->
     <h2 id="summary">Choose a card above to begin.</h2>
 
-    <fieldset class="choice">
-      <legend>Donation type</legend>
-      <label><input type="radio" name="who" value="personal" checked> This is a personal donation</label>
-      <label><input type="radio" name="who" value="company"> This donation is made on behalf of a company</label>
-    </fieldset>
+    <!-- Everything the visitor fills in here is sent to the Foundation's JotForm (form 263416910830353)
+         when they press the button. The odd-looking name="q7_name[first]" codes are JotForm's own names
+         for each box of that form: they must stay exactly as they are.
+         The answer page JotForm sends back is loaded into the invisible frame at the end, so the visitor stays here. -->
+    <form id="details" action="https://eu-submit.jotform.com/submit/263416910830353" method="post" target="jotframe" accept-charset="utf-8">
+      <input type="hidden" name="formID" value="263416910830353">
+      <!-- these five are filled in by donate.js from what was chosen above -->
+      <input type="hidden" name="q17_amount" id="f_amount">
+      <input type="hidden" name="q19_whatIs" id="f_what">
+      <input type="hidden" name="q22_personalOr" id="f_who">
+      <input type="hidden" name="q23_giftAid23" id="f_aid">
+      <input type="hidden" name="q24_updatesBy" id="f_updates">
 
-    <!-- Gift Aid is for personal donations only: donate.js hides this block for a company -->
-    <fieldset class="choice" id="giftaid">
-      <legend>Gift Aid</legend>
-      <!-- this sentence is rewritten by donate.js with the real amounts -->
-      <p id="giftaidline">If you pay UK tax, Gift Aid adds 25% to your donation at no extra cost to you.</p>
-      <p class="small">Gift Aid is a government scheme that lets UK charities reclaim the tax you have already paid on your donation.</p>
-      <label><input type="radio" name="aid" value="yes"> I am a UK taxpayer and would like The No Black Boxes Foundation to claim Gift Aid on this donation</label>
-      <label><input type="radio" name="aid" value="no" checked> I do not wish to claim Gift Aid, or I am not a UK taxpayer</label>
-      <!-- shown only when "yes" is chosen -->
-      <p class="note" id="aidnote" hidden>Thank you. To claim it we need a short signed declaration from you. Write to <a href="mailto:info@noblackboxes.org?subject=Gift%20Aid%20declaration">info@noblackboxes.org</a> and we will send it by return.</p>
-    </fieldset>
-    <p class="note" id="companynote" hidden>Gift Aid applies to personal donations only. If your company needs a receipt or an invoice, write to <a href="mailto:info@noblackboxes.org?subject=Company%20donation">info@noblackboxes.org</a>.</p>
+      <fieldset class="choice">
+        <legend>Donation type</legend>
+        <label><input type="radio" name="who" value="personal" checked> This is a personal donation</label>
+        <label><input type="radio" name="who" value="company"> This donation is made on behalf of a company</label>
+      </fieldset>
+
+      <!-- Gift Aid is for personal donations only: donate.js hides this block for a company -->
+      <fieldset class="choice" id="giftaid">
+        <legend>Gift Aid</legend>
+        <!-- this sentence is rewritten by donate.js with the real amounts -->
+        <p id="giftaidline">If you pay UK tax, Gift Aid adds 25% to your donation at no extra cost to you.</p>
+        <p class="small">Gift Aid is a government scheme that lets UK charities reclaim the tax you have already paid on your donation.</p>
+        <!-- the declaration: the wording follows the model published by HM Revenue and Customs -->
+        <label><input type="radio" name="aid" value="yes"> <span>I want to Gift Aid this donation, and any donations I make in the future or have made in the past four years, to The No Black Boxes Foundation.
+          <span class="tax">I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations in that tax year, it is my responsibility to pay any difference.</span></span></label>
+        <label><input type="radio" name="aid" value="no" checked> I do not wish to claim Gift Aid, or I am not a UK taxpayer</label>
+      </fieldset>
+      <p class="note" id="companynote" hidden>Gift Aid applies to personal donations only. If your company needs a receipt or an invoice, add your email below or write to <a href="mailto:info@noblackboxes.org?subject=Company%20donation">info@noblackboxes.org</a>.</p>
+
+      <fieldset class="choice fields">
+        <legend>Your details</legend>
+        <!-- donate.js changes this line: the details are optional, unless Gift Aid is claimed -->
+        <p class="small" id="detailshint">Optional. Leave your email if you would like us to thank you and confirm your gift.</p>
+        <label class="field">Email <input type="email" name="q15_email15" id="f_email" autocomplete="email"></label>
+        <div class="pair">
+          <label class="field">First name <input type="text" name="q7_name[first]" id="f_first" autocomplete="given-name"></label>
+          <label class="field">Last name <input type="text" name="q7_name[last]" id="f_last" autocomplete="family-name"></label>
+        </div>
+      </fieldset>
+
+      <!-- the home address is needed for Gift Aid only: shown when "I want to Gift Aid" is chosen -->
+      <fieldset class="choice fields" id="address" hidden>
+        <legend>Your home address</legend>
+        <p class="small">HM Revenue and Customs needs your home address to match your tax record. A work address cannot be used.</p>
+        <label class="field">Address line 1 <input type="text" name="q8_address[addr_line1]" id="f_addr1" autocomplete="address-line1"></label>
+        <label class="field">Address line 2 <i>(optional)</i> <input type="text" name="q8_address[addr_line2]" autocomplete="address-line2"></label>
+        <div class="pair">
+          <label class="field">Town or city <input type="text" name="q8_address[city]" id="f_city" autocomplete="address-level2"></label>
+          <label class="field">Postcode <input type="text" name="q8_address[postal]" id="f_post" autocomplete="postal-code"></label>
+        </div>
+      </fieldset>
+
+      <label class="tick"><input type="checkbox" id="updates"> Send me occasional updates from No Black Boxes by email</label>
+      <p class="small">We use these details only to record your donation, claim Gift Aid if you asked us to, and write to you if you ticked the box. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+
+      <div class="cta">
+        <button class="buy" type="submit" id="continue">Continue to step 3</button>
+        <!-- shown by donate.js after the button is pressed -->
+        <span class="mailto" id="sent" hidden>Thank you. Your details are saved.</span>
+      </div>
+    </form>
+    <iframe name="jotframe" title="" hidden></iframe>
   </div>
 </section>
 
