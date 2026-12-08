@@ -7,14 +7,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Governance — No Black Boxes</title>
 
-
 <!-- SEO: Primary meta tags -->
 <meta name="description" content="The No Black Boxes Foundation is guided by a board of trustees and four specialist advisory boards across neuroscience, education, finance, and industry. Registered charity 1218261.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/governance/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/governance/">
 <meta property="og:title" content="Governance — No Black Boxes Foundation">
@@ -23,360 +21,121 @@
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/governance/">
-<meta name="twitter:title" content="Governance — No Black Boxes Foundation">
-<meta name="twitter:description" content="The No Black Boxes Foundation is guided by a board of trustees and four specialist advisory boards across neuroscience, education, finance, and industry. Registered charity 1218261.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
+{% include head-new.html %}
 
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-/* SHARED */
-
-.eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;font-weight:500}
-.eyebrow::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
-
-.lead{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:640px;margin-top:1.25rem}
-
-/* HERO */
-.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-
-h1{font-family:var(--font-serif);font-size:clamp(3rem,4.5vw,5rem);font-weight:900;line-height:1.02;margin-bottom:1.5rem;max-width:800px}
-
-.hero-sub{font-size:1.1rem;color:var(--text-2);line-height:1.85;max-width:640px}
-
-/* TEAM SECTIONS */
-.team-section{padding:6rem 0;border-bottom:1px solid var(--border)}
-#advisory{background:var(--bg-2)}
-.team-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.team-header{margin-bottom:4rem}
-.team-subheading{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:2rem;display:block;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
-.team-subheading:first-of-type{margin-top:0;padding-top:0;border-top:none}
-
-/* PERSON CARD GRID */
-.people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.people-grid.cols-3{grid-template-columns:repeat(3,1fr)}
-.people-grid.cols-2{grid-template-columns:repeat(2,1fr)}
-
-/* PERSON CARD */
-.person-card{background:var(--bg-card);padding:2rem;display:flex;flex-direction:column;transition:background .2s;position:relative}
-.person-card:hover{background:var(--bg-3)}
-.person-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:0;transition:opacity .2s}
-.person-card:hover::before{opacity:.5}
-.person-photo{width:100%;aspect-ratio:1/1;background:var(--bg-2);border:1px solid var(--border);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.person-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(20%)}
-.person-photo-placeholder{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);text-align:center;padding:.5rem;line-height:1.6}
-.person-name{font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:.25rem}
-.person-role{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;display:block}
-.person-org{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;color:var(--text-3);margin-bottom:.75rem;display:block}
-.person-bio{font-size:.8rem;color:var(--text-2);line-height:1.65}
-.person-card.placeholder{opacity:.4;cursor:default}
-.person-card.placeholder:hover{background:var(--bg-card)}
-.person-card.placeholder::before{display:none}
-.person-card.placeholder .person-photo{border-style:dashed}
-
-/* BOARD GRID */
-.board-header{display:flex;align-items:center;gap:1.25rem;padding:1.1rem 1.5rem;border:1px solid var(--border);margin-bottom:1px;background:var(--bg-card)}
-.board-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.board-name{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;flex:1}
-.board-count{font-family:var(--font-mono);font-size:.62rem;color:var(--text-3)}
-.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-top:none}
-.board-card{background:var(--bg-card);padding:2rem;display:flex;flex-direction:column;transition:background .2s;position:relative}
-.board-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transition:opacity .2s}
-.board-card:hover{background:var(--bg-3)}
-.board-card:hover::before{opacity:.7}
-.board-card .person-photo{margin-bottom:1.25rem}
-
-/* JOIN BOX */
-.join-box{border:1px dashed var(--border-2);padding:2.5rem;display:flex;flex-direction:column;gap:1rem;background:transparent;margin-top:2px}
-.join-box-title{font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--text);line-height:1.2}
-.join-box-title em{font-style:italic;color:var(--gold)}
-.join-box-body{font-size:.88rem;color:var(--text-2);line-height:1.75}
-.join-link{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line);padding-bottom:2px;display:inline-block;transition:opacity .2s}
-.join-link:hover{opacity:.75}
-
-/* CTA */
-.cta-section{padding:7rem 0;text-align:center;background:var(--bg-2);border-top:1px solid var(--border)}
-.cta-inner{max-width:700px;margin:0 auto;padding:0 2rem}
-.cta-section h2{font-size:clamp(2rem,3.5vw,3.2rem);margin-top:.5rem}
-.cta-body{font-size:1.05rem;color:var(--text-2);margin:1.5rem auto 2.5rem;line-height:1.85}
-.cta-acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-
-/* MOBILE */
-
-@media(max-width:960px){
-
-  .hero{padding:7rem 2rem 4rem}
-  .team-inner{padding:0 2rem!important}
-  .people-grid,.people-grid.cols-3,.board-grid{grid-template-columns:1fr 1fr}
-
-}
-@media(max-width:600px){
-  .people-grid,.people-grid.cols-3,.board-grid{grid-template-columns:1fr}
-}
-</style>
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own few rules for the people and the boards (governance.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/governance.css">
 </head>
 <body>
 
-{% include nav.html %}
-
-  
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">The Foundation</div>
-  <h1>Governance &amp;<br><em>advisory boards.</em></h1>
-  <p class="hero-sub">The No Black Boxes Foundation is guided by a board of trustees and supported by four specialist advisory boards — bringing world-class expertise across neuroscience, education, finance, and industry.</p>
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">The Foundation</span>
+    <h1>Governance and <mark>advisory boards.</mark></h1>
+    <p>The No Black Boxes Foundation is guided by a board of trustees and supported by four specialist advisory boards.</p>
+    <p class="tag charity">Registered charity 1218261</p>
+  </div>
 </section>
 
-<!-- NAV STRIP -->
-<div style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:50">
-  <div style="display:flex;align-items:center;max-width:1400px;margin:0 auto;overflow-x:auto">
-    <a href="#trustees" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:1.1rem 2rem;text-decoration:none;border-right:1px solid var(--border);border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap;flex-shrink:0" onmouseover="this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.borderBottomColor='transparent'">Trustees</a>
-    <span style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);font-weight:500;padding:1.1rem 1.5rem 1.1rem 2rem;white-space:nowrap;flex-shrink:0;border-right:1px solid var(--border)">Advisory Boards:</span>
-    <a href="#neuro" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:1.1rem 1.5rem;text-decoration:none;border-right:1px solid var(--border);border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap;flex-shrink:0" onmouseover="this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.borderBottomColor='transparent'">Neuroscience</a>
-    <a href="#edu-board" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:1.1rem 1.5rem;text-decoration:none;border-right:1px solid var(--border);border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap;flex-shrink:0" onmouseover="this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.borderBottomColor='transparent'">Education</a>
-    <a href="#finance" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:1.1rem 1.5rem;text-decoration:none;border-right:1px solid var(--border);border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap;flex-shrink:0" onmouseover="this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.borderBottomColor='transparent'">Finance</a>
-    <a href="#cert" style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;padding:1.1rem 1.5rem;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s;white-space:nowrap;flex-shrink:0" onmouseover="this.style.borderBottomColor='var(--gold)'" onmouseout="this.style.borderBottomColor='transparent'">Certification &amp; Industry</a>
-  </div>
-</div>
-
-<!-- ADAM MEMORIAL -->
-<section style="background:var(--bg-2);border-bottom:1px solid var(--border);padding:3rem 0;position:relative;z-index:1">
-  <div style="max-width:1200px;margin:0 auto;padding:0 4rem;display:flex;align-items:center;gap:2.5rem" class="reveal">
-    <div style="width:72px;height:72px;flex-shrink:0;overflow:hidden;border:1px solid var(--border);">
-      <img src="../image/People/Adam_Kampff_resized.jpg" alt="Adam Kampff" style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%);">
-    </div>
+<!-- ============ 2. IN MEMORY OF ADAM ============ -->
+<section class="fsec adam dots">
+  <div class="fin adamin">
+    <img src="/image/People/Adam_Kampff_resized.jpg" alt="Adam Kampff" width="494" height="587">
     <div>
-      <div style="font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.2rem">Adam Kampff <span style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;color:var(--text-3);font-weight:400;margin-left:.75rem">1979 – 2025</span></div>
-      <div style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem">Founder</div>
-      <p style="font-size:.88rem;color:var(--text-2);line-height:1.7;max-width:600px">Neuroscientist, educator, and the vision behind No Black Boxes. The Foundation was established in his memory to carry this work forward. <a href="/our-story/" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line);padding-bottom:1px">Read his story →</a></p>
+      <span class="kicker">Founder</span>
+      <h2>Adam Kampff <span class="years">1979 – 2025</span></h2>
+      <p>Neuroscientist, educator, and the vision behind No Black Boxes. The Foundation was established in his memory to carry this work forward.</p>
+      <p class="links"><a class="quiet" href="/our-story/">Read his story</a></p>
     </div>
   </div>
 </section>
 
-<!-- TRUSTEES -->
-<section class="team-section" id="trustees">
-  <div class="team-inner">
-    <div class="team-header reveal">
-      <div class="eyebrow">Governance &amp; leadership</div>
-      <h2>The board of <em>trustees.</em></h2>
-      <p class="lead">The No Black Boxes Foundation is guided by a board of trustees responsible for overseeing its mission, strategy, and long-term impact.</p>
-    </div>
+<!-- ============ 3. THE TRUSTEES ============ -->
+<section class="fsec trusteesec" id="trustees">
+  <div class="fin">
+    <span class="kicker">Governance and leadership</span>
+    <h2>The board of <mark>trustees.</mark></h2>
+    <p class="lead">The trustees are responsible for overseeing the Foundation's mission, strategy and long-term impact.</p>
 
-    <span class="team-subheading reveal">Our trustees</span>
-    <div class="people-grid cols-3 reveal rd1">
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Elena_Dreosti_2026.webp" alt="Elena Dreosti">
-        </div>
-        <div class="person-name">Elena Dreosti</div>
-        <span class="person-role">Trustee &amp; Co-founder</span>
-        <span class="person-org">No Black Boxes · UCL, London</span>
-        <p class="person-bio">Neuroscientist, co-founder of No Black Boxes, and Honorary Senior Research Fellow at UCL. Leads all course delivery and has taught hundreds of students across more than 60 countries. Brings deep scientific expertise, a long-standing commitment to open education, and direct knowledge of the organisation's mission, curriculum, and community</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/peter-vincent.jpg" alt="Peter Vincent">
-        </div>
-        <div class="person-name">Peter Vincent</div>
-        <span class="person-role">Trustee</span>
-        <span class="person-org">Veriphi Labs · London</span>
-        <p class="person-bio">Neuroscientist and entrepreneur. Former researcher at the Sainsbury Wellcome Centre, now founder and CEO of Veriphi Labs — an AI governance startup backed by Cambridge Angels. Brings expertise in frontier technology, scientific rigour, and early-stage venture building.</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Giovanna-Lalli.png" alt="Giovanna Lalli">
-        </div>
-        <div class="person-name">Giovanna Lalli</div>
-        <span class="person-role">Trustee</span>
-        <span class="person-org">LifeArc · London</span>
-        <p class="person-bio">Neuroscientist and Director of Strategy & Operations at LifeArc. Over 20 years leading scientific strategy across Wellcome, the UK Dementia Research Institute, and medical research charities — with deep expertise in translating research into real-world impact and building partnerships across academia, industry, and government.</p>
-      </div>
-
+    <!-- one block per trustee: photo, name, role, where they work, and a short biography -->
+    <div class="people">
+      <article class="person">
+        <!-- portrait with a light background -->
+        <img src="/image/People/Elena_Dreosti_2026_light.webp" alt="Elena Dreosti" loading="lazy">
+        <h3>Elena Dreosti</h3>
+        <span class="tag">Chair and co-founder</span>
+        <span class="org">No Black Boxes · UCL, London</span>
+        <p>Neuroscientist, co-founder of No Black Boxes, and Honorary Senior Research Fellow at UCL. Leads all course delivery and has taught hundreds of students across more than 60 countries. Brings deep scientific expertise, a long-standing commitment to open education, and direct knowledge of the organisation's mission, curriculum and community.</p>
+      </article>
+      <article class="person">
+        <img src="/image/People/peter-vincent.jpg" alt="Peter Vincent" loading="lazy">
+        <h3>Peter Vincent</h3>
+        <span class="tag">Trustee</span>
+        <span class="org">Veriphi Labs · London</span>
+        <p>Neuroscientist and entrepreneur. Former researcher at the Sainsbury Wellcome Centre, now founder and CEO of Veriphi Labs, an AI governance startup backed by Cambridge Angels. Brings expertise in frontier technology, scientific rigour and early-stage venture building.</p>
+      </article>
+      <article class="person">
+        <img src="/image/People/Giovanna-Lalli.png" alt="Giovanna Lalli" loading="lazy">
+        <h3>Giovanna Lalli</h3>
+        <span class="tag">Trustee</span>
+        <span class="org">LifeArc · London</span>
+        <p>Neuroscientist and Director of Strategy &amp; Operations at LifeArc. Over 20 years leading scientific strategy across Wellcome, the UK Dementia Research Institute and medical research charities, with deep expertise in translating research into real-world impact and building partnerships across academia, industry and government.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ADVISORY BOARDS -->
-<section class="team-section" id="advisory">
-  <div class="team-inner">
-    <div class="team-header reveal">
-      <div class="eyebrow">Advisory boards</div>
-      <h2>Our advisory <em>boards.</em></h2>
-      <p class="lead">Four specialist boards bringing world-class expertise across neuroscience, education, finance, social impact, and industry. We are actively building each board — if you would like to contribute your expertise, we would love to hear from you.</p>
-    </div>
+<!-- ============ 4. THE ADVISORY BOARDS ============ -->
+<section class="fsec dots" id="advisory">
+  <div class="fin">
+    <span class="kicker">Advisory boards</span>
+    <h2>Four boards, <mark>now being formed.</mark></h2>
+    <p class="lead">Each board brings specialist advice to the trustees. We are appointing their first members. If you would like to contribute your expertise, we would love to hear from you.</p>
 
-    <!-- BOARD 1: NEUROSCIENCE -->
-    <div class="reveal" id="neuro" style="margin-bottom:2rem">
-      <div class="board-header">
-        <div class="board-dot" style="background:var(--gold)"></div>
-        <span class="board-name" style="color:#c8a04a">Neuroscience Advisory Board</span>
-        <span class="board-count">4 members · seeking</span>
-      </div>
-      <div class="board-grid">
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Neuroscientist<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:#c8a04a">Neuroscience advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Neuroscientist<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:#c8a04a">Neuroscience advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Neuroscientist<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:#c8a04a">Neuroscience advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Neuroscientist<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:#c8a04a">Neuroscience advisor</span>
-          <span class="person-org">—</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- BOARD 2: EDUCATION -->
-    <div class="reveal rd1" id="edu-board" style="margin-bottom:2rem">
-      <div class="board-header">
-        <div class="board-dot" style="background:var(--gold)"></div>
-        <span class="board-name" style="color:var(--gold)">Education Advisory Board</span>
-        <span class="board-count">4 members · seeking</span>
-      </div>
-      <div class="board-grid">
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Educator<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Education advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Educator<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Education advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Educator<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Education advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Educator<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Education advisor</span>
-          <span class="person-org">—</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- BOARD 3: FINANCE & FUNDRAISING -->
-    <div class="reveal rd2" id="finance" style="margin-bottom:2rem">
-      <div class="board-header">
-        <div class="board-dot" style="background:var(--gold)"></div>
-        <span class="board-name" style="color:var(--gold)">Finance &amp; Fundraising Advisory Board</span>
-        <span class="board-count">4 members · seeking</span>
-      </div>
-      <div class="board-grid">
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Finance advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Finance advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Finance advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Finance advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Finance advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Finance advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Finance advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Finance advisor</span>
-          <span class="person-org">—</span>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- BOARD 5: CERTIFICATION & INDUSTRY -->
-    <div class="reveal rd1" id="cert" style="margin-bottom:2rem">
-      <div class="board-header">
-        <div class="board-dot" style="background:var(--gold)"></div>
-        <span class="board-name" style="color:var(--gold)">Certification &amp; Industry Advisory Board</span>
-        <span class="board-count">4 members · seeking</span>
-      </div>
-      <div class="board-grid">
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Industry advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Industry advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Industry advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Industry advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Industry advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Industry advisor</span>
-          <span class="person-org">—</span>
-        </div>
-        <div class="board-card placeholder"><div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.3"></div>
-          <div class="person-photo"><div class="person-photo-placeholder">Industry advisor<br>coming soon</div></div>
-          <div class="person-name">Coming soon</div>
-          <span class="person-role" style="color:var(--gold)">Industry advisor</span>
-          <span class="person-org">—</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="join-box reveal rd2">
-      <div class="join-box-title">We are building all four advisory boards.<br><em>Could you be part of one?</em></div>
-      <p class="join-box-body">We are assembling world-class advisors across Neuroscience, Education, Finance &amp; Fundraising, Social Impact, and Certification &amp; Industry. If you share our commitment to making technology education accessible and rigorous — we'd love to hear from you.</p>
-      <a href="mailto:info@noblackboxes.org" class="join-link">Express your interest → info@noblackboxes.org</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="cta-inner">
-    <div class="eyebrow center reveal">Support the Foundation</div>
-    <h2 class="reveal rd1">Help us carry this<br><em>work forward.</em></h2>
-    <p class="cta-body reveal rd2">Whether you want to advise, partner, fund, or simply learn more — there is a place for you in No Black Boxes.</p>
-    <div class="cta-acts reveal rd3">
-      <a href="mailto:info@noblackboxes.org" class="btn btn-ghost">Contact us →</a>
-      <a href="/nbb-foundation/" class="btn btn-primary">Our mission</a>
+    <!-- one line per board. When a board has members, replace "Members being appointed" with their names -->
+    <dl class="principles boards">
+      <div id="neuro"><dt>Neuroscience</dt><dd>Members being appointed</dd></div>
+      <div id="edu-board"><dt>Education</dt><dd>Members being appointed</dd></div>
+      <div id="finance"><dt>Finance and fundraising</dt><dd>Members being appointed</dd></div>
+      <div id="cert"><dt>Certification and industry</dt><dd>Members being appointed</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="line" href="mailto:info@noblackboxes.org?subject=Advisory%20boards">Express your interest</a>
     </div>
   </div>
 </section>
 
-{% include footer.html %}
+<!-- ============ 5. THE PUBLIC RECORD ============ -->
+<section class="fsec record">
+  <div class="fin">
+    <span class="kicker">The public record</span>
+    <h2>Registered with the Charity Commission.</h2>
+    <p class="lead">The No Black Boxes Foundation is a charitable incorporated organisation, registered in England and Wales on 1 June 2026 with the number 1218261.</p>
+    <div class="cta">
+      <a class="line" href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5279838/governing-document" target="_blank" rel="noopener">See the register entry</a>
+    </div>
+    <!-- add here when ready: links to the annual accounts and to the theory of change PDF -->
+  </div>
+</section>
+
+<!-- ============ 6. SUPPORT THE FOUNDATION ============ -->
+<section class="fsec partner wall">
+  <div class="fin">
+    <span class="kicker">Support the Foundation</span>
+    <h2>Help us carry this <mark>work forward.</mark></h2>
+    <p class="lead">Whether you want to advise, partner, fund or simply learn more, there is a place for you in No Black Boxes.</p>
+    <div class="cta">
+      <a class="buy" href="/nbb-foundation/">Our mission</a>
+      <a class="ghost" href="mailto:info@noblackboxes.org">Contact us</a>
+    </div>
+  </div>
+</section>
+
+{% include footer-new.html %}
 
 </body>
 </html>
