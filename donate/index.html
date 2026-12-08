@@ -1,0 +1,167 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — No Black Boxes Foundation</title>
+
+<!-- SEO: Primary meta tags -->
+<meta name="description" content="Fund a robot kit for one participant, or back the team behind the course. The No Black Boxes Foundation is a registered charity, number 1218261.">
+<meta name="author" content="No Black Boxes">
+<link rel="canonical" href="https://www.noblackboxes.org/donate/">
+
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.noblackboxes.org/donate/">
+<meta property="og:title" content="Donate — No Black Boxes Foundation">
+<meta property="og:description" content="Fund a robot kit for one participant, or back the team behind the course. Registered charity 1218261.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/Foundation/foundation-hero.webp">
+<meta property="og:site_name" content="No Black Boxes">
+<meta property="og:locale" content="en_GB">
+
+{% include head-new.html %}
+
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own few rules (donate.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/donate.css">
+</head>
+<body>
+
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">Donate to the Foundation</span>
+    <h1>Put a robot in someone's hands.<br><mark>Or back the course behind it.</mark></h1>
+    <p>Give from £15. Every gift goes to The No Black Boxes Foundation and is used for one of the two things below.</p>
+    <!-- the charity number opens the Foundation's entry on the Charity Commission register, in a new tab -->
+    <p class="tag charity"><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5279838/governing-document" target="_blank" rel="noopener">Registered charity 1218261</a></p>
+  </div>
+</section>
+
+<!-- ============ 2. WHAT YOU CAN FUND: THE ROBOT, PART BY PART ============ -->
+<!-- "Fund a kit" on the Foundation page lands here (#kit).
+     Each step is one <li>: a drawing, an amount, a name and one sentence.
+     The drawings are made from the robot's own 3D model and live in /image/donate/ -->
+<section class="fsec dots" id="kit">
+  <div class="fin">
+    <span class="kicker">Fund a robot</span>
+    <h2>Build a robot with us, <mark>one part at a time.</mark></h2>
+    <p class="lead">Every amount helps. Here is what yours could pay for.</p>
+    <ol class="ladder">
+      <li>
+        <img src="/image/donate/ears.webp" alt="Two small microphone boards" width="720" height="480" loading="lazy">
+        <p class="amount">£15</p>
+        <h3>The ears</h3>
+        <p>Two microphones, so one robot can hear.</p>
+      </li>
+      <li>
+        <img src="/image/donate/eyes.webp" alt="A camera on its mount" width="720" height="480" loading="lazy">
+        <p class="amount">£25</p>
+        <h3>The eyes</h3>
+        <p>The camera that lets it see.</p>
+      </li>
+      <li>
+        <img src="/image/donate/brain.webp" alt="A small computer board" width="720" height="480" loading="lazy">
+        <p class="amount">£55</p>
+        <h3>The brain</h3>
+        <p>The computer at the centre of one robot.</p>
+      </li>
+      <li>
+        <img src="/image/donate/spine.webp" alt="The flat body of the robot with its power board" width="720" height="480" loading="lazy">
+        <p class="amount">£120</p>
+        <h3>The spine</h3>
+        <p>The body, the power board and the battery that carry everything else.</p>
+      </li>
+      <li>
+        <img src="/image/donate/robot.webp" alt="The complete robot on its two wheels" width="720" height="480" loading="lazy">
+        <p class="amount">£670</p>
+        <h3>A whole robot</h3>
+        <p>Every part, shipped, with one participant's place on the course.</p>
+      </li>
+      <li>
+        <img src="/image/donate/classroom.webp" alt="Three complete robots side by side" width="720" height="480" loading="lazy">
+        <p class="amount">£2,000</p>
+        <h3>A classroom set</h3>
+        <p>Three robots that stay in a school and are reused every year.</p>
+      </li>
+    </ol>
+    <p class="ref"><b>Payment reference</b> KIT</p>
+  </div>
+</section>
+
+<!-- ============ 3. OR FUND THE PEOPLE ============ -->
+<!-- "Fund the course" on the Foundation page lands here (#course) -->
+<section class="fsec people" id="course">
+  <div class="fin">
+    <span class="kicker">Fund the course</span>
+    <h2>Or back the people behind it.</h2>
+    <p class="lead">The parts only become a robot because four people build the course, film the lectures and keep it at university level as technology changes.</p>
+    <p class="lead">Any amount helps, and because that team does not need to grow as we do, your gift reaches further every year.</p>
+    <p class="ref"><b>Payment reference</b> COURSE</p>
+    <div class="cta"><a class="buy" href="#how">How to give</a></div>
+  </div>
+</section>
+
+<!-- ============ 4. HOW TO GIVE ============ -->
+<section class="fsec how wall" id="how">
+  <div class="fin">
+    <span class="kicker">How to give</span>
+    <h2>By bank transfer, straight to the Foundation.</h2>
+    <p class="lead">Nothing is taken in fees, so the whole of your gift arrives.</p>
+
+    <div class="two">
+      <!-- the Foundation's bank details -->
+      <dl class="bank">
+        <div><dt>Account name</dt><dd>The No Black Boxes Foundation</dd></div>
+        <div><dt>Bank</dt><dd>Barclays</dd></div>
+        <div><dt>Sort code</dt><dd>20-76-90</dd></div>
+        <div><dt>Account number</dt><dd>53801268</dd></div>
+        <div><dt>Reference</dt><dd>KIT or COURSE</dd></div>
+      </dl>
+
+      <div class="extra">
+        <h3>UK taxpayer? Add 25% with Gift Aid</h3>
+        <p>If you pay UK tax, we can claim an extra 25p for every £1 you give, at no cost to you. Send us an email and we will reply with the short declaration form.</p>
+        <p class="links"><a href="mailto:info@noblackboxes.org?subject=Gift%20Aid%20declaration">info@noblackboxes.org</a></p>
+
+        <h3>Giving from outside the UK?</h3>
+        <p>Write to the same address and we will send the international payment details.</p>
+      </div>
+    </div>
+
+    <!-- GIVE ONLINE BY CARD
+         When JustGiving (or another service) is ready:
+         1. put its address in place of PASTE-LINK-HERE below
+         2. delete the two lines marked "delete this line"
+         The button then appears on the page. -->
+    <!-- delete this line
+    <div class="cta online">
+      <a class="buy" href="PASTE-LINK-HERE" target="_blank" rel="noopener">Give online by card</a>
+      <span class="mailto">Opens our secure donation page in a new tab</span>
+    </div>
+    delete this line -->
+  </div>
+</section>
+
+<!-- ============ 5. LARGER GIFTS ============ -->
+<section class="fsec dots" id="partner">
+  <div class="fin">
+    <span class="kicker">Larger gifts and partnerships</span>
+    <h2>Funding a class, a school or a year of the course?</h2>
+    <p class="lead">Talk to us first. We will tell you exactly what your gift would pay for, and report back on what it did.</p>
+    <div class="cta">
+      <a class="line" href="mailto:info@noblackboxes.org?subject=Partnering%20with%20the%20Foundation">Write to us</a>
+      <span class="mailto">info@noblackboxes.org</span>
+      <a class="quiet" href="/nbb-foundation/">See what the Foundation does</a>
+    </div>
+  </div>
+</section>
+
+{% include footer-new.html %}
+
+</body>
+</html>
