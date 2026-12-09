@@ -1,0 +1,42 @@
+/* ============================================================
+   No Black Boxes: styles used only on the "Our story" page
+   (sections, titles, text sizes and the hero come from foundation.css;
+    colours, fonts, buttons, the top bar and the footer from site.css)
+
+   Contents
+   1. The timeline: one row per period
+   2. The founders: two photographs beside the text
+   3. Phones and small screens
+   ============================================================ */
+
+/* 1. The timeline ------------------------------------------ */
+.eras{list-style:none;margin:48px 0 0;padding:0}
+/* one row: the years on the left, the text in the middle, the photograph on the right */
+.eras>li{display:grid;grid-template-columns:170px minmax(0,1fr) 36%;gap:40px;align-items:start;padding:36px 0;border-top:1px solid var(--ink)}
+.eras>li:last-child{border-bottom:1px solid var(--ink)}
+.eras .years{font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+.eras h3{font-size:24px}
+.eras p{margin-top:10px}
+.eras p a{text-underline-offset:4px}
+.eras img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--ink)}
+.eras .places{margin-top:20px}
+
+/* 2. The founders ------------------------------------------ */
+.founders{border-top:1px solid var(--ink)}
+.foundersin{display:grid;grid-template-columns:38% minmax(0,1fr);gap:72px;align-items:start}
+.pics{display:grid;gap:16px}
+.pics img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+/* the quotation: larger type with a yellow bar on its left */
+.founders blockquote{margin:32px 0 0;padding:4px 0 4px 22px;border-left:4px solid var(--yellow);font-family:var(--mono);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-.02em;max-width:34ch}
+.links{margin-top:28px!important}
+.links .quiet{font-size:15px}
+
+/* 3. Phones and small screens ------------------------------ */
+@media (max-width:980px){
+  /* the years go above the text, and the photograph under it */
+  .eras>li{grid-template-columns:1fr;gap:16px;padding:32px 0}
+  .eras img{margin-top:8px}
+  .foundersin{grid-template-columns:1fr;gap:40px}
+  .pics{grid-template-columns:1fr 1fr}
+  .pics img{aspect-ratio:1/1;object-fit:cover;height:auto}
+}

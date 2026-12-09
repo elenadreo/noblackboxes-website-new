@@ -1,319 +1,134 @@
 ---
 ---
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Story — No Black Boxes</title>
-
+<title>Our story — No Black Boxes</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="No Black Boxes was built by neuroscientists Adam Kampff and Elena Dreosti over 15 years of teaching advanced technology to researchers worldwide. Now open to everyone, from age 15 to scientist.">
+<meta name="description" content="No Black Boxes began as a course for neuroscientists, taught by Adam Kampff and Elena Dreosti for 15 years. This is how it became a course anyone can take.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/our-story/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/our-story/">
-<meta property="og:title" content="Our Story — No Black Boxes">
-<meta property="og:description" content="No Black Boxes was built by neuroscientists Adam Kampff and Elena Dreosti over 15 years of teaching advanced technology to researchers worldwide. Now open to everyone, from age 15 to scientist.">
-<meta property="og:image" content="https://www.noblackboxes.org/image/story/230728_J-TYE_UCL_180_Robotics-Workshop_3016.webp">
+<meta property="og:title" content="Our story — No Black Boxes">
+<meta property="og:description" content="No Black Boxes began as a course for neuroscientists, taught by Adam Kampff and Elena Dreosti for 15 years. This is how it became a course anyone can take.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/story/story-hero.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/our-story/">
-<meta name="twitter:title" content="Our Story — No Black Boxes">
-<meta name="twitter:description" content="No Black Boxes was built by neuroscientists Adam Kampff and Elena Dreosti over 15 years of teaching advanced technology to researchers worldwide. Now open to everyone, from age 15 to scientist.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/story/230728_J-TYE_UCL_180_Robotics-Workshop_3016.webp">
+{% include head-new.html %}
 
-
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-/* SHARED */
-
-.eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;font-weight:500}
-.eyebrow::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
-
-.lead{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:600px;margin-top:1.25rem}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 5rem;position:relative;overflow:hidden;max-width:900px}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-
-h1{font-family:var(--font-serif);font-size:clamp(3rem,4.5vw,5rem);font-weight:900;line-height:1.02;margin-bottom:1.75rem}
-
-.hero-sub{font-size:1.15rem;color:var(--text-2);line-height:1.85;max-width:620px;margin-bottom:3rem}
-.hero-sub strong{color:var(--text);font-weight:600}
-.hero-cta{display:flex;gap:1rem;align-items:center}
-
-/* THREE ORIGIN CARDS */
-.origin-strip{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.origin-inner{display:grid;grid-template-columns:repeat(3,1fr);max-width:1200px;margin:0 auto}
-.origin-card{padding:3.5rem 3rem;border-right:1px solid var(--border)}
-.origin-card:last-child{border-right:none}
-.origin-tag{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:block;font-weight:500}
-.origin-title{font-family:var(--font-serif);font-size:1.6rem;font-weight:700;line-height:1.2;color:var(--text);margin-bottom:1.25rem}
-.origin-title em{font-style:italic;color:var(--gold)}
-.origin-body{font-size:.92rem;color:var(--text-2);line-height:1.8}
-
-/* TIMELINE */
-.timeline-section{padding:7rem 0}
-.timeline-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.timeline-header{text-align:center;margin-bottom:6rem}
-.timeline-header h2{max-width:600px;margin:0 auto}
-.timeline-header .lead{margin:1.25rem auto 0;text-align:center}
-
-.tl-row{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-bottom:2px;overflow:hidden}
-.tl-row.rev{direction:rtl;position:relative}
-.tl-row.rev>*{direction:ltr}
-
-.tl-text{padding:3.5rem 3.5rem;background:var(--bg-card);border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center}
-.tl-row.rev .tl-text{border-right:none;border-left:1px solid var(--border)}
-
-.tl-year{font-family:var(--font-serif);font-size:3.5rem;font-weight:900;color:var(--gold);opacity:0.25;line-height:1;margin-bottom:.75rem;letter-spacing:-.02em}
-.tl-tag{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1rem;display:block}
-.tl-title{font-family:var(--font-serif);font-size:clamp(1.4rem,2vw,1.9rem);font-weight:700;line-height:1.15;margin-bottom:1.25rem;color:var(--text)}
-.tl-title em{font-style:italic;color:var(--gold)}
-.tl-body{font-size:.95rem;color:var(--text-2);line-height:1.85}
-.tl-body strong{color:var(--text);font-weight:600}
-.tl-institutions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem}
-.tl-inst{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-3);padding:.25rem .7rem}
-
-.tl-visual{background:var(--bg-2);min-height:340px;position:relative;overflow:hidden;align-self:stretch}
-.tl-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:3rem;text-align:center;gap:1rem}
-.tl-placeholder-icon{font-family:var(--font-serif);font-size:3.5rem;color:var(--gold);opacity:.12;line-height:1}
-.tl-placeholder-text{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);line-height:1.8;border:1px dashed var(--border-2);padding:1rem 1.5rem}
-
-/* ADAM SECTION */
-.adam-section{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:7rem 0}
-.adam-inner{max-width:1200px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:stretch}
-.adam-left{}
-.adam-right{display:flex;flex-direction:column;gap:2rem}
-
-.adam-quote{border-left:2px solid var(--gold-line);padding:1.5rem 0 1.5rem 1.75rem;margin-top:2rem}
-.adam-quote-text{font-family:var(--font-serif);font-style:italic;font-size:1.15rem;color:var(--text-2);line-height:1.75}
-
-.foundation-box{border:1px solid var(--gold-line);background:var(--gold-dim);padding:2rem 2rem}
-.foundation-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;display:block;font-weight:500}
-.foundation-title{font-family:var(--font-serif);font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:.75rem;line-height:1.25}
-.foundation-body{font-size:.88rem;color:var(--text-2);line-height:1.75}
-.foundation-link{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;border-bottom:1px solid var(--gold-line);padding-bottom:2px;transition:opacity .2s}
-.foundation-link:hover{opacity:.75}
-
-.adam-photo{width:100%;height:100%;background:var(--bg-3);border:1px solid var(--border);overflow:hidden;position:relative}
-
-/* CTA */
-.cta-section{padding:8rem 0;background:var(--bg-2);border-top:1px solid var(--border);text-align:center}
-.cta-inner{max-width:700px;margin:0 auto;padding:0 2rem}
-.cta-section h2{font-size:clamp(2.2rem,4vw,3.8rem);margin-top:.5rem}
-.cta-body{font-size:1.05rem;color:var(--text-2);margin:1.5rem auto 2.5rem;line-height:1.85}
-.cta-acts{display:flex;gap:1rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
-.cta-fine{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--text-3);line-height:2.2}
-.cta-fine span{margin:0 .6rem}
-
-/* MOBILE NAV */
-
-@media(max-width:960px){
-
-  .hero{padding:6rem 2rem 4rem}
-  .origin-inner{grid-template-columns:1fr}
-  .origin-card{border-right:none;border-bottom:1px solid var(--border)}
-  .origin-card:last-child{border-bottom:none}
-  .timeline-inner{padding:0 1.5rem}
-  .tl-row,.tl-row.rev{grid-template-columns:1fr;direction:ltr}
-  .tl-text,.tl-row.rev .tl-text{border-right:none;border-left:none;border-bottom:1px solid var(--border);padding:2.5rem 2rem}
-  .tl-visual{min-height:240px}
-  .adam-inner{grid-template-columns:1fr;padding:0 2rem;gap:3rem}
-  .next-inner{grid-template-columns:1fr;padding:0 2rem;gap:3rem}
-
-  section[style*="grid-template-columns"] > div:last-child{height:280px}
-  section[style*="grid-template-columns"]{display:flex!important;flex-direction:column!important}
-}
-</style>
+<!-- Styles: this page shares its sections, titles, text sizes and hero with the Foundation page (foundation.css)
+     and adds its own few rules for the timeline and the founders (story.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/story.css">
 </head>
 <body>
 
-{% include nav.html %}
-<!-- HERO -->
-<section style="min-height:100vh;display:grid;grid-template-columns:3fr 2fr;padding-top:64px;overflow:hidden">
-  <div style="display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 4rem">
-    <div class="hero-eyebrow">Our story</div>
-    <h1>From training<br>neuroscientists to<br>teaching the <em>next generation.</em></h1>
-    <p class="hero-sub">For over 15 years, Adam Kampff and Elena Dreosti taught advanced technologies to scientists and researchers all over the world. Then they realised something: <strong>most people — especially our kids — never get the chance to truly understand how modern technology works.</strong> So they set out to change that.</p>
-    <div class="hero-cta">
-      <a href="#timeline" class="btn btn-primary">Read the story ↓</a>
-      <a href="/hardware/" class="btn btn-ghost">Explore the kit</a>
+<!-- ============ 1. HERO ============ -->
+<section class="pagehero fhero wall">
+  {% include nav-new.html %}
+  <div class="fheroin">
+    <div class="fherotext">
+      <span class="kicker">Our story</span>
+      <h1>It began as a course for neuroscientists. <mark>Now anyone can take it.</mark></h1>
+      <p>Fifteen years of teaching scientists, rebuilt for any curious mind.</p>
     </div>
-  </div>
-  <div style="border-left:1px solid var(--border);position:relative;overflow:hidden;min-height:280px">
-    <img src="../image/story/230728_J-TYE_UCL_180_Robotics-Workshop_3016.webp" alt="Students in lab" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover">
-  </div>
-</section> 
-
-
-<!-- THREE ORIGIN CARDS -->
-<div class="origin-strip">
-  <div class="origin-inner">
-    <div class="origin-card reveal">
-      <span class="origin-tag">Where we started.</span>
-      <div class="origin-title">Teaching the<br><em>world's best scientists.</em></div>
-      <p class="origin-body">For 15 years we trained Master's and PhD students at leading international institutions. The curriculum was demanding, hands-on, and built on one belief: you only truly understand something when you build it yourself.</p>
-    </div>
-    <div class="origin-card reveal rd1">
-      <span class="origin-tag">What we realised.</span>
-      <div class="origin-title">This shouldn't be<br><em>only for a few.</em></div>
-      <p class="origin-body">Everything we taught to elite researchers — how circuits work, how computers think, how AI sees — is knowledge that everyone deserves. The gap between what experts know and what everyone else is taught is not inevitable. It's a choice. We chose differently.</p>
-    </div>
-    <div class="origin-card reveal rd2">
-      <span class="origin-tag">What we built.</span>
-      <div class="origin-title">A complete system,<br><em>open to anyone.</em></div>
-      <p class="origin-body">We took everything learned over 15 years of training scientists and rebuilt it from the ground up — accessible, hands-on, and connected to real technology. What was once taught only to a few is now available to anyone, anywhere.</p>
-    </div>
-  </div>
-</div>
-
-<!-- TIMELINE -->
-<section class="timeline-section" id="timeline">
-  <div class="timeline-inner">
-    <div class="timeline-header reveal">
-      <div class="eyebrow center">How it started — and how it evolved</div>
-      <h2>A curriculum<br><em>fifteen years in the making.</em></h2>
-      <p class="lead">Not a startup idea. Not a weekend project. The No Black Boxes curriculum grew from many years of teaching some of the world's most advanced learners — and learning, every time, how to make it better.</p>
-    </div>
-
-    <!-- 2010–2021 -->
-    <div class="tl-row reveal">
-      <div class="tl-text">
-        <div class="tl-year">2010</div>
-        <span class="tl-tag">2010 — 2021</span>
-        <div class="tl-title">Training scientists<br><em>at the highest level.</em></div>
-        <p class="tl-body">The No Black Boxes team developed and delivered training materials for Master's and PhD students at leading international institutions. These courses focused on advanced technologies in neuroscience and experimental science — hands-on, from first principles, nothing hidden.</p>
-        <div class="tl-institutions">
-          <a href="https://meetings.cshl.edu/courses" target="_blank" class="tl-inst" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-line)">Cold Spring Harbor</a>
-          <a href="https://tenss.ro/" target="_blank" class="tl-inst" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-line)">TENSS</a>
-          <a href="https://fchampalimaud.org/champalimaud-research" target="_blank" class="tl-inst" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-line)">CNP</a>
-          <a href="https://www.sainsburywellcome.org/" target="_blank" class="tl-inst" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-line)">SWC</a>
-          <a href="https://www.ucl.ac.uk/" target="_blank" class="tl-inst" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-line)">UCL</a>
-          <a href="https://www.mbl.edu/education/advanced-research-training-courses/course-offerings" target="_blank" class="tl-inst" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-line)">MBL</a>
-        </div>
-      </div>
-      
-        <div class="tl-visual">
-          <img src="../image/story/5N7A9860.webp" alt="Early courses" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
-        </div>    
-    </div>
-    <!-- 2020–2024 -->
-    <div class="tl-row rev reveal">
-      <div class="tl-text">
-        <div class="tl-year">2020</div>
-        <span class="tl-tag">2020 — 2024</span>
-        <div class="tl-title">Scaling beyond<br><em>elite training.</em></div>
-        <p class="tl-body">We began developing a new curriculum to offer courses to anyone, anywhere — curious learners who want to understand how the technology they use actually works. The first online course launched during the COVID-19 pandemic together with the <a href="https://cajal-training.org/" target="_blank" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line)">Cajal Programme</a>. Since then, we have trained over <strong>2,000 students from more than 60 countries</strong> worldwide.</p>
-      </div>
-            
-        <div class="tl-visual" >
-          <img src="../image/story/Benedetta.webp" alt="Benedetta" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
-        </div>
-    </div>
-    <!-- 2025 -->
-    <div class="tl-row reveal">
-      <div class="tl-text">
-        <div class="tl-year">2025</div>
-        <span class="tl-tag">2024-2025</span>
-        <div class="tl-title">Becoming part of the<br><em>future of education.</em></div>
-        <p class="tl-body">We began adapting the curriculum to create engaging material for secondary-school students. This became the <strong>Build a Brain</strong> course at the new <a href="https://camdenlearning.org.uk/partners-projects/london-ai-campus/" target="_blank" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line)">London AI Campus</a> — first taught in London schools, and now available to anyone. The NB3 robot was designed specifically for this course: a complete, hands-on system that takes learners from a single circuit to a working AI.</p>
-      </div>
-      
-      <div class="tl-visual">
-        <img src="../image/story/BaBProjectFinale_040.webp" alt="Build a Brain" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
-      </div>
-    </div>
-
-    <!-- 2026 -->
-
-    <!-- 2026 -->
-    <div class="tl-row rev reveal rd1">
-      <div class="tl-text">
-        <div class="tl-year">2026</div>
-        <span class="tl-tag">2025-2026</span>
-        <div class="tl-title">Expanding access<br><em>through a new Foundation.</em></div>
-        <p class="tl-body">We established a Foundation in memory of our founder, Adam Kampff, with the goal of making high-quality technology education accessible to everyone — without barriers. The Foundation preserves and develops Adam's vision, guided by a board of trustees and a growing team of educators, researchers, and collaborators.</p>
-      </div>
-      
-      <div class="tl-visual">
-        <img src="../image/story/BaBProjectFinale.webp" alt="Foundation" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
-      </div>
-      
-    </div>
-
+    <!-- the photograph fills the right of the hero and fades into the black on its left, as on the Foundation page -->
+    <div class="fheroart"><img src="/image/story/story-hero.webp" alt="A teacher and a participant work together at a laptop"></div>
   </div>
 </section>
 
-<!-- ADAM SECTION -->
-<section class="adam-section">
-  <div class="adam-inner">
-    <div class="adam-left">
-      
-    <div class="adam-left reveal" style="display:flex;flex-direction:column;gap:1px;height:100%">
-      <div style="flex:1;position:relative;overflow:hidden;min-height:300px">
-        <img src="../image/story/230728_J-TYE_UCL_180_Robotics-Workshop_293.webp" alt="Adam and Elena" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center">
-      </div>
-      <div style="flex:1;position:relative;overflow:hidden;min-height:300px">
-        <img src="../image/story/Build a Brain Project Finale at London AI Campus_056.webp" alt="Second image" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center">
-      </div>
-    </div>
+<!-- ============ 2. THE TIMELINE ============ -->
+<!-- Four periods, oldest first. Each <li> is one period: the years, a title, the text, and a photograph.
+     To add a period, copy one <li> ... </li> block and change its contents. -->
+<section class="fsec dots" id="timeline">
+  <div class="fin">
+    <span class="kicker">How it grew</span>
+    <h2>Fifteen years, <mark>four steps.</mark></h2>
 
-      
-      
-    </div>
-    <div class="adam-right">
-      <div class="reveal">
-        <div class="eyebrow">The founder</div>
-        <h2>Adam &amp; Elena.<br><em>The vision behind it all.</em></h2>
-        <p class="lead" style="margin-top:1.25rem">Over more than 15 years, Adam Kampff and Elena Dreosti — both neuroscientists — developed a new educational approach combining neuroscience, electronics, computing, and hands-on learning to teach how modern technology really works.</p>
-        <p style="font-size:.95rem;color:var(--text-2);line-height:1.85;margin-top:1.25rem">Over the years, this approach was shaped, expanded, and refined through their collaboration with students, educators, and researchers from around the world. The parallel Adam drew between understanding the brain and understanding technology became the foundation of everything No Black Boxes teaches — a vision that Elena continues to develop and carry forward today.</p>
-        <div class="adam-quote">
-          <p class="adam-quote-text">"You only truly understand something when you can build it yourself — and when you can see, clearly, every layer beneath it."</p>
+    <ol class="eras">
+      <li>
+        <span class="years">2010 – 2021</span>
+        <div>
+          <h3>Training scientists</h3>
+          <p>We developed and taught courses for Master's and PhD students at leading international institutions: advanced technologies for neuroscience and experimental science, hands-on, from first principles, with nothing hidden.</p>
+          <ul class="places">
+            <li><a href="https://meetings.cshl.edu/courses" target="_blank" rel="noopener">Cold Spring Harbor</a></li>
+            <li><a href="https://tenss.ro/" target="_blank" rel="noopener">TENSS</a></li>
+            <li><a href="https://fchampalimaud.org/champalimaud-research" target="_blank" rel="noopener">CNP</a></li>
+            <li><a href="https://www.sainsburywellcome.org/" target="_blank" rel="noopener">SWC</a></li>
+            <li><a href="https://www.ucl.ac.uk/" target="_blank" rel="noopener">UCL</a></li>
+            <li><a href="https://www.mbl.edu/education/advanced-research-training-courses/course-offerings" target="_blank" rel="noopener">MBL</a></li>
+          </ul>
         </div>
-      </div>
-      <div class="foundation-box reveal rd2">
-        <span class="foundation-label">The No Black Boxes Foundation</span>
-        <div class="foundation-title">Carrying the vision forward.</div>
-        <p class="foundation-body">Following Adam's death, Elena Dreosti established the No Black Boxes Foundation to preserve, develop, and scale his approach — so it can reach future generations of learners. Guided by a board of trustees and a growing team of educators, researchers, and collaborators, the Foundation ensures that high-quality technology education remains accessible to everyone, without barriers.</p>
-        <a href="/nbb-foundation/" class="foundation-link">Learn more about the Foundation →</a>
-      </div>
+        <img src="/image/story/story-2010.webp" alt="A researcher wires a circuit on a breadboard" width="1200" height="800" loading="lazy">
+      </li>
+      <li>
+        <span class="years">2020 – 2024</span>
+        <div>
+          <h3>Opening the course to anyone</h3>
+          <p>We began a new curriculum for anyone, anywhere, who wants to understand how the technology they use actually works. The first online course launched during the COVID-19 pandemic with the <a href="https://cajal-training.org/" target="_blank" rel="noopener">Cajal Programme</a>. Since then, more than 2,000 people from over 60 countries have taken it.</p>
+        </div>
+        <img src="/image/story/story-2020.webp" alt="Two participants with a robot they built" width="926" height="607" loading="lazy">
+      </li>
+      <li>
+        <span class="years">2024 – 2025</span>
+        <div>
+          <h3>Reaching schools</h3>
+          <p>We adapted the curriculum for secondary-school students. It became the Build a Brain course at the new <a href="https://camdenlearning.org.uk/partners-projects/london-ai-campus/" target="_blank" rel="noopener">London AI Campus</a>, first taught in London schools and now available to anyone. The NB3 robot was designed for this course: it takes a learner from a single circuit to a working AI.</p>
+        </div>
+        <img src="/image/story/story-2024.webp" alt="Students examine a robot at the Build a Brain project finale" width="1200" height="800" loading="lazy">
+      </li>
+      <li>
+        <span class="years">2025 – 2026</span>
+        <div>
+          <h3>A Foundation to carry it on</h3>
+          <p>We established the Foundation in memory of our founder, Adam Kampff, to make high-quality technology education accessible to everyone, without barriers. It is guided by a board of trustees.</p>
+        </div>
+        <img src="/image/story/story-2025.webp" alt="The Build a Brain group at the London AI Campus" width="1200" height="800" loading="lazy">
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 3. THE FOUNDERS ============ -->
+<section class="fsec founders" id="founders">
+  <div class="fin foundersin">
+    <div class="pics">
+      <img src="/image/story/story-adam-elena.webp" alt="Adam and Elena" width="1200" height="1176" loading="lazy">
+      <img src="/image/story/story-teaching.webp" alt="Teaching at the London AI Campus" width="1200" height="800" loading="lazy">
+    </div>
+    <div>
+      <span class="kicker">The founders</span>
+      <h2>Adam <mark>and Elena.</mark></h2>
+      <p>Over more than 15 years, Adam Kampff and Elena Dreosti, both neuroscientists, developed a way of teaching that combines neuroscience, electronics, computing and hands-on building to show how modern technology really works.</p>
+      <p>It was shaped and refined with students, educators and researchers from around the world. The parallel Adam drew between understanding the brain and understanding technology became the foundation of everything No Black Boxes teaches. Elena continues to develop it and carry it forward today.</p>
+      <blockquote>You only truly understand something when you can build it yourself, and when you can see, clearly, every layer beneath it.</blockquote>
+      <p class="links"><a class="quiet" href="/our-team/">Meet the team</a></p>
     </div>
   </div>
 </section>
 
-
-  
-
-<!-- NEWSLETTER -->
-<section style="padding:5rem 2rem;background:var(--bg-2);border-top:1px solid var(--border);text-align:center">
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:.5rem">Be the first to know.</h2>
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;font-style:italic;color:var(--gold);margin-bottom:2.5rem">Join our newsletter.</h2>
- 
-<form action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank" style="max-width:580px;margin:0 auto">
-  <input type="hidden" name="formID" value="241096255305352">
-  <div style="display:flex;align-items:center;gap:.75rem">
-    <input type="text" name="q4_name[first]" placeholder="First name" style="flex:1;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-    <input type="email" name="q5_email" placeholder="Email address" style="flex:1.4;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-    <button type="submit" style="background:var(--gold);color:var(--bg);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.75rem 1.5rem;cursor:pointer;font-weight:500;white-space:nowrap">Subscribe</button>
+<!-- ============ 4. THE FOUNDATION ============ -->
+<section class="fsec partner wall" id="foundation">
+  <div class="fin">
+    <span class="kicker">The No Black Boxes Foundation</span>
+    <h2>Carrying the vision <mark>forward.</mark></h2>
+    <p class="lead">Following Adam's death in 2025, Elena established the Foundation to preserve, develop and scale his approach, so it can reach future generations of learners.</p>
+    <div class="cta">
+      <a class="buy" href="/nbb-foundation/">About the Foundation</a>
+      <a class="quiet" href="/donate/">Donate</a>
+    </div>
   </div>
-</form>
-
-  
 </section>
 
-
-{% include footer.html %}
+{% include footer-new.html %}
 
 </body>
 </html>
