@@ -35,8 +35,12 @@
 
 /* 4. The advisory boards ---------------------------------- */
 .boards dd{color:var(--soft)}
-/* the email address written out next to a button */
-.mailto{font-family:var(--mono);font-size:13px}
+/* the sentence that gives the email address */
+.reach{margin-top:32px!important;font-size:18px}
+.reach a{color:inherit;font-weight:600;text-underline-offset:4px}
+.cta .reach{margin-top:0!important}
+/* links inside a trustee's text */
+.person p a{color:inherit;text-underline-offset:3px}
 .cta{align-items:center;gap:12px 20px}
 
 /* 5. Phones and small screens ------------------------------ */
