@@ -5,416 +5,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Curriculum — No Black Boxes</title>
+<title>The curriculum — No Black Boxes</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="28 lectures from atoms to AI — the complete No Black Boxes curriculum. Physics, electronics, computing, software, networks, and AI taught as one connected system, with hands-on builds at every stage.">
+<meta name="description" content="The complete No Black Boxes curriculum: 28 topics in five parts, from physics and electronics to computing, networks and AI. Each one is paired with how the same idea works in the brain.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/curriculum/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/curriculum/">
-<meta property="og:title" content="The Curriculum — No Black Boxes">
-<meta property="og:description" content="28 lectures from atoms to AI — the complete No Black Boxes curriculum. Physics, electronics, computing, software, networks, and AI taught as one connected system, with hands-on builds at every stage.">
+<meta property="og:title" content="The curriculum — No Black Boxes">
+<meta property="og:description" content="28 topics in five parts, from physics and electronics to computing, networks and AI. Each one is paired with how the same idea works in the brain.">
 <meta property="og:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/curriculum/">
-<meta name="twitter:title" content="The Curriculum — No Black Boxes">
-<meta name="twitter:description" content="28 lectures from atoms to AI — the complete No Black Boxes curriculum. Physics, electronics, computing, software, networks, and AI taught as one connected system, with hands-on builds at every stage.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
+{% include head-new.html %}
 
-
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.75rem;font-weight:500}
-.eyebrow::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
-
-.lead{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:580px;margin-top:1.25rem}
-
-/* HERO */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:64px;position:relative;overflow:hidden}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 4rem;position:relative;z-index:2}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-
-h1{font-family:var(--font-serif);font-size:clamp(3rem,4.2vw,5rem);font-weight:900;line-height:1.02;margin-bottom:1.5rem}
-
-.hero-sub{font-size:1.05rem;color:var(--text-2);line-height:1.8;margin-bottom:2.5rem;max-width:460px}
-.hero-cta{display:flex;gap:1rem;align-items:center}
-.hero-right{border-left:1px solid var(--border);background:var(--bg-2);display:flex;flex-direction:column;justify-content:center;padding:3rem 2.5rem;position:relative;overflow:hidden}
-.toc-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
-.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
-.toc-box{background:var(--bg-card);padding:.75rem 1rem;display:flex;align-items:center;gap:.7rem;cursor:default;transition:background .15s;position:relative;overflow:hidden}
-.toc-box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px}
-.toc-box:hover{background:var(--bg-3)}
-.toc-num{font-family:var(--font-mono);font-size:.92rem;letter-spacing:.06em;flex-shrink:0;width:1.8rem;text-align:right;font-weight:500;opacity:0.7}
-.toc-name{font-family:var(--font-serif);font-size:.95rem;font-weight:700;color:var(--text);transition:color .15s;line-height:1.2}
-.toc-box:hover .toc-name{color:var(--gold)}
-.toc-box[data-arc="1"]::before{background:#c8a04a} .toc-box[data-arc="1"] .toc-num{color:#c8a04a}
-.toc-box[data-arc="2"]::before{background:#b06030} .toc-box[data-arc="2"] .toc-num{color:#b06030}
-.toc-box[data-arc="3"]::before{background:#7a9e6e} .toc-box[data-arc="3"] .toc-num{color:#7a9e6e}
-.toc-box[data-arc="4"]::before{background:#5b8fa8} .toc-box[data-arc="4"] .toc-num{color:#5b8fa8}
-.toc-box[data-arc="5"]::before{background:#9b72b0} .toc-box[data-arc="5"] .toc-num{color:#9b72b0}
-
-/* THREE HOOKS */
-.hook-section{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.hook-inner{display:grid;grid-template-columns:repeat(3,1fr);max-width:1200px;margin:0 auto}
-.hook-card{padding:4rem 3rem;border-right:1px solid var(--border)}
-.hook-card:last-child{border-right:none}
-.hook-tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:block;font-weight:500}
-.hook-quote{font-family:var(--font-serif);font-size:1.65rem;font-weight:700;line-height:1.2;color:var(--text);margin-bottom:1.25rem}
-.hook-quote em{font-style:italic;color:var(--gold)}
-.hook-quote em{font-style:italic;color:var(--gold)}
-.hook-body{font-size:.92rem;color:var(--text-2);line-height:1.8}
-
-/* LECTURE PREVIEWS */
-.lectures-section{padding:4rem 0}
-.lectures-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.lectures-header{margin-bottom:5rem}
-.lectures-header h2{max-width:620px}
-
-.module-feature{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-bottom:2px;position:relative;overflow:hidden}
-.module-feature.rev{direction:rtl}
-.module-feature.rev>*{direction:ltr}
-.mf-left{padding:3.5rem 3rem;background:var(--bg-card);border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
-.module-feature.rev .mf-left{border-right:none;border-left:1px solid var(--border)}
-.mf-arc{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem;display:block}
-.mf-num{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;color:var(--text-3);margin-bottom:1.5rem;display:block}
-.mf-title{font-family:var(--font-serif);font-size:clamp(1.6rem,2.5vw,2.4rem);font-weight:900;line-height:1.05;margin-bottom:1.25rem}
-.mf-premise{font-size:1rem;color:var(--text-2);line-height:1.82;margin-bottom:2rem;flex:1}
-.mf-learns{border-top:1px solid var(--border);padding-top:1.5rem}
-.mf-learns-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:.85rem;display:block}
-.mf-learn{font-size:.88rem;color:var(--text-2);line-height:1.55;display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.5rem}
-.mf-learn::before{content:'→';color:var(--gold);font-family:var(--font-mono);font-size:.7rem;margin-top:.18rem;flex-shrink:0}
-
-.mf-right{padding:3.5rem 3rem;background:var(--bg-2);display:flex;flex-direction:column;gap:2rem}
-.mf-pair{display:grid;grid-template-columns:1fr 36px 1fr;gap:0;align-items:stretch}
-.mf-col{padding:1.5rem;border:1px solid var(--border);background:var(--bg-card)}
-.mf-col-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-3);margin-bottom:.75rem;display:block}
-.mf-col-title{font-family:var(--font-serif);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.4rem;line-height:1.2}
-.mf-col-body{font-size:.84rem;color:var(--text-2);line-height:1.65}
-.mf-bridge{display:flex;align-items:center;justify-content:center;background:var(--gold-dim);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.mf-bridge span{font-family:var(--font-mono);font-size:.7rem;color:var(--gold);writing-mode:vertical-rl;letter-spacing:.15em}
-.mf-task{border:1px solid var(--gold-line);background:var(--gold-dim);padding:1.5rem}
-.mf-task-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:block}
-.mf-task-title{font-family:var(--font-serif);font-size:1.08rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
-.mf-task-body{font-size:.86rem;color:var(--text-2);line-height:1.65}
-.mf-insight{border-left:2px solid var(--gold-line);padding:0 0 0 1.25rem}
-.mf-insight p{font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--text-2);line-height:1.75}
-
-/* ALL MODULES */
-.index-section{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:7rem 0 3rem}
-.index-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.index-header{margin-bottom:4rem}
-.arc-group{margin-bottom:0;margin-top:3rem}
-.arc-group:first-child{margin-top:0}
-.arc-head{display:flex;align-items:center;gap:1.25rem;padding:1.1rem 1.5rem;background:var(--bg-card);border:1px solid var(--border);margin-bottom:1px}
-.arc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-.arc-head-name{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);flex:1}
-.arc-head-count{font-family:var(--font-mono);font-size:.65rem;color:var(--text-3)}
-.mod-grid{display:flex;flex-wrap:wrap;gap:0;border-left:1px solid var(--border);border-top:1px solid var(--border)}
-.mod-card{background:var(--bg-card);padding:1.5rem 1.5rem 1.25rem;transition:background .2s;cursor:default;position:relative;width:25%;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
-.mod-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px}
-.mod-card:hover{background:var(--bg-3)}
-.mod-num{font-family:var(--font-sans);font-size:1.15rem;letter-spacing:.01em;font-weight:700;margin-bottom:.35rem;display:block;line-height:1}
-.mod-name{font-family:var(--font-sans);font-size:.9rem;font-weight:600;color:var(--text-2);margin-bottom:.6rem;line-height:1.3;letter-spacing:.01em}
-.mod-hook{font-size:.8rem;color:var(--text-2);line-height:1.6;margin-bottom:0}
-.mod-neuro{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text-3);font-style:italic;line-height:1.45}
-
-@media(max-width:960px){
-
-  .hero{grid-template-columns:1fr} .hero-left{padding:4rem 2rem 3rem} .hero-right{display:none}
-  .hook-inner{grid-template-columns:1fr} .hook-card{border-right:none;border-bottom:1px solid var(--border)}
-  .lectures-inner{padding:0 1.5rem}
-  .module-feature,.module-feature.rev{grid-template-columns:1fr;direction:ltr}
-  .mf-left,.module-feature.rev .mf-left{border-right:none;border-left:none;border-bottom:1px solid var(--border)}
-  .mf-pair{grid-template-columns:1fr 24px 1fr}
-  .index-inner{padding:0 1.5rem}
-  .mod-grid{display:grid!important;grid-template-columns:1fr!important}
-  .mod-card{width:100%!important}
-
-}
-</style>
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own rules for the list of 28 topics and the two topics shown in depth (curriculum.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/curriculum.css">
 </head>
 <body>
 
-{% include nav.html %}
-
-  
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">The curriculum</div>
-    <h1>From atoms to AI.<br><em>Nothing left out.</em></h1>
-    <p class="hero-sub">Most courses skip the hard parts. Not this one.<br>28 lectures that change how you see technology forever — not what buttons to press, but why everything works the way it does, from the physics up.</p>
-    
-    
-    <div class="hero-cta" style="flex-direction:column;align-items:flex-start;gap:.75rem">
-      <a href="#all" class="btn btn-primary">Explore the curriculum ↓</a>
-      <a href="/hardware/" class="btn btn-ghost"style="padding:.5rem 1.25rem;font-size:.65rem;opacity:.7">Or discover the hardware</a>
-    </div>
-    
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero currhero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">The curriculum</span>
+    <h1>A neuron and a transistor are both switches.</h1>
+    <!-- the yellow line under the title -->
+    <p class="herosub">28 topics. 50 hours. One robot.</p>
   </div>
-  <div class="hero-right">
-    <div class="toc-label">Contents · 28 lectures</div>
-    <div class="toc-grid">
-      <div class="toc-box" data-arc="1"><span class="toc-num">01</span><span class="toc-name">Atoms</span></div>
-      <div class="toc-box" data-arc="1"><span class="toc-num">02</span><span class="toc-name">Electrons</span></div>
-      <div class="toc-box" data-arc="1"><span class="toc-num">03</span><span class="toc-name">Magnets</span></div>
-      <div class="toc-box" data-arc="1"><span class="toc-num">04</span><span class="toc-name">Light</span></div>
-      <div class="toc-box" data-arc="1"><span class="toc-num">05</span><span class="toc-name">Sensors</span></div>
-      <div class="toc-box" data-arc="1"><span class="toc-num">06</span><span class="toc-name">Motors</span></div>
-      <div class="toc-box" data-arc="1"><span class="toc-num">07</span><span class="toc-name">Transistors</span></div>
-      <div class="toc-box" data-arc="1"><span class="toc-num">08</span><span class="toc-name">Amplifiers</span></div>
-      <div class="toc-box" data-arc="2"><span class="toc-num">09</span><span class="toc-name">Circuits</span></div>
-      <div class="toc-box" data-arc="2"><span class="toc-num">10</span><span class="toc-name">Power</span></div>
-      <div class="toc-box" data-arc="2"><span class="toc-num">11</span><span class="toc-name">Data</span></div>
-      <div class="toc-box" data-arc="2"><span class="toc-num">12</span><span class="toc-name">Logic</span></div>
-      <div class="toc-box" data-arc="2"><span class="toc-num">13</span><span class="toc-name">Memory</span></div>
-      <div class="toc-box" data-arc="3"><span class="toc-num">14</span><span class="toc-name">FPGAs</span></div>
-      <div class="toc-box" data-arc="3"><span class="toc-num">15</span><span class="toc-name">Computers</span></div>
-      <div class="toc-box" data-arc="3"><span class="toc-num">16</span><span class="toc-name">Control</span></div>
-      <div class="toc-box" data-arc="3"><span class="toc-num">17</span><span class="toc-name">Robotics</span></div>
-      <div class="toc-box" data-arc="4"><span class="toc-num">18</span><span class="toc-name">Systems</span></div>
-      <div class="toc-box" data-arc="4"><span class="toc-num">19</span><span class="toc-name">Linux</span></div>
-      <div class="toc-box" data-arc="4"><span class="toc-num">20</span><span class="toc-name">Python</span></div>
-      <div class="toc-box" data-arc="4"><span class="toc-num">21</span><span class="toc-name">Networks</span></div>
-      <div class="toc-box" data-arc="4"><span class="toc-num">22</span><span class="toc-name">Websites</span></div>
-      <div class="toc-box" data-arc="4"><span class="toc-num">23</span><span class="toc-name">Servers</span></div>
-      <div class="toc-box" data-arc="4"><span class="toc-num">24</span><span class="toc-name">Security</span></div>
-      <div class="toc-box" data-arc="5"><span class="toc-num">25</span><span class="toc-name">Audio</span></div>
-      <div class="toc-box" data-arc="5"><span class="toc-num">26</span><span class="toc-name">Vision</span></div>
-      <div class="toc-box" data-arc="5"><span class="toc-num">27</span><span class="toc-name">Learning</span></div>
-      <div class="toc-box" data-arc="5"><span class="toc-num">28</span><span class="toc-name">Intelligence</span></div>
+</section>
+
+<!-- ============ 2. ALL 28 TOPICS ============ -->
+<!-- Five parts. Each topic is one row: its number and name on the left, the technology in the middle,
+     and the matching idea in the brain on the right. To change a topic, change the text in its row. -->
+<section class="fsec dots" id="all">
+  <div class="fin">
+    <span class="kicker">All 28 topics</span>
+    <h2>The technology, <mark>and its twin in the brain.</mark></h2>
+    <p class="lead">You open them in order. By the time you reach neural networks, you have built everything they run on.</p>
+    <!-- links that jump to each of the five parts -->
+    <ul class="places jump">
+      <li><a href="#part1">01–08 · Physics and electronics</a></li>
+      <li><a href="#part2">09–13 · Circuits and digital logic</a></li>
+      <li><a href="#part3">14–17 · Computing and control</a></li>
+      <li><a href="#part4">18–24 · Systems and networks</a></li>
+      <li><a href="#part5">25–28 · Perception and intelligence</a></li>
+    </ul>
+
+    <!-- Part 1: topics 01–08 -->
+    <div class="part" id="part1">
+      <h3><span class="tag">Part 1 · 01–08</span>Physics and electronics</h3>
+      <div class="cols" aria-hidden="true"><span></span><span>The technology</span><span>In your brain</span></div>
+      <div class="topic">
+        <div class="what"><b>01</b><h4>Atoms</h4><span>The physical substrate</span></div>
+        <p>Sub-atomic particles, forces, and the matter everything is made of.</p>
+        <p class="brain">From physics to chemistry to biology to brains</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>02</b><h4>Electrons</h4><span>Voltage, current, resistance</span></div>
+        <p>Ohm's Law, voltage dividers, power. The language of electronics.</p>
+        <p class="brain">Neurons at rest — resting potential and passive membrane properties</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>03</b><h4>Magnets</h4><span>Fields and forces</span></div>
+        <p>Electromagnetism — moving charges create force at a distance.</p>
+        <p class="brain">The physics governing both wires and ion channels</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>04</b><h4>Light</h4><span>Electromagnetic spectrum</span></div>
+        <p>EM radiation — the same spectrum that powers WiFi and human vision.</p>
+        <p class="brain">Why the retina evolved to detect this specific slice</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>05</b><h4>Sensors</h4><span>Transduction</span></div>
+        <p>Heat, light, pressure, sound → electrical signal. The world becomes data.</p>
+        <p class="brain">Photoreceptors, hair cells, and mechanosensors</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>06</b><h4>Motors</h4><span>Electromagnetism as motion</span></div>
+        <p>Turning electrical signals into physical force. Coils, piezos, actuators.</p>
+        <p class="brain">Muscles and motor neurons — chemical synapses as actuators</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>07</b><h4>Transistors</h4><span>The universal switch</span></div>
+        <p>Voltage controls current. The fundamental building block of digital logic.</p>
+        <p class="brain">Action potentials — neurons as biological switches</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>08</b><h4>Amplifiers</h4><span>Gain and feedback</span></div>
+        <p>Op-amps — the chip that amplifies anything. The building block of almost every analog circuit.</p>
+        <p class="brain">Why a whisper from your nervous system can move your whole body</p>
+      </div>
+    </div>
+
+    <!-- Part 2: topics 09–13 -->
+    <div class="part" id="part2">
+      <h3><span class="tag">Part 2 · 09–13</span>Circuits and digital logic</h3>
+      <div class="cols" aria-hidden="true"><span></span><span>The technology</span><span>In your brain</span></div>
+      <div class="topic">
+        <div class="what"><b>09</b><h4>Circuits</h4><span>Integrated circuits</span></div>
+        <p>How ICs are made and the Braitenberg vehicle — a robot with no code.</p>
+        <p class="brain">Simple sensorimotor loops — reflex arcs</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>10</b><h4>Power</h4><span>Regulated supply</span></div>
+        <p>Voltage regulators and stable power for complex mixed systems.</p>
+        <p class="brain">Cellular energy efficiency and metabolic homeostasis</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>11</b><h4>Data</h4><span>Analog to digital</span></div>
+        <p>Why 0s and 1s are sufficient. The moment the world becomes information.</p>
+        <p class="brain">Rate coding vs. timing coding — how neurons encode information</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>12</b><h4>Logic</h4><span>Digital computation</span></div>
+        <p>Five logic gates from which any computation can be built. Arithmetic from switches.</p>
+        <p class="brain">Excitatory and inhibitory neurons as biological logic gates</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>13</b><h4>Memory</h4><span>Persistent state</span></div>
+        <p>How information persists. Flip-flops, flash, and why memory shapes everything above.</p>
+        <p class="brain">LTP and NMDA channels — the molecular basis of memory</p>
+      </div>
+    </div>
+
+    <!-- Part 3: topics 14–17 -->
+    <div class="part" id="part3">
+      <h3><span class="tag">Part 3 · 14–17</span>Computing and control</h3>
+      <div class="cols" aria-hidden="true"><span></span><span>The technology</span><span>In your brain</span></div>
+      <div class="topic">
+        <div class="what"><b>14</b><h4>FPGAs</h4><span>Programmable logic</span></div>
+        <p>Hardware you can rewrite. Verilog, HDL, and the NB3 Hindbrain board.</p>
+        <p class="brain">Neural plasticity — adaptive circuits for computation</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>15</b><h4>Computers</h4><span>From gates to programs</span></div>
+        <p>ALU, microcontrollers, assembly, C. The gap between hardware and software, closed.</p>
+        <p class="brain">Is your brain really like a computer? The answer is more interesting than yes or no</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>16</b><h4>Control</h4><span>Feedback and PID</span></div>
+        <p>Negative feedback, H-bridge, servos. How systems maintain targets under disturbance.</p>
+        <p class="brain">Motor control — the cerebellum and proprioceptive feedback</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>17</b><h4>Robotics</h4><span>Autonomous systems</span></div>
+        <p>Sensors, motors, microcontroller, behaviour. The NB3 drives and reacts.</p>
+        <p class="brain">The architecture of behavioural complexity in nervous systems</p>
+      </div>
+    </div>
+
+    <!-- Part 4: topics 18–24 -->
+    <div class="part" id="part4">
+      <h3><span class="tag">Part 4 · 18–24</span>Systems and networks</h3>
+      <div class="cols" aria-hidden="true"><span></span><span>The technology</span><span>In your brain</span></div>
+      <div class="topic">
+        <div class="what"><b>18</b><h4>Systems</h4><span>Operating systems</span></div>
+        <p>What actually happens when a computer turns on — and how software and hardware communicate.</p>
+        <p class="brain">Brain systems — sensory, motor, memory, learning</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>19</b><h4>Linux</h4><span>Open interfaces</span></div>
+        <p>The kernel, the terminal, the file system. The OS that runs the world.</p>
+        <p class="brain">Your nervous system runs most of its processes without your knowledge — just like an OS</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>20</b><h4>Python</h4><span>Thinking programmatically</span></div>
+        <p>Python, packages, virtual environments. Software that controls hardware.</p>
+        <p class="brain">Abstraction and decomposition — computational thinking</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>21</b><h4>Networks</h4><span>Internet protocols</span></div>
+        <p>TCP/IP, WiFi, SSH. How packets travel and your robot talks to the world.</p>
+        <p class="brain">Neural protocols — signal propagation in biological networks</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>22</b><h4>Websites</h4><span>HTML and CSS</span></div>
+        <p>Structure and style. How the visual layer of the internet is built from text.</p>
+        <p class="brain">How the brain structures and presents visual information</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>23</b><h4>Servers</h4><span>HTTP and the web</span></div>
+        <p>Requests, responses, hosting. Your robot becomes a web server.</p>
+        <p class="brain">Your neurons communicate the same way — one sends, one responds</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>24</b><h4>Security</h4><span>Encryption</span></div>
+        <p>Hash functions, public keys, proof-of-work. Security as a physical constraint.</p>
+        <p class="brain">Pattern recognition and secure signalling in biology</p>
+      </div>
+    </div>
+
+    <!-- Part 5: topics 25–28 -->
+    <div class="part" id="part5">
+      <h3><span class="tag">Part 5 · 25–28</span>Perception and intelligence</h3>
+      <div class="cols" aria-hidden="true"><span></span><span>The technology</span><span>In your brain</span></div>
+      <div class="topic">
+        <div class="what"><b>25</b><h4>Audio</h4><span>Sound to understanding</span></div>
+        <p>Microphones, signal processing, frequency analysis. Meaning from 1D data.</p>
+        <p class="brain">Hair cells, sound localisation, auditory scene analysis</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>26</b><h4>Vision</h4><span>Pixels to perception</span></div>
+        <p>Image processing, feature detection, the gap between data and seeing.</p>
+        <p class="brain">How your brain processes what your eyes send — and how remarkably similar it is to a camera</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>27</b><h4>Learning</h4><span>Reinforcement learning</span></div>
+        <p>How systems improve through interaction. Reward signals and clicker training.</p>
+        <p class="brain">Dopamine as reward signal — the neuroscience of habit</p>
+      </div>
+      <div class="topic">
+        <div class="what"><b>28</b><h4>Intelligence</h4><span>Neural networks and AI</span></div>
+        <p>NPUs, TensorFlow, LLMs — and what remains genuinely mysterious.</p>
+        <p class="brain">A worm has 302 neurons. You have 86 billion. What does the difference buy?</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="buy" href="/order-kit/">Order the kit</a>
+      <a class="quiet" href="/online-courses/">See the live courses</a>
     </div>
   </div>
 </section>
 
-<!-- THREE HOOKS -->
-<div class="hook-section">
-  <div class="hook-inner">
-    <div class="hook-card reveal">
-      <span class="hook-tag">The parallel.</span>
-      <div class="hook-quote">One journey.<br><em>Two discoveries.</em></div>
-      <p class="hook-body">As you build the robot, you discover how your own brain works. Every component has a biological twin. Every circuit has a neural equivalent. By the end, you understand two of the most complex systems ever built — and why they look so much alike.</p>
-    </div>
-    <div class="hook-card reveal rd1">
-      <span class="hook-tag">The connection.</span>
-      <div class="hook-quote">One system.<br><em>Not ten subjects.</em></div>
-      <p class="hook-body">Physics, electronics, computing, software, networks, and AI are not separate subjects — they are layers of the same thing. This course teaches them as they actually are: connected, dependent on each other, and only fully understood together.</p>
-    </div>
-    <div class="hook-card reveal rd2">
-      <span class="hook-tag">The foundation.</span>
-      <div class="hook-quote">Learn once.<br><em>Understand everything after.</em></div>
-      <p class="hook-body">This isn't a course about today's technology. It's a way of thinking about all technology — past, present, and future. Once you have the foundations, every new tool, language, or system you encounter has a place in the framework you built from scratch.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ALL 28 MODULES -->
-<section class="index-section" id="all">
-  <div class="index-inner">
-    <div class="index-header reveal">
-      <div class="eyebrow">All 28 lectures</div>
-      <h2>The complete <em>curriculum.</em></h2>
-      <p class="lead">Each lecture. The technology. The neuroscience.</p>
-    </div>
-
-    <div class="arc-group reveal">
-      <div class="arc-head"><div class="arc-dot" style="background:#c8a04a"></div><span class="arc-head-name">Part 1 — Physics &amp; Electronics</span><span class="arc-head-count">8 lectures</span></div>
-      <div class="mod-grid">
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">01 · Atoms</span><div class="mod-name">The physical substrate</div><div class="mod-hook">Sub-atomic particles, forces, and the matter everything is made of.</div><div class="mod-neuro">↔ From physics to chemistry to biology to brains</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">02 · Electrons</span><div class="mod-name">Voltage, current, resistance</div><div class="mod-hook">Ohm's Law, voltage dividers, power. The language of electronics.</div><div class="mod-neuro">↔ Neurons at rest — resting potential and passive membrane properties</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">03 · Magnets</span><div class="mod-name">Fields and forces</div><div class="mod-hook">Electromagnetism — moving charges create force at a distance.</div><div class="mod-neuro">↔ The physics governing both wires and ion channels</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">04 · Light</span><div class="mod-name">Electromagnetic spectrum</div><div class="mod-hook">EM radiation — the same spectrum that powers WiFi and human vision.</div><div class="mod-neuro">↔ Why the retina evolved to detect this specific slice</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">05 · Sensors</span><div class="mod-name">Transduction</div><div class="mod-hook">Heat, light, pressure, sound → electrical signal. The world becomes data.</div><div class="mod-neuro">↔ Photoreceptors, hair cells, and mechanosensors</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">06 · Motors</span><div class="mod-name">Electromagnetism as motion</div><div class="mod-hook">Turning electrical signals into physical force. Coils, piezos, actuators.</div><div class="mod-neuro">↔ Muscles and motor neurons — chemical synapses as actuators</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">07 · Transistors</span><div class="mod-name">The universal switch</div><div class="mod-hook">Voltage controls current. The fundamental building block of digital logic.</div><div class="mod-neuro">↔ Action potentials — neurons as biological switches</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#c8a04a"></div><span class="mod-num" style="color:#c8a04a">08 · Amplifiers</span><div class="mod-name">Gain and feedback</div><div class="mod-hook">Op-amps — the chip that amplifies anything. The building block of almost every analog circuit.</div><div class="mod-neuro">↔ Why a whisper from your nervous system can move your whole body</div></div>
+<!-- ============ 3. WHY IT IS TAUGHT THIS WAY ============ -->
+<section class="fsec why" id="why">
+  <div class="fin">
+    <span class="kicker">Why it is taught this way</span>
+    <h2>One system, <mark>not ten subjects.</mark></h2>
+    <div class="three">
+      <div>
+        <h3>One journey, two discoveries</h3>
+        <p>As you build the robot, you discover how your own brain works. Every component has a biological twin. Every circuit has a neural equivalent. By the end, you understand two of the most complex systems ever built, and why they look so much alike.</p>
+      </div>
+      <div>
+        <h3>Layers of the same thing</h3>
+        <p>Physics, electronics, computing, software, networks and AI are not separate subjects. They are layers of the same thing. This course teaches them as they actually are: connected, dependent on each other, and only fully understood together.</p>
+      </div>
+      <div>
+        <h3>Learn once, understand everything after</h3>
+        <p>This isn't a course about today's technology. It's a way of thinking about all technology: past, present and future. Once you have the foundations, every new tool, language or system you encounter has a place in the framework you built from scratch.</p>
       </div>
     </div>
-
-    <div class="arc-group reveal rd1">
-      <div class="arc-head"><div class="arc-dot" style="background:#b06030"></div><span class="arc-head-name">Part 2 — Circuits &amp; Digital Logic</span><span class="arc-head-count">5 lectures</span></div>
-      <div class="mod-grid">
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#b06030"></div><span class="mod-num" style="color:#b06030">09 · Circuits</span><div class="mod-name">Integrated circuits</div><div class="mod-hook">How ICs are made and the Braitenberg vehicle — a robot with no code.</div><div class="mod-neuro">↔ Simple sensorimotor loops — reflex arcs</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#b06030"></div><span class="mod-num" style="color:#b06030">10 · Power</span><div class="mod-name">Regulated supply</div><div class="mod-hook">Voltage regulators and stable power for complex mixed systems.</div><div class="mod-neuro">↔ Cellular energy efficiency and metabolic homeostasis</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#b06030"></div><span class="mod-num" style="color:#b06030">11 · Data</span><div class="mod-name">Analog to digital</div><div class="mod-hook">Why 0s and 1s are sufficient. The moment the world becomes information.</div><div class="mod-neuro">↔ Rate coding vs. timing coding — how neurons encode information</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#b06030"></div><span class="mod-num" style="color:#b06030">12 · Logic</span><div class="mod-name">Digital computation</div><div class="mod-hook">Five logic gates from which any computation can be built. Arithmetic from switches.</div><div class="mod-neuro">↔ Excitatory and inhibitory neurons as biological logic gates</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#b06030"></div><span class="mod-num" style="color:#b06030">13 · Memory</span><div class="mod-name">Persistent state</div><div class="mod-hook">How information persists. Flip-flops, flash, and why memory shapes everything above.</div><div class="mod-neuro">↔ LTP and NMDA channels — the molecular basis of memory</div></div>
-      </div>
-    </div>
-
-    <div class="arc-group reveal rd2">
-      <div class="arc-head"><div class="arc-dot" style="background:#7a9e6e"></div><span class="arc-head-name">Part 3 — Computing &amp; Control</span><span class="arc-head-count">4 lectures</span></div>
-      <div class="mod-grid">
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#7a9e6e"></div><span class="mod-num" style="color:#7a9e6e">14 · FPGAs</span><div class="mod-name">Programmable logic</div><div class="mod-hook">Hardware you can rewrite. Verilog, HDL, and the NB3 Hindbrain board.</div><div class="mod-neuro">↔ Neural plasticity — adaptive circuits for computation</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#7a9e6e"></div><span class="mod-num" style="color:#7a9e6e">15 · Computers</span><div class="mod-name">From gates to programs</div><div class="mod-hook">ALU, microcontrollers, assembly, C. The gap between hardware and software, closed.</div><div class="mod-neuro">↔ Is your brain really like a computer? The answer is more interesting than yes or no</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#7a9e6e"></div><span class="mod-num" style="color:#7a9e6e">16 · Control</span><div class="mod-name">Feedback and PID</div><div class="mod-hook">Negative feedback, H-bridge, servos. How systems maintain targets under disturbance.</div><div class="mod-neuro">↔ Motor control — the cerebellum and proprioceptive feedback</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#7a9e6e"></div><span class="mod-num" style="color:#7a9e6e">17 · Robotics</span><div class="mod-name">Autonomous systems</div><div class="mod-hook">Sensors, motors, microcontroller, behaviour. The NB3 drives and reacts.</div><div class="mod-neuro">↔ The architecture of behavioural complexity in nervous systems</div></div>
-      </div>
-    </div>
-
-    <div class="arc-group reveal rd3">
-      <div class="arc-head"><div class="arc-dot" style="background:#5b8fa8"></div><span class="arc-head-name">Part 4 — Systems &amp; Networks</span><span class="arc-head-count">7 lectures</span></div>
-      <div class="mod-grid">
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#5b8fa8"></div><span class="mod-num" style="color:#5b8fa8">18 · Systems</span><div class="mod-name">Operating systems</div><div class="mod-hook">What actually happens when a computer turns on — and how software and hardware communicate.</div><div class="mod-neuro">↔ Brain systems — sensory, motor, memory, learning</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#5b8fa8"></div><span class="mod-num" style="color:#5b8fa8">19 · Linux</span><div class="mod-name">Open interfaces</div><div class="mod-hook">The kernel, the terminal, the file system. The OS that runs the world.</div><div class="mod-neuro">↔ Your nervous system runs most of its processes without your knowledge — just like an OS</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#5b8fa8"></div><span class="mod-num" style="color:#5b8fa8">20 · Python</span><div class="mod-name">Thinking programmatically</div><div class="mod-hook">Python, packages, virtual environments. Software that controls hardware.</div><div class="mod-neuro">↔ Abstraction and decomposition — computational thinking</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#5b8fa8"></div><span class="mod-num" style="color:#5b8fa8">21 · Networks</span><div class="mod-name">Internet protocols</div><div class="mod-hook">TCP/IP, WiFi, SSH. How packets travel and your robot talks to the world.</div><div class="mod-neuro">↔ Neural protocols — signal propagation in biological networks</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#5b8fa8"></div><span class="mod-num" style="color:#5b8fa8">22 · Websites</span><div class="mod-name">HTML and CSS</div><div class="mod-hook">Structure and style. How the visual layer of the internet is built from text.</div><div class="mod-neuro">↔ How the brain structures and presents visual information</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#5b8fa8"></div><span class="mod-num" style="color:#5b8fa8">23 · Servers</span><div class="mod-name">HTTP and the web</div><div class="mod-hook">Requests, responses, hosting. Your robot becomes a web server.</div><div class="mod-neuro">↔ Your neurons communicate the same way — one sends, one responds</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#5b8fa8"></div><span class="mod-num" style="color:#5b8fa8">24 · Security</span><div class="mod-name">Encryption</div><div class="mod-hook">Hash functions, public keys, proof-of-work. Security as a physical constraint.</div><div class="mod-neuro">↔ Pattern recognition and secure signalling in biology</div></div>
-      </div>
-    </div>
-
-    <div class="arc-group reveal rd4">
-      <div class="arc-head"><div class="arc-dot" style="background:#9b72b0"></div><span class="arc-head-name">Part 5 — Perception &amp; Intelligence</span><span class="arc-head-count">4 lectures</span></div>
-      <div class="mod-grid">
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#9b72b0"></div><span class="mod-num" style="color:#9b72b0">25 · Audio</span><div class="mod-name">Sound to understanding</div><div class="mod-hook">Microphones, signal processing, frequency analysis. Meaning from 1D data.</div><div class="mod-neuro">↔ Hair cells, sound localisation, auditory scene analysis</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#9b72b0"></div><span class="mod-num" style="color:#9b72b0">26 · Vision</span><div class="mod-name">Pixels to perception</div><div class="mod-hook">Image processing, feature detection, the gap between data and seeing.</div><div class="mod-neuro">↔ How your brain processes what your eyes send — and how remarkably similar it is to a camera</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#9b72b0"></div><span class="mod-num" style="color:#9b72b0">27 · Learning</span><div class="mod-name">Reinforcement learning</div><div class="mod-hook">How systems improve through interaction. Reward signals and clicker training.</div><div class="mod-neuro">↔ Dopamine as reward signal — the neuroscience of habit</div></div>
-        <div class="mod-card"><div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:#9b72b0"></div><span class="mod-num" style="color:#9b72b0">28 · Intelligence</span><div class="mod-name">Neural networks and AI</div><div class="mod-hook">NPUs, TensorFlow, LLMs — and what remains genuinely mysterious.</div><div class="mod-neuro">↔ A worm has 302 neurons. You have 86 billion. What does the difference buy?</div></div>
-     
-      </div>
-    </div>
-
-    <div style="display:flex;gap:1rem;justify-content:center;padding:3rem 0 0">
-      <a href="/order-kit/" class="btn btn-primary" style="background:#6ba8c4;color:#0a0a0a">Order the Kit</a>
-      <a href="/online-courses/" class="btn btn-primary" style="background:#c86828;color:#0a0a0a">Apply for a course →</a>
-    </div>
-
-  </div>
-</section>
-  
-<!-- LECTURE PREVIEWS -->
-<section class="lectures-section" id="lectures">
-  <div class="lectures-inner">
-    <div class="lectures-header reveal">
-      <div class="eyebrow">Inside the lectures</div>
-      <h2>A taste of what<br><em>each lecture opens.</em></h2>
-      <p class="lead">Two lectures, shown in depth. The technology concept, the biological parallel, the hands-on task — and the insight that connects them.</p>
-    </div>
-
-    <!-- L1: TRANSISTORS -->
-    <div class="module-feature reveal">
-      <div class="mf-left">
-        <div>
-          <span class="mf-arc" style="color:#c8a04a">Part 1 — Physics &amp; Electronics</span>
-          <span class="mf-num">Lecture 07</span>
-          <div class="mf-title" style="color:#f7f3ed">Transistors</div>
-          <p class="mf-premise">Everything in your phone, your laptop, and every piece of modern electronics is built from one idea: a switch you control with electricity. This lecture explains what a transistor is physically, how it works, and why its invention changed the world more than almost anything else in the last century.</p>
-        </div>
-        <div class="mf-learns">
-          <span class="mf-learns-label">What you learn to think</span>
-          <div class="mf-learn">Why vacuum tubes worked — and why silicon replaced them</div>
-          <div class="mf-learn">How a tiny voltage controls a large current (amplification)</div>
-          <div class="mf-learn">Why billions of switches fit on a fingernail</div>
-          <div class="mf-learn">How switching speed became the measure of computational power</div>
-        </div>
-      </div>
-      <div class="mf-right">
-        <div class="mf-pair">
-          <div class="mf-col">
-            <span class="mf-col-label">Technology</span>
-            <div class="mf-col-title">The MOSFET</div>
-            <p class="mf-col-body">A gate voltage controls current through a channel. Off or on. Zero or one. The physical implementation of binary logic in silicon.</p>
-          </div>
-          <div class="mf-bridge"><span>↔</span></div>
-          <div class="mf-col">
-            <span class="mf-col-label">Neuroscience</span>
-            <div class="mf-col-title">The Action Potential</div>
-            <p class="mf-col-body">Your neurons are biological switches. On or off, fire or don't fire — the same binary principle as a transistor, just implemented in biology instead of silicon.</p>
-          </div>
-        </div>
-        <div class="mf-task">
-          <span class="mf-task-label">Hands-on task</span>
-          <div class="mf-task-title">Switch a motor with your sensor</div>
-          <p class="mf-task-body">Wire the photoresistor from Lecture 05 through a MOSFET to your motor. For the first time, your robot responds to the world. Sense → switch → action. Every computer ever made is a variation on this loop.</p>
-        </div>
-        <div class="mf-insight">
-          <p>"There are more transistors on a modern CPU than there are neurons in a human brain. Both are switches. The difference is 50 years of miniaturisation — and we still don't fully understand either one."</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- L2: LOGIC -->
-    <div class="module-feature rev reveal rd1">
-      <div class="mf-left">
-        <div>
-          <span class="mf-arc" style="color:#b06030">Part 2 — Circuits &amp; Digital</span>
-          <span class="mf-num">Lecture 12</span>
-          <div class="mf-title" style="color:#f7f3ed">Logic</div>
-          <p class="mf-premise">This lecture answers one of the most surprising questions in all of computing: why are two numbers enough? How did we get from voltage — a continuous physical quantity — to AND, OR, NOT, and ultimately to every calculation a computer has ever performed? The answer is both simpler and more profound than most people expect.</p>
-        </div>
-        <div class="mf-learns">
-          <span class="mf-learns-label">What you learn to think</span>
-          <div class="mf-learn">Why binary representation is sufficient for any calculation</div>
-          <div class="mf-learn">How NAND gates alone can implement any logic function</div>
-          <div class="mf-learn">How addition emerges from switches — no mathematics required</div>
-          <div class="mf-learn">Why all software ultimately reduces to gate operations</div>
-        </div>
-      </div>
-      <div class="mf-right">
-        <div class="mf-pair">
-          <div class="mf-col">
-            <span class="mf-col-label">Technology</span>
-            <div class="mf-col-title">Logic gates</div>
-            <p class="mf-col-body">AND, OR, NAND, NOR, XOR — five gates from which every digital circuit can be constructed. The complete vocabulary of computation.</p>
-          </div>
-          <div class="mf-bridge"><span>↔</span></div>
-          <div class="mf-col">
-            <span class="mf-col-label">Neuroscience</span>
-            <div class="mf-col-title">E and I circuits</div>
-            <p class="mf-col-body">Excitatory and inhibitory neurons implement biological logic. Your brain decides by combining signals through AND/OR/NOT operations — in wetware.</p>
-          </div>
-        </div>
-        <div class="mf-task">
-          <span class="mf-task-label">Hands-on task</span>
-          <div class="mf-task-title">Build a circuit that adds two numbers</div>
-          <p class="mf-task-body">Using physical AND, XOR, and OR chips, construct a circuit that adds two numbers and shows the result as light. No processor, no code — just gates. Arithmetic from first principles.</p>
-        </div>
-        <div class="mf-insight">
-          <p>"Every calculation your phone has ever done — every photo processed, every message encrypted, every game rendered — reduced, at the bottom, to gates switching. This lecture is the moment that becomes real."</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- L3: MEMORY removed -->
-    <!-- L4: LINUX removed -->
-    <!-- L5: VISION removed -->
-
-
   </div>
 </section>
 
+<!-- ============ 4. TWO TOPICS IN DEPTH ============ -->
+<!-- Each <article class="deep"> is one topic: the explanation on the left; on the right the technology,
+     its twin in the brain, the hands-on task and one closing thought. -->
+<section class="fsec dots" id="lectures">
+  <div class="fin">
+    <span class="kicker">Inside a topic</span>
+    <h2>Two topics, <mark>shown in depth.</mark></h2>
+    <p class="lead">The technology, the biological parallel, the hands-on task, and the insight that connects them.</p>
 
-<!-- NEWSLETTER -->
-<section style="padding:5rem 2rem;background:var(--bg-2);border-top:1px solid var(--border);text-align:center">
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:.5rem">Be the first to know.</h2>
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;font-style:italic;color:var(--gold);margin-bottom:2.5rem">Join our newsletter.</h2>
- 
-  <form action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank" style="max-width:580px;margin:0 auto">
-    <input type="hidden" name="formID" value="241096255305352">
-    <div style="display:flex;align-items:center;gap:.75rem">
-      <input type="text" name="q4_name[first]" placeholder="First name" style="flex:1;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <input type="email" name="q5_email" placeholder="Email address" style="flex:1.4;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <button type="submit" style="background:var(--gold);color:var(--bg);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.75rem 1.5rem;cursor:pointer;font-weight:500;white-space:nowrap">Subscribe</button>
-    </div>
-  </form>
+    <article class="deep">
+      <div>
+        <span class="tag">Topic 07 · Physics and electronics</span>
+        <h3>Transistors</h3>
+        <p>Everything in your phone, your laptop, and every piece of modern electronics is built from one idea: a switch you control with electricity. This topic explains what a transistor is physically, how it works, and why its invention changed the world more than almost anything else in the last century.</p>
+        <h4>What you learn to think</h4>
+        <ul>
+          <li>Why vacuum tubes worked — and why silicon replaced them</li>
+          <li>How a tiny voltage controls a large current (amplification)</li>
+          <li>Why billions of switches fit on a fingernail</li>
+          <li>How switching speed became the measure of computational power</li>
+        </ul>
+      </div>
+      <div class="deepside">
+        <div class="pair">
+          <div><span class="tag">Technology</span><h4>The MOSFET</h4><p>A gate voltage controls current through a channel. Off or on. Zero or one. The physical implementation of binary logic in silicon.</p></div>
+          <div><span class="tag">Neuroscience</span><h4>The Action Potential</h4><p>Your neurons are biological switches. On or off, fire or don't fire — the same binary principle as a transistor, just implemented in biology instead of silicon.</p></div>
+        </div>
+        <div class="task"><span class="tag">Hands-on task</span><h4>Switch a motor with your sensor</h4><p>Wire the photoresistor from Topic 05 through a MOSFET to your motor. For the first time, your robot responds to the world. Sense → switch → action. Every computer ever made is a variation on this loop.</p></div>
+        <p class="insight">A modern chip holds tens of billions of transistors, the same order as the neurons in a human brain. Both are switches. The difference is 50 years of miniaturisation — and we still don't fully understand either one.</p>
+      </div>
+    </article>
 
-  
+    <article class="deep">
+      <div>
+        <span class="tag">Topic 12 · Circuits and digital logic</span>
+        <h3>Logic</h3>
+        <p>This topic answers one of the most surprising questions in all of computing: why are two numbers enough? How did we get from voltage — a continuous physical quantity — to AND, OR, NOT, and ultimately to every calculation a computer has ever performed? The answer is both simpler and more profound than most people expect.</p>
+        <h4>What you learn to think</h4>
+        <ul>
+          <li>Why binary representation is sufficient for any calculation</li>
+          <li>How NAND gates alone can implement any logic function</li>
+          <li>How addition emerges from switches — no mathematics required</li>
+          <li>Why all software ultimately reduces to gate operations</li>
+        </ul>
+      </div>
+      <div class="deepside">
+        <div class="pair">
+          <div><span class="tag">Technology</span><h4>Logic gates</h4><p>AND, OR, NAND, NOR, XOR — five gates from which every digital circuit can be constructed. The complete vocabulary of computation.</p></div>
+          <div><span class="tag">Neuroscience</span><h4>E and I circuits</h4><p>Excitatory and inhibitory neurons implement biological logic. Your brain decides by combining signals through AND/OR/NOT operations — in wetware.</p></div>
+        </div>
+        <div class="task"><span class="tag">Hands-on task</span><h4>Build a circuit that adds two numbers</h4><p>Using physical AND, XOR, and OR chips, construct a circuit that adds two numbers and shows the result as light. No processor, no code — just gates. Arithmetic from first principles.</p></div>
+        <p class="insight">Every calculation your phone has ever done — every photo processed, every message encrypted, every game rendered — reduced, at the bottom, to gates switching. This topic is the moment that becomes real.</p>
+      </div>
+    </article>
+  </div>
 </section>
 
+<!-- ============ 5. HOW TO START ============ -->
+<section class="fsec partner wall" id="start">
+  <div class="fin">
+    <span class="kicker">How to start</span>
+    <h2>Open the <mark>first box.</mark></h2>
+    <p class="lead">Order the kit and work through the 28 topics at your own pace, or join a live course and build with the team.</p>
+    <div class="cta">
+      <a class="buy" href="/order-kit/">Order the kit</a>
+      <a class="quiet" href="/online-courses/">See the live courses</a>
+      <a class="quiet" href="/hardware/">See the hardware</a>
+    </div>
+  </div>
+</section>
 
-{% include footer.html %}
+{% include footer-new.html %}
 
 </body>
 </html>
