@@ -5,333 +5,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Partner with Us — No Black Boxes</title>
-
+<title>Partner with us — No Black Boxes Foundation</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="Partner with No Black Boxes — fund a student, host a course, offer internships, or support the Foundation directly. Supporters include the Sainsbury Wellcome Centre, Champalimaud Foundation, and London AI Campus.">
+<meta name="description" content="Four ways to work with The No Black Boxes Foundation: host the course, fund a class, offer an internship, or join an advisory board. Registered charity 1218261.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/partners/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/partners/">
-<meta property="og:title" content="Partner with Us — No Black Boxes">
-<meta property="og:description" content="Partner with No Black Boxes — fund a student, host a course, offer internships, or support the Foundation directly. Supporters include the Sainsbury Wellcome Centre, Champalimaud Foundation, and London AI Campus.">
-<meta property="og:image" content="https://www.noblackboxes.org/image/partners/Build a Brain_Robots_2026.webp">
+<meta property="og:title" content="Partner with us — No Black Boxes Foundation">
+<meta property="og:description" content="Four ways to work with The No Black Boxes Foundation: host the course, fund a class, offer an internship, or join an advisory board. Registered charity 1218261.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/partners/robot-in-hand.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/partners/">
-<meta name="twitter:title" content="Partner with Us — No Black Boxes">
-<meta name="twitter:description" content="Partner with No Black Boxes — fund a student, host a course, offer internships, or support the Foundation directly. Supporters include the Sainsbury Wellcome Centre, Champalimaud Foundation, and London AI Campus.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/partners/Build a Brain_Robots_2026.webp">
+{% include head-new.html %}
 
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-/* SHARED */
-.eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;font-weight:500}
-.eyebrow::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
-
-.lead{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:640px;margin-top:1.25rem}
-
-/* HERO */
-.hero{min-height:60vh;display:grid;grid-template-columns:3fr 2fr;padding-top:64px;overflow:hidden;border-bottom:1px solid var(--border)}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:5rem 3.5rem 5rem 4rem}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-
-h1{font-family:var(--font-serif);font-size:clamp(2.8rem,4.5vw,5rem);font-weight:900;line-height:1.02;margin-bottom:1.5rem}
-
-.hero-sub{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:480px;margin-bottom:2.5rem}
-.hero-right{border-left:1px solid var(--border);background:var(--bg-2);display:flex;flex-direction:column;justify-content:center;padding:4rem 3.5rem;gap:2rem}
-.hero-stat{border-bottom:1px solid var(--border);padding-bottom:1.75rem}
-.hero-stat:last-child{border-bottom:none;padding-bottom:0}
-.hero-stat-num{font-family:var(--font-serif);font-size:2.5rem;font-weight:900;color:var(--gold);line-height:1}
-.hero-stat-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-top:.3rem}
-
-/* SUPPORTERS */
-.supporters-section{padding:6rem 0;border-bottom:1px solid var(--border)}
-.supporters-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.supporters-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem}
-.supporter-card{background:var(--bg-card);padding:2.5rem 2rem;display:flex;flex-direction:column;gap:1rem;transition:background .2s}
-.supporter-card:hover{background:var(--bg-3)}
-.supporter-logo{height:48px;display:flex;align-items:center}
-.supporter-logo img{max-height:100%;max-width:160px;object-fit:contain;opacity:.9;transition:opacity .2s}
-.supporter-card:hover .supporter-logo img{opacity:1}
-.supporter-logo-placeholder{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);border:1px dashed var(--border-2);padding:.4rem .85rem}
-.supporter-name{font-family:var(--font-serif);font-size:1rem;font-weight:700;color:var(--text)}
-.supporter-type{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem;display:block}
-.supporter-desc{font-size:.82rem;color:var(--text-2);line-height:1.65}
-.supporter-card.placeholder{opacity:.5}
-.supporter-card.placeholder:hover{background:var(--bg-card)}
-
-/* WAYS TO PARTNER */
-.ways-section{padding:6rem 0;background:var(--bg-2);border-bottom:1px solid var(--border)}
-.ways-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.ways-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem}
-.way-card{background:var(--bg-card);padding:2.5rem;position:relative}
-.way-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:.4}
-.way-num{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block;font-weight:500}
-.way-title{font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:.75rem;line-height:1.2}
-.way-body{font-size:.88rem;color:var(--text-2);line-height:1.8}
-
-/* IMPACT */
-.impact-section{padding:6rem 0;border-bottom:1px solid var(--border)}
-.impact-inner{max-width:1200px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
-.impact-quote{font-family:var(--font-serif);font-size:1.4rem;font-style:italic;color:var(--text-2);line-height:1.5;border-left:2px solid var(--gold-line);padding-left:2rem;margin-bottom:2rem}
-.impact-stats{display:flex;flex-direction:column;gap:0}
-.impact-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--border)}
-.impact-stat-row:first-child{border-top:1px solid var(--border)}
-.impact-stat{padding:1.5rem;border-right:1px solid var(--border)}
-.impact-stat:last-child{border-right:none}
-.impact-stat-num{font-family:var(--font-serif);font-size:2rem;font-weight:900;color:var(--gold);line-height:1}
-.impact-stat-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-top:.3rem}
-
-/* CONTACT */
-.contact-section{padding:6rem 0;background:var(--bg-2);border-bottom:1px solid var(--border)}
-.contact-inner{max-width:1200px;margin:0 auto;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
-.contact-block{background:var(--bg-card);border:1px solid var(--border);padding:3rem}
-.contact-block-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block}
-.contact-block-title{font-family:var(--font-serif);font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.2}
-.contact-block-body{font-size:.9rem;color:var(--text-2);line-height:1.8;margin-bottom:2rem}
-.contact-email{font-family:var(--font-mono);font-size:.88rem;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line);padding-bottom:2px;display:inline-block;transition:opacity .2s}
-.contact-email:hover{opacity:.75}
-
-/* MOBILE */
-
-@media(max-width:960px){
-
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-left{padding:5rem 1.5rem 3rem}
-  .hero-right{border-left:none;border-top:1px solid var(--border);padding:3rem 1.5rem;flex-direction:row;flex-wrap:wrap;gap:0}
-  .hero-stat{flex:1 1 45%;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem}
-  .supporters-inner,.ways-inner,.impact-inner,.contact-inner{padding:0 1.5rem}
-  .supporters-grid{grid-template-columns:1fr}
-  .ways-grid{grid-template-columns:1fr}
-  .impact-inner{grid-template-columns:1fr;gap:3rem}
-  .contact-inner{grid-template-columns:1fr;gap:3rem}
-}
-</style>
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own few rules for the four ways and the partner cards (partners.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/partners.css">
 </head>
 <body>
 
-{% include nav.html %}
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">The Foundation</div>
-    <h1>Partner with<br><em>No Black Boxes.</em></h1>
-    <p class="hero-sub">We exist to make technology education open, rigorous, and accessible to everyone — everywhere. None of this is possible alone. Whether you are an institution, a company, or an individual, there is a meaningful way to be part of it.</p>
-    <a href="mailto:info@noblackboxes.org" class="btn btn-primary" style="align-self:flex-start">Get in touch →</a>
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">Partner with us</span>
+    <h1>Four ways to work with us.<br><mark>One email to start.</mark></h1>
+    <p>For schools, research institutes, companies and funders.</p>
+    <div class="cta">
+      <a class="buy" href="mailto:info@noblackboxes.org?subject=Partnership">Write to us</a>
+      <span class="mailto">info@noblackboxes.org</span>
+    </div>
+    <!-- the charity number opens the Foundation's entry on the Charity Commission register, in a new tab -->
+    <p class="tag charity"><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5279838/governing-document" target="_blank" rel="noopener">Registered charity 1218261</a></p>
   </div>
-  <div class="hero-right">
-    <div class="hero-stat">
-      <div class="hero-stat-num">60+</div>
-      <div class="hero-stat-label">Countries reached</div>
+</section>
+
+<!-- ============ 2. THE FOUR WAYS ============ -->
+<!-- Each box is one way to partner. The small line at the top says who it is for.
+     "You bring" and "We bring" are the two halves of the arrangement. -->
+<section class="fsec dots" id="ways">
+  <div class="fin">
+    <span class="kicker">Ways to partner</span>
+    <h2>What you bring, <mark>and what we bring.</mark></h2>
+
+    <div class="ways">
+      <article class="way" id="host">
+        <span class="tag">Schools, universities and institutes</span>
+        <h3>Host the course</h3>
+        <dl>
+          <div><dt>You bring</dt><dd>A room and a group of participants, from age 14.</dd></div>
+          <div><dt>We bring</dt><dd>The robot kits, the filmed lectures and every lesson, ready to use. Your teacher does not need to be an expert.</dd></div>
+        </dl>
+        <a class="quiet" href="/curriculum/">See the curriculum</a>
+      </article>
+
+      <article class="way" id="fund">
+        <span class="tag">Companies and foundations</span>
+        <h3>Fund a class</h3>
+        <dl>
+          <div><dt>You bring</dt><dd>£670 for one complete robot kit, or £2,000 for a set of three that stays in a school and is reused every year.</dd></div>
+          <div><dt>We bring</dt><dd>The kits to the participants, and a report of what was built with them.</dd></div>
+        </dl>
+        <a class="quiet" href="/donate/">Go to the donate page</a>
+      </article>
+
+      <article class="way" id="doors">
+        <span class="tag">Companies and research labs</span>
+        <h3>Open a door</h3>
+        <dl>
+          <div><dt>You bring</dt><dd>An internship, a supervised project or a placement.</dd></div>
+          <div><dt>We bring</dt><dd>The participants whose projects stood out in our yearly awards, wherever they are.</dd></div>
+        </dl>
+        <a class="quiet" href="/projects/">See their projects</a>
+      </article>
+
+      <article class="way" id="advise">
+        <span class="tag">Specialists</span>
+        <h3>Advise us</h3>
+        <dl>
+          <div><dt>You bring</dt><dd>Your expertise in neuroscience, education, finance or industry.</dd></div>
+          <div><dt>We bring</dt><dd>A seat on one of the four advisory boards now being formed.</dd></div>
+        </dl>
+        <a class="quiet" href="/governance/#advisory">See the boards</a>
+      </article>
     </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">28</div>
-      <div class="hero-stat-label">technologies explained from first principles</div>
+
+    <p class="also">None of these? An introduction to a school, a lab or a funder helps just as much. <a href="mailto:info@noblackboxes.org?subject=Introduction">Write to us</a>.</p>
+  </div>
+</section>
+
+<!-- ============ 3. WHO ALREADY WORKS WITH US ============ -->
+<!-- One box per partner: logo, what kind of organisation it is, and what it does with us.
+     To add a partner, copy one <div class="partnercard"> ... </div> block and change its contents. -->
+<section class="fsec already" id="partners">
+  <div class="fin">
+    <span class="kicker">Who works with us</span>
+    <h2>Our partners <mark>and supporters.</mark></h2>
+
+    <div class="partnergrid">
+      <div class="partnercard">
+        <img src="/image/logos/SWC_logo_Bk.png" alt="Sainsbury Wellcome Centre" width="718" height="248" loading="lazy">
+        <span class="tag">Research institute · London</span>
+        <p>Home of the Experimental Neuroscience Bootcamp since its earliest editions, and a founding partner in developing the curriculum.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/logos/CF_logo_BK.png" alt="Champalimaud Foundation" width="746" height="276" loading="lazy">
+        <span class="tag">Research institute · Lisbon</span>
+        <p>A long-standing partner in teaching the course to researchers and students across Europe and beyond.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/LAIC-Logo.png" alt="London AI Campus" width="919" height="324" loading="lazy">
+        <span class="tag">Education partner · London</span>
+        <p>Where the course was first taught to secondary school students: 60 of them, from different schools.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/logos/neurogears.png" alt="Neurogears" width="570" height="208" loading="lazy">
+        <span class="tag">Industry partner · UK</span>
+        <p>Contributes expertise, teaching assistants and connections to the No Black Boxes network.</p>
+      </div>
     </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">100%</div>
-      <div class="hero-stat-label">Open source curriculum</div>
+
+    <p class="supportline"><span class="tag">Also supported by</span> Allen Institute <i></i> OceanRe</p>
+  </div>
+</section>
+
+<!-- ============ 4. WHAT A PARTNER STARTS WITH ============ -->
+<section class="fsec dots" id="why">
+  <div class="fin split">
+    <div>
+      <span class="kicker">Why partner with us</span>
+      <h2>You start with a finished course, <mark>not a plan.</mark></h2>
+      <p class="lead">The course was built for PhD students and researchers, and taught for 15 years before the Foundation existed. The lectures are filmed and every lesson is open source, so a partner can begin with the next group of participants.</p>
+      <!-- the same three results as on the Foundation page -->
+      <dl class="figures">
+        <div><dt>2,000+</dt><dd>people taught</dd></div>
+        <div><dt>60+</dt><dd>countries</dd></div>
+        <div><dt>15+</dt><dd>years</dd></div>
+      </dl>
+      <p class="links"><a class="quiet" href="/nbb-foundation/">Read about the Foundation</a></p>
     </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">0</div>
-      <div class="hero-stat-label">Prior knowledge required</div>
+    <img src="/image/partners/robot-in-hand.webp" alt="A participant holding the robot they built" width="1600" height="1067" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ 5. CONTACT ============ -->
+<section class="fsec partner wall" id="contact">
+  <div class="fin">
+    <span class="kicker">Get in touch</span>
+    <h2>Tell us who you are <mark>and what you have in mind.</mark></h2>
+    <p class="lead">There is no form to fill in. Write one email and a person will reply.</p>
+    <div class="cta">
+      <a class="buy" href="mailto:info@noblackboxes.org?subject=Partnership">Write to us</a>
+      <span class="mailto">info@noblackboxes.org</span>
     </div>
   </div>
 </section>
 
-<!-- STICKY NAV -->
-<div style="position:sticky;top:64px;z-index:90;background:var(--bg-2);border-bottom:3px solid var(--gold);display:flex;overflow-x:auto;scrollbar-width:none;align-items:stretch">
-  <a href="#supporters" style="font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);text-decoration:none;padding:1.1rem 2rem;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;flex-shrink:0;display:flex;align-items:center;border-right:1px solid var(--border)">Our supporters</a>
-  <a href="#ways" style="font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);text-decoration:none;padding:1.1rem 2rem;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;flex-shrink:0;display:flex;align-items:center;border-right:1px solid var(--border)">Ways to partner</a>
-  <a href="#impact" style="font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);text-decoration:none;padding:1.1rem 2rem;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;flex-shrink:0;display:flex;align-items:center;border-right:1px solid var(--border)">Why it matters</a>
-  <a href="#contact" style="font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);text-decoration:none;padding:1.1rem 2rem;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;flex-shrink:0;display:flex;align-items:center">Get in touch</a>
-</div>
-
-<!-- CURRENT SUPPORTERS -->
-<section class="supporters-section" id="supporters">
-  <div class="supporters-inner">
-    <div class="reveal">
-      <div class="eyebrow">With thanks</div>
-      <h2>Our supporters &amp;<br><em>partners.</em></h2>
-      <p class="lead">No Black Boxes has been made possible by the generosity and belief of the following organisations and individuals. We are deeply grateful for their support.</p>
-    </div>
-
-    <div class="supporters-grid">
-
-      <div class="supporter-card reveal rd1">
-        <div class="supporter-logo">
-          <img src="../image/logos/SWC_logo_Bk.png" alt="Sainsbury Wellcome Centre" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        
-        <div>
-          <span class="supporter-type">Research institute · London, UK</span>
-          <div class="supporter-name">Sainsbury Wellcome Centre</div>
-        </div>
-        <p class="supporter-desc">Home to the Experimental Neuroscience Bootcamp since its earliest editions. A founding partner in the development of the No Black Boxes curriculum.</p>
-      </div>
-
-      <div class="supporter-card reveal rd2">
-        <div class="supporter-logo">
-          <img src="../image/logos/CF_logo_BK.png" alt="Champalimaud Foundation" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <div>
-          <span class="supporter-type">Research institute · Lisbon, PT</span>
-          <div class="supporter-name">Champalimaud Foundation</div>
-        </div>
-        <p class="supporter-desc">A long-standing partner in delivering the course to researchers and students across Europe and beyond.</p>
-      </div>
-
-      <div class="supporter-card reveal rd3">
-        <div class="supporter-logo">
-          <img src="../image/logos/LAIC Logo.png" alt="London AI Campus" style="width:100%;height:100%;object-fit:contain">
-        </div>
-
-      
-        <div>
-          <span class="supporter-type">Education partner · London, UK</span>
-          <div class="supporter-name">London AI Campus</div>
-        </div>
-        <p class="supporter-desc">Institutional home for the Build a Brain course — bringing No Black Boxes to secondary school students across London for the first time.</p>
-      </div>
-
-      <div class="supporter-card reveal rd1">
-        <div class="supporter-logo">
-          <img src="../image/logos/neurogears.png" alt="Neurogears" style="width:100%;height:100%;object-fit:contain">
-        </div>
-        <div>
-          <span class="supporter-type">Industry partner · UK</span>
-          <div class="supporter-name">Neurogears</div>
-        </div>
-        <p class="supporter-desc">Contributing expertise, teaching assistants, and community connections to the No Black Boxes network.</p>
-      </div>
-
-
-     
-       <!-- <div class="supporter-card reveal">
-        <div class="supporter-logo">
-          
-          <div class="supporter-logo-placeholder">Google</div>
-        </div>
-    
-        <div>
-          <span class="supporter-type">Industry partner</span>
-          <div class="supporter-name">Google</div>
-        </div>
-        <p class="supporter-desc">Supporting the development and reach of our open-source curriculum and hardware platform.</p>
-      </div>  -->
-
-
-      <div class="supporter-card placeholder reveal rd2">
-        <div class="supporter-logo">
-          <div class="supporter-logo-placeholder">Your organisation here</div>
-        </div>
-        <div>
-          <span class="supporter-type">Could be you</span>
-          <div class="supporter-name">Become a supporter</div>
-        </div>
-        <p class="supporter-desc">We are actively looking for partners who share our commitment to open, rigorous technology education. Get in touch to find out how.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- WAYS TO PARTNER -->
-<section class="ways-section" id="ways">
-  <div class="ways-inner">
-    <div class="reveal">
-      <div class="eyebrow">How you can help</div>
-      <h2>There are many ways<br><em>to get involved.</em></h2>
-      <p class="lead">There is no single model for partnership. The most meaningful collaborations come from finding the right fit — for your organisation and for ours.</p>
-    </div>
-
-    <div class="ways-grid">
-      <div class="way-card reveal rd1">
-        <span class="way-num">01</span>
-        <div class="way-title">Support the Foundation directly</div>
-        <p class="way-body">Charitable donations — from individuals or organisations — directly fund course development, open-source materials, and bursaries. Every contribution helps us reach one more person who wouldn't have had access otherwise.</p>
-      </div>
-      <div class="way-card reveal rd2">
-        <span class="way-num">02</span>
-        <div class="way-title">Fund a student or a cohort</div>
-        <p class="way-body">Help make the course accessible to students who couldn't otherwise afford it. You can fund a single kit, sponsor a full cohort, or contribute to our bursary fund for underrepresented learners.</p>
-      </div>
-      <div class="way-card reveal">
-        <span class="way-num">03</span>
-        <div class="way-title">Host a course at your institution</div>
-        <p class="way-body">Partner with us to bring the No Black Boxes curriculum — in any of its three tracks — to your students, researchers, or community. We handle the teaching; you provide the space and the cohort.</p>
-      </div>
-      <div class="way-card reveal rd1">
-        <span class="way-num">04</span>
-        <div class="way-title">Offer internships or projects</div>
-        <p class="way-body">Our top students are talented, hands-on, and looking for opportunities. If your organisation can offer an internship, a supervised project, or a research placement, we want to hear from you.</p>
-      </div>
-      <div class="way-card reveal rd2">
-        <span class="way-num">05</span>
-        <div class="way-title">Connect us with your network</div>
-        <p class="way-body">Know researchers, teachers, students, or institutions who would benefit from what we do? Introductions are one of the most powerful things you can offer — and they cost nothing.</p>
-      </div>
-      <div class="way-card reveal rd3">
-        <span class="way-num">06</span>
-        <div class="way-title">Join an advisory board</div>
-        <p class="way-body">We are building five specialist advisory boards — Neuroscience, Education, Finance, Social Impact, and Certification &amp; Industry. If you have expertise to contribute, <a href="/governance/" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line)">see our governance page</a>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- IMPACT -->
-<section class="impact-section" id="impact">
-  <div class="impact-inner">
-    <div class="reveal">
-      <div class="eyebrow">Why it matters</div>
-      <h2>What your support<br><em>makes possible.</em></h2>
-      <p class="lead" style="margin-bottom:2rem">Technology is no longer a specialist skill — it is the foundation of modern science, modern work, and modern life. Yet most people never get the chance to understand how it really works.</p>
-      <div class="impact-quote">"The goal is to explain away the mysteries of technology — so everyone can focus on the mysteries that actually matter."</div>
-      <p style="font-size:.88rem;color:var(--text-2);line-height:1.8">No Black Boxes was built on the belief that understanding technology from first principles — not just using it — is something everyone deserves access to. Your partnership helps us make that real.</p>
-    </div>
-    <div class="reveal rd1">
-      <div style="width:100%;height:100%;min-height:420px;background:var(--bg-2);border:1px solid var(--border);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
-        
-        
-        <img src="../image/partners/Build_a_Brain_Robots_2026.webp" alt="Build a Brain students with robots" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">      </div>
-    </div>
-  </div>
-</section>
-
-  
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="contact-inner">
-    <div class="reveal">
-      <div class="eyebrow">Get in touch</div>
-      <h2>Ready to talk?<br><em>We'd love to hear from you.</em></h2>
-      <p class="lead">There is no standard partnership form here. Just an email, and a genuine conversation about how we might work together.</p>
-    </div>
-    <div class="reveal rd1">
-      <div class="contact-block">
-        <span class="contact-block-label">Contact us</span>
-        <div class="contact-block-title">Tell us who you are and what you have in mind.</div>
-        <p class="contact-block-body">We respond to every message personally. Whether you are a researcher, an institution, a company, or an individual who cares about education — there is a place for you in No Black Boxes.</p>
-        <a href="mailto:info@noblackboxes.org" class="contact-email">info@noblackboxes.org →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-{% include footer.html %}
+{% include footer-new.html %}
 
 </body>
 </html>

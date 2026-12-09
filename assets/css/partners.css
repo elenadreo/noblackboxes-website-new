@@ -1,0 +1,66 @@
+/* ============================================================
+   No Black Boxes: styles used only on the "Partner with us" page
+   (sections, titles and text sizes come from foundation.css;
+    colours, fonts, buttons, the top bar and the footer from site.css)
+
+   Contents
+   1. Page header: the email address and the charity number
+   2. The four ways to partner: four boxes, two by two
+   3. Who works with us: one box per partner, with its logo
+   4. What a partner starts with: text beside a photograph
+   5. Phones and small screens
+   ============================================================ */
+
+/* 1. Page header ------------------------------------------- */
+/* the email address written out next to a button, for visitors whose computer does not open an email program */
+.mailto{font-family:var(--mono);font-size:13px}
+.pagehero .cta{margin-top:36px}
+.pagehero .charity{margin-top:32px;font-size:11px;line-height:1.4;color:#b5b3ac}
+.pagehero .charity a{color:inherit;text-underline-offset:4px}
+
+/* 2. The four ways ----------------------------------------- */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:48px}
+/* each box: white, black outline, a thicker line on top. It is a column, so the link sits at the bottom */
+.way{background:#fff;border:1px solid var(--ink);border-top:3px solid var(--ink);padding:26px 30px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.way h3{margin-top:10px;font-size:26px}
+.way dl{margin:18px 0 24px;width:100%}
+/* "You bring" / "We bring": the label on the left, the explanation on the right */
+.way dl>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.way dt{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:5px}
+.way dd{margin:0;font-size:17px!important;line-height:1.5}
+.way .quiet{margin-top:auto}
+.also{margin-top:36px!important;max-width:none!important;font-size:17px!important}
+
+/* 3. Who works with us ------------------------------------- */
+.already{border-top:1px solid var(--ink)}
+.partnergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
+.partnercard{border-top:2px solid var(--ink);padding-top:20px}
+/* every logo sits in a white box of the same height, so the four line up */
+.partnercard img{display:block;width:100%;height:96px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:14px 18px}
+.partnercard .tag{display:block;margin-top:18px;color:var(--ink);font-weight:700}
+.partnercard p{font-size:16px!important;line-height:1.5;margin-top:8px}
+.supportline{margin-top:44px!important;max-width:none!important;font-family:var(--mono);font-size:17px!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.supportline .tag{margin-right:8px}
+.supportline i{width:5px;height:5px;background:var(--ink)}   /* small square between the names */
+
+/* 4. What a partner starts with ---------------------------- */
+/* height:auto lets the photograph keep the 4:3 shape set in foundation.css */
+#why img{height:auto;border:1px solid var(--ink)}
+.links{margin-top:28px!important}
+.links .quiet{font-size:15px}
+
+/* 5. Phones and small screens ------------------------------ */
+@media (max-width:980px){
+  .ways{grid-template-columns:1fr}
+  .partnergrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+}
+@media (max-width:820px){
+  /* keep the small labels under the three numbers small on a phone */
+  #why .figures dd{font-size:10px}
+}
+@media (max-width:560px){
+  .way{padding:22px 20px 24px}
+  .way dl>div{grid-template-columns:1fr;gap:4px}
+  .way dt{padding-top:0}
+  .partnergrid{grid-template-columns:1fr}
+}
