@@ -12,6 +12,8 @@
    ============================================================ */
 
 /* 1. Page header ------------------------------------------- */
+/* the yellow line under the title on the Donate page */
+.pagehero .herosub{margin-top:18px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
 .pagehero .charity{margin-top:32px;font-size:11px;line-height:1.4;color:#b5b3ac}
 .pagehero .charity a{color:inherit;text-underline-offset:4px}
 
