@@ -14,8 +14,8 @@
 /* 1. Page header ------------------------------------------- */
 /* the yellow line under the title on the Donate page */
 .pagehero .herosub{margin-top:18px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
-/* a shorter header and a smaller gap above Step 1, so the tiles are visible as soon as the page opens */
-.donatehero .pageheroin{padding-top:44px;padding-bottom:44px}
+/* the height of the black header: space above the title and below it */
+.donatehero .pageheroin{padding-top:72px;padding-bottom:112px}
 /* text-wrap:balance splits a two-line title into two even lines, so no single word is left alone */
 .donatehero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px;max-width:none;text-wrap:balance}
 .donatehero .herosub{margin-top:12px}
@@ -111,11 +111,11 @@ iframe[hidden]{display:none}
 
 /* 5. Phones and small screens ------------------------------ */
 @media (max-width:820px){
-  .donatehero .pageheroin{padding-top:26px;padding-bottom:28px}
+  .donatehero .pageheroin{padding-top:44px;padding-bottom:72px}
   .donatehero h1{font-size:28px;line-height:1.12;margin-top:12px}
   .donatehero .herosub{font-size:16px}
   #kit{padding-top:26px}
-  #kit .ladder{margin-top:18px}
+  #kit .ladder{margin-top:32px}   /* more room between the Step 1 title and the tiles */
   /* two tiles to a row on phones; the amount box drops under the text */
   .ladder{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .step.wide{display:block}
