@@ -36,9 +36,7 @@
   {% include nav-new.html %}
   <div class="pageheroin">
     <span class="kicker">Donate to the Foundation</span>
-    <h1>Someone is waiting to build their first robot.</h1>
-    <!-- the yellow line under the title: what the visitor can do on this page -->
-    <p class="herosub">Fund a robot kit, part of one, or the course behind it.</p>
+    <h1>Someone is waiting to build <mark>their first robot.</mark></h1>
   </div>
 </section>
 
@@ -49,7 +47,7 @@
 <section class="fsec dots" id="kit">
   <div class="fin">
     <span class="kicker">Step 1 · Choose</span>
-    <h2>Put a robot in <mark>someone's hands.</mark></h2>
+    <h2>Fund a robot kit, part of one, <mark>or the course behind it.</mark></h2>
     <p class="lead">Click a part to fund it. Here is what your gift could pay for.</p>
     <div class="ladder" role="radiogroup" aria-label="What would you like to fund?">
       <label class="step">
@@ -195,35 +193,33 @@
 <section class="fsec how wall" id="how">
   <div class="fin">
     <span class="kicker">Step 3 · Give</span>
-    <h2>Two ways to give.</h2>
+    <h2>Give by card.</h2>
 
-    <div class="two">
-      <!-- A. BY CARD. This panel stays hidden until a payment link exists for the chosen amount.
-           The links are listed at the top of /assets/js/donate.js -->
-      <div class="pay" id="cardpanel" hidden>
-        <h3>By card</h3>
-        <p>Pay securely by card, Apple Pay or Google Pay. The payment page opens in a new tab.</p>
-        <a class="buy" id="cardbutton" href="#" target="_blank" rel="noopener">Give by card</a>
-      </div>
+    <!-- A. BY CARD: the main way to give. The button opens the payment page for the chosen amount.
+         The links are listed at the top of /assets/js/donate.js -->
+    <div class="pay main" id="cardpanel" hidden>
+      <p>Pay securely by card, Apple Pay or Google Pay. The payment page opens in a new tab.</p>
+      <a class="buy" id="cardbutton" href="#" target="_blank" rel="noopener">Give by card</a>
+    </div>
 
-      <!-- B. BY BANK TRANSFER: the Foundation's bank details. The Amount and Reference lines follow the chosen card -->
-      <div class="pay">
-        <h3>By bank transfer</h3>
-        <p>Nothing is taken in fees, so the whole of your gift arrives.</p>
-        <dl class="bank">
-          <div><dt>Account name</dt><dd>The No Black Boxes Foundation</dd></div>
-          <div><dt>Bank</dt><dd>Barclays</dd></div>
-          <div><dt>Sort code</dt><dd>20-76-90</dd></div>
-          <div><dt>Account number</dt><dd>53801268</dd></div>
-          <div><dt>Amount</dt><dd id="bankamount">Your choice</dd></div>
-          <div><dt>Reference</dt><dd id="bankref">KIT or COURSE</dd></div>
-        </dl>
-      </div>
+    <!-- B. BY BANK TRANSFER: closed until the visitor clicks the line, so it does not compete with the card button.
+         <details> is built into every browser, so no script is needed to open and close it.
+         The Amount and Reference lines follow the chosen tile. -->
+    <details class="banktoggle">
+      <summary>Prefer a bank transfer? No fees are taken, so the whole of your gift arrives.</summary>
+      <dl class="bank">
+        <div><dt>Account name</dt><dd>The No Black Boxes Foundation</dd></div>
+        <div><dt>Bank</dt><dd>Barclays</dd></div>
+        <div><dt>Sort code</dt><dd>20-76-90</dd></div>
+        <div><dt>Account number</dt><dd>53801268</dd></div>
+        <div><dt>Amount</dt><dd id="bankamount">Your choice</dd></div>
+        <div><dt>Reference</dt><dd id="bankref">KIT or COURSE</dd></div>
+      </dl>
+    </details>
 
-      <div class="pay extra">
-        <h3>Giving from outside the UK?</h3>
-        <p>The card button works from most countries, and your bank converts the amount into pounds. For an international bank transfer, write to <a href="mailto:info@noblackboxes.org?subject=International%20donation">info@noblackboxes.org</a> and we will send the details.</p>
-      </div>
+    <div class="pay extra">
+      <h3>Giving from outside the UK?</h3>
+      <p>The card button works from most countries, and your bank converts the amount into pounds. For an international bank transfer, write to <a href="mailto:info@noblackboxes.org?subject=International%20donation">info@noblackboxes.org</a> and we will send the details.</p>
     </div>
   </div>
 </section>

@@ -16,7 +16,8 @@
 .pagehero .herosub{margin-top:18px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
 /* a shorter header and a smaller gap above Step 1, so the tiles are visible as soon as the page opens */
 .donatehero .pageheroin{padding-top:44px;padding-bottom:44px}
-.donatehero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px}
+/* text-wrap:balance splits a two-line title into two even lines, so no single word is left alone */
+.donatehero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px;max-width:none;text-wrap:balance}
 .donatehero .herosub{margin-top:12px}
 #kit{padding-top:40px}
 #kit h2{max-width:none;margin-top:12px}   /* the Step 1 title stays on one line */
@@ -84,6 +85,19 @@ iframe[hidden]{display:none}
 .pay h3+p{margin-top:10px}
 .pay .buy{margin-top:22px}
 .pay a:not(.buy){color:var(--yellow);text-underline-offset:4px}
+/* the card panel: the one main action of this step */
+.pay.main{margin-top:28px;max-width:640px}
+.pay.main .buy{margin-top:20px;font-size:16px;padding:16px 28px}
+/* the bank transfer line: click it to open the bank details underneath */
+.banktoggle{margin-top:44px;max-width:640px;border-top:1px solid #3a3a37}
+.banktoggle summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--chalk)}
+.banktoggle summary::-webkit-details-marker{display:none}
+.banktoggle summary::after{content:"+";font-size:24px;line-height:1;color:var(--yellow)}
+.banktoggle[open] summary::after{content:"−"}
+.banktoggle summary:hover{color:var(--yellow)}
+.banktoggle summary:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+.banktoggle .bank{margin-top:4px}
+.pay.extra{margin-top:36px;max-width:640px}
 /* the bank details: one line each, label on the left, value on the right in large type */
 .bank{margin:22px 0 0;border:1px solid #3a3a37;border-top:2px solid var(--yellow);background:rgba(16,16,16,.6);padding:6px 26px}
 .bank>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid #2e2e2c}
