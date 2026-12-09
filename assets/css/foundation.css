@@ -92,9 +92,9 @@
 .fund .buy,.fund .ghost{margin-top:auto}
 .fund p:last-of-type{margin-bottom:28px}
 .giving{font-size:15px!important;color:#b5b3ac!important;margin-top:20px!important}
-.backers{margin-top:44px!important;max-width:none!important;font-family:var(--mono);font-size:17px;color:var(--chalk)!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.backers .tag{color:#b5b3ac;margin-right:8px}
-.backers i{width:5px;height:5px;background:var(--yellow)}   /* small yellow square between the names */
+/* the closing ask under the two panels (Foundation page): a line above it, then the text and the button */
+.ask{margin-top:64px;padding-top:40px;border-top:1px solid #3a3a37;scroll-margin-top:24px}
+.ask .cta{gap:12px 24px}
 
 /* 8. Who we are -------------------------------------------- */
 .who>div{border-top:2px solid var(--ink);padding-top:20px}
