@@ -5,297 +5,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order the NB3 Kit — No Black Boxes</title>
+<title>Order the NB3 kit — No Black Boxes</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="Order the NB3 Kit — everything you need to build a working AI robot from scratch. Raspberry Pi 4b, Arduino, camera, microphones, motors and sensors. Ships worldwide. £670.">
+<meta name="description" content="Order the NB3 kit: the parts and the course to build a working AI robot from scratch. Raspberry Pi, Arduino, camera, microphones, motors and sensors. £670 in Europe, £690 elsewhere.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/order-kit/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/order-kit/">
-<meta property="og:title" content="Order the NB3 Kit — No Black Boxes">
-<meta property="og:description" content="Everything you need to build a working AI robot from scratch. Raspberry Pi 4b, Arduino, camera, microphones, motors and sensors. Ships worldwide. £670.">
-<meta property="og:image" content="https://www.noblackboxes.org/image/Kit/Box.webp">
+<meta property="og:title" content="Order the NB3 kit — No Black Boxes">
+<meta property="og:description" content="Order the NB3 kit: the parts and the course to build a working AI robot from scratch. £670 in Europe, £690 elsewhere.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/Kit/kit-robot.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/order-kit/">
-<meta name="twitter:title" content="Order the NB3 Kit — No Black Boxes">
-<meta name="twitter:description" content="Everything you need to build a working AI robot from scratch. Raspberry Pi 4b, Arduino, camera, microphones, motors and sensors. Ships worldwide. £670.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/Kit/Box.webp">
+{% include head-new.html %}
 
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-/* ── HERO ── */
-.hero{min-height:100vh;padding-top:64px;display:grid;grid-template-columns:55% 45%;border-bottom:1px solid var(--border)}
-
-/* image side */
-.hero-img{position:relative;overflow:hidden;background:var(--bg-2);border-right:1px solid var(--border);display:flex;flex-direction:column}
-.hero-img-main{flex:1;position:relative;overflow:hidden}
-.hero-img-main img{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0;transition:transform .8s ease;padding:2rem;background:var(--bg-2)}
-.hero-img-main:hover img{transform:scale(1.03)}
-.hero-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);height:100px;flex-shrink:0}
-.thumb{overflow:hidden;cursor:pointer;position:relative}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.45);transition:filter .25s}
-.thumb.active img,.thumb:hover img{filter:brightness(.9)}
-.thumb.active::after{content:'';position:absolute;inset:0;border-bottom:3px solid var(--blue);pointer-events:none}
-
-/* info side */
-.hero-info{display:flex;flex-direction:column;justify-content:center;padding:3.5rem 3.5rem}
-
-.eyebrow{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:.6rem;margin-bottom:1.25rem}
-.eyebrow::before{content:'';width:1.5rem;height:1px;background:var(--blue)}
-
-h1{font-family:var(--font-serif);font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:900;line-height:1.05;margin-bottom:.5rem}
-
-/* 3 reasons */
-.reasons{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);margin-bottom:2rem}
-.reason{padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1.8rem 1fr;gap:.85rem;align-items:start}
-.reason:last-child{border-bottom:none}
-.reason-num{font-family:var(--font-mono);font-size:.6rem;color:var(--blue);padding-top:.2rem;font-weight:500}
-.reason-title{font-size:.95rem;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:.15rem}
-.reason-body{font-size:.8rem;color:var(--text-2);line-height:1.6}
-
-/* price + buy — visible in hero */
-.hero-buy{border-top:1px solid var(--border);padding-top:1.5rem}
-.price-line{display:flex;align-items:baseline;gap:1rem;margin-bottom:1rem}
-.price{font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--text)}
-.price-desc{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
-.buy-btn{display:block;width:100%;text-align:center;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding:.95rem;background:var(--blue);color:var(--bg);font-weight:500;text-decoration:none;transition:opacity .2s;margin-bottom:1rem}
-.buy-btn:hover{opacity:.85}
-.ship-checks{display:flex;flex-direction:column;gap:.4rem}
-.ship-check{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.04em;color:var(--text-2);display:flex;align-items:center;gap:.5rem}
-.ship-check::before{content:'✓';color:var(--blue);font-size:.7rem;flex-shrink:0}
-
-/* ── TESTIMONIALS CAROUSEL ── */
-.proof{background:var(--bg-2);border-bottom:1px solid var(--border);padding:4rem}
-.proof-label{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:2rem;display:flex;align-items:center;gap:.6rem}
-.proof-label::before{content:'';width:1.5rem;height:1px;background:var(--blue)}
-.carousel{position:relative;overflow:hidden;border:1px solid var(--border)}
-.carousel-track{display:flex;transition:transform .45s ease}
-.pcard{background:var(--bg-card);padding:2.5rem;flex:0 0 100%}
-.pcard-stars{color:var(--gold);font-size:.85rem;letter-spacing:.12em;margin-bottom:1rem}
-.pcard-quote{font-family:var(--font-serif);font-style:italic;font-size:1.15rem;color:var(--text);line-height:1.7;margin-bottom:1rem}
-.pcard-source{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.carousel-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}
-.carousel-dots{display:flex;gap:.5rem}
-.carousel-dot{width:6px;height:6px;border-radius:50%;background:var(--border-2);cursor:pointer;transition:background .2s}
-.carousel-dot.active{background:var(--blue)}
-.carousel-arrows{display:flex;gap:.5rem}
-.carousel-btn{font-family:var(--font-mono);font-size:.7rem;color:var(--text-3);background:none;border:1px solid var(--border);width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
-.carousel-btn:hover{border-color:var(--blue);color:var(--blue)}
-
-/* ── AFTER YOU BUILD ── */
-.after{border-bottom:1px solid var(--border);padding:4rem}
-.after-inner{max-width:960px;margin:0 auto}
-.section-title{font-family:var(--font-serif);font-size:clamp(2rem,2.8vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:2rem}
-.section-title em{font-style:italic;color:var(--blue)}
-.after-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.acard{background:var(--bg-card);padding:2rem}
-.acard-num{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:.65rem}
-.acard-title{font-family:var(--font-serif);font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
-.acard-body{font-size:.84rem;color:var(--text-2);line-height:1.7}
-
-/* ── FINAL CTA ── */
-.final-cta{padding:5rem 4rem;text-align:center;border-bottom:1px solid var(--border)}
-.final-cta h2{font-family:var(--font-serif);font-size:clamp(1.8rem,2.8vw,2.6rem);font-weight:700;line-height:1.1;margin-bottom:.4rem}
-.final-cta h2 em{font-style:italic;color:var(--blue)}
-.final-cta p{font-size:.9rem;color:var(--text-2);margin:.5rem 0 2rem}
-.buy-btn-lg{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:1.1rem 3.5rem;background:var(--blue);color:var(--bg);font-weight:500;text-decoration:none;display:inline-block;transition:opacity .2s}
-.buy-btn-lg:hover{opacity:.85}
-
-/* FOOTER */
-
-@media(max-width:960px){
-
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-img{height:70vw;min-height:280px}
-  .hero-info{padding:2.5rem 1.5rem}
-  .proof{padding:2.5rem 1.5rem}
-  .proof-grid{grid-template-columns:1fr}
-  .after{padding:2.5rem 1.5rem}
-  .after-grid{grid-template-columns:1fr}
-  .final-cta{padding:3.5rem 1.5rem}
-
-}
-</style>
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own few rules for the price, the photographs and the quotes (kit.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/kit.css">
 </head>
 <body>
 
-{% include nav.html %}
-
-<!-- ── 1. HERO: IMAGE LEFT · REASONS + PRICE + BUY RIGHT ── -->
-<section class="hero">
-
-  <!-- image carousel -->
-  <div class="hero-img">
-    <div class="hero-img-main">
-      <img id="mainImg" src="../image/Kit/Box.webp" alt="The NB3 Kit">
+<!-- ============ 1. HEADER: WHAT IT IS, THE PRICE, THE ORDER BUTTON ============ -->
+<!-- The order button opens the payment page in a new tab. To change where it goes,
+     change the address after href= on the two lines marked ORDER BUTTON (here and near the end of the page). -->
+<section class="pagehero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin kithero">
+    <div>
+      <span class="kicker">Order the kit</span>
+      <h1>The NB3 kit.<br><mark>A robot and a course in one box.</mark></h1>
+      <p class="price">£670</p>
+      <p class="terms">In Europe. £690 for the rest of the world.<br>One payment. No subscription.</p>
+      <div class="cta">
+        <!-- ORDER BUTTON -->
+        <a class="buy" href="https://buy.stripe.com/bJebJ37fB6eJe3u7V3a3u00" target="_blank" rel="noopener">Order the kit</a>
+      </div>
+      <ul class="facts">
+        <li>Ships worldwide</li>
+        <li>No deadlines, no expiry date</li>
+        <li>Open source, and yours to keep</li>
+      </ul>
     </div>
-    <div class="hero-thumbs">
-      <div class="thumb active" onclick="switchImg(this,'../image/Kit/Box.webp')">
-        <img src="../image/Kit/Box.webp" alt="Kit box">
-      </div>
-      
-      <div class="thumb" onclick="switchImg(this,'../image/Kit/NBB_Boxes_Inside_1.webp')">
-        <img src="../image/Kit/NBB_Boxes_Inside_1.webp" alt="Kit contents">
-      </div>
-      
-      <div class="thumb" onclick="switchImg(this,'../image/Kit/Robot.webp')">
-        <img src="../image/Kit/Robot.webp" alt="Assembled NB3 robot">
-      </div>
-      
+    <!-- three photographs: the built robot large, the box and its contents small -->
+    <div class="kitpics">
+      <img class="main" src="/image/Kit/kit-robot.webp" alt="The NB3 robot, assembled" width="1200" height="900">
+      <img src="/image/Kit/kit-box.webp" alt="The kit box" width="1200" height="900">
+      <img src="/image/Kit/kit-contents.webp" alt="The boxes inside the kit" width="1200" height="900">
     </div>
   </div>
+</section>
 
-  <!-- info -->
-  <div class="hero-info">
-    <div class="eyebrow">The NB3 Kit</div>
-    <h1>The NB3 Kit.</h1>
-    <div style="font-family:var(--font-serif);font-size:clamp(1.4rem,2vw,1.8rem);font-style:italic;color:var(--blue);margin-bottom:2rem;line-height:1.2">Start learning now.</div>
-
-    <div class="reasons">
-      <div class="reason">
-        <div class="reason-num">01</div>
-        <div>
-          <div class="reason-title">Real hardware worth £350+ included.</div>
-          <div class="reason-body">A single kit covering many different technologies: RaspberryPi, Arduino, cameras, microphones, motors, sensors and more. All in one box.</div>
-        </div>
+<!-- ============ 2. WHAT THE PRICE PAYS FOR ============ -->
+<section class="fsec dots" id="what">
+  <div class="fin">
+    <span class="kicker">What is included</span>
+    <h2>What the price <mark>pays for.</mark></h2>
+    <div class="three">
+      <div>
+        <h3>The hardware</h3>
+        <p>Hardware worth £450+ in one box: Raspberry Pi, Arduino, cameras, microphones, motors and sensors. The same technology researchers and engineers use.</p>
+        <p class="links"><a class="quiet" href="/hardware/">See the hardware</a></p>
       </div>
-      <div class="reason">
-        <div class="reason-num">02</div>
-        <div>
-          <div class="reason-title">50 hours of curriculum. From electrons to AI.</div>
-          <div class="reason-body">28 topics covering from electronics, to computing, networks, and machine learning. Self-paced, no deadlines. </div>
-        </div>
+      <div>
+        <h3>The course</h3>
+        <p>50 hours of video lectures and hands-on exercises across 28 topics, from electronics to computing, networks and machine learning. Online, at your own pace.</p>
+        <p class="links"><a class="quiet" href="/curriculum/">See the curriculum</a></p>
       </div>
-      <div class="reason">
-        <div class="reason-num">03</div>
-        <div>
-          <div class="reason-title">A robot that sees, hears, and thinks.</div>
-          <div class="reason-body">By the end you will have built a fully working autonomous robot, with computer vision, audio processing, and AI running on-board. Every component understood. Nothing hidden.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- price + buy — visible immediately -->
-    <div class="hero-buy">
-      <div class="price-line">
-        <div class="price">£670</div>
-        <div class="price-desc">One-time · no subscription</div>
-      </div>
-      <a href="https://buy.stripe.com/bJebJ37fB6eJe3u7V3a3u00" class="buy-btn">Order the Kit →</a>
-      <div class="ship-checks">
-        <div class="ship-check">Ships worldwide</div>
-        <div class="ship-check">No deadlines · no expiry date</div>
-        <div class="ship-check">Open source and yours forever</div>
+      <div>
+        <h3>Tutors and community</h3>
+        <p>You are not on your own. Our tutors give feedback online, by chat and video call. You also get lifetime access to our Discord, a community of builders, researchers and educators around the world.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── 2. AFTER YOU BUILD ── -->
-<div class="after reveal">
-  <div class="after-inner">
-    <div class="section-title">Not just a course.<br><em>A career move</em></div>
-    <div class="after-grid">
-      <div class="acard">
-        <span class="acard-num">Certificate</span>
-        <div class="acard-title">Get your certificate</div>
-        <div class="acard-body">Submit a short video of your final project. Every completion earns an official No Black Boxes certificate.</div>
-      </div>
-      <div class="acard">
-        <span class="acard-num">Career opportunities</span>
-        <div class="acard-title">Get noticed by the right people</div>
-        <div class="acard-body"> Top students are connected to our global network of research institutes, labs, and companies. Past students have gone on to internships and research placements.</div>
-      </div>
-      <div class="acard">
-        <span class="acard-num">Community</span>
-        <div class="acard-title">Lifetime Discord access</div>
-        <div class="acard-body">A global community of builders, researchers, and educators. Ask questions, share your project, and stay connected long after the final lecture.</div>
-      </div>
+<!-- ============ 3. BEFORE YOU ORDER ============ -->
+<!-- one line per practical question: the question on the left, the answer on the right.
+     To add one, copy a <div><dt>...</dt><dd>...</dd></div> line. -->
+<section class="fsec before" id="before">
+  <div class="fin">
+    <span class="kicker">Before you order</span>
+    <h2>Four things <mark>to know.</mark></h2>
+    <dl class="principles">
+      <div><dt>Delivery</dt><dd>We ship worldwide with DHL.</dd></div>
+      <div><dt>Shipping and customs</dt><dd>Shipping and any customs charges are not included in the price.</dd></div>
+      <div><dt>What you need</dt><dd>A laptop and a WiFi connection.</dd></div>
+      <div><dt>If a part arrives broken</dt><dd>Send us a photograph of it at <a href="mailto:info@noblackboxes.org?subject=Broken%20part">info@noblackboxes.org</a> and we will replace it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 4. WHAT HAPPENS AFTER YOU ORDER ============ -->
+<!-- three numbered steps, in order. They use the same numbered path as the theory of change on the Foundation page -->
+<section class="fsec after dots" id="after">
+  <div class="fin">
+    <span class="kicker">After the kit arrives</span>
+    <h2>Not just a course. <mark>A way to get noticed.</mark></h2>
+    <ol class="chain steps3">
+      <li>
+        <h4>Build the robot</h4>
+        <p>You build the NB3 and learn how every part works: a robot with computer vision, audio processing and AI running on board. No deadline.</p>
+      </li>
+      <li>
+        <h4>Send us a project, get your certificate</h4>
+        <p>Build something of your own, film it working, and send it to us. Every project we receive earns the No Black Boxes certificate.</p>
+      </li>
+      <li>
+        <h4>Stand out</h4>
+        <p>Every year we pick the students whose projects were brilliant, and put them forward to our partner companies and research labs for internships.</p>
+      </li>
+    </ol>
+    <p class="links"><a class="quiet" href="/projects/">See student projects</a></p>
+  </div>
+</section>
+
+<!-- ============ 5. WHAT STUDENTS SAY ============ -->
+<!-- one <figure> per quote. To add a quote, copy one <figure> ... </figure> block -->
+<section class="fsec said-sec" id="words">
+  <div class="fin">
+    <span class="kicker">What students say</span>
+    <h2>In their <mark>own words.</mark></h2>
+    <div class="said">
+      <figure>
+        <blockquote>I didn't know anything about coding or robotics. I always assumed I wouldn't enjoy it. The instructors were so patient, I stopped caring if I made mistakes because everyone was so supportive. It made my problem solving skills so much better.</blockquote>
+        <figcaption>Build a Brain participant · London</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Every session was exciting. I was never bored. One of the best opportunities for young people in London, passionate instructors who teach hard to learn topics in a way that actually makes sense.</blockquote>
+        <figcaption>Build a Brain participant · London</figcaption>
+      </figure>
+      <figure>
+        <blockquote>What an amazing course, it really sparked my interest in robotics and machine learning. I loved it. The worst part was that it was too short.</blockquote>
+        <figcaption>NB3 Intensive participant</figcaption>
+      </figure>
+      <figure>
+        <blockquote>It was very beneficial. I learnt a lot. I love the experience, it helped me start my interest in robotics. Recommend to any student looking to apply for a career in STEM.</blockquote>
+        <figcaption>Build a Brain participant</figcaption>
+      </figure>
+      <figure>
+        <blockquote>A great experience that has given an open path introducing robotics and the fundamentals of technology for those who may lack basic understanding. Would love to do it all again.</blockquote>
+        <figcaption>Build a Brain participant · London</figcaption>
+      </figure>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ── 3. TESTIMONIALS CAROUSEL ── -->
-<div class="proof reveal">
-  <div class="proof-label">What students say</div>
-  <div class="carousel">
-    <div class="carousel-track" id="carouselTrack">
-      <div class="pcard">
-        <div class="pcard-stars">★★★★★</div>
-        <div class="pcard-quote">I didn't know anything about coding or robotics. I always assumed I wouldn't enjoy it. The instructors were so patient, I stopped caring if I made mistakes because everyone was so supportive. It made my problem solving skills so much better.</div>
-        <div class="pcard-source">Build a Brain participant · London</div>
-      </div>
-      <div class="pcard">
-        <div class="pcard-stars">★★★★★</div>
-        <div class="pcard-quote">Every session was exciting. I was never bored. One of the best opportunities for young people in London, passionate instructors who teach hard to learn topics in a way that actually makes sense.</div>
-        <div class="pcard-source">Build a Brain participant · London</div>
-      </div>
-      <div class="pcard">
-        <div class="pcard-stars">★★★★★</div>
-        <div class="pcard-quote">What an amazing course, it really sparked my interest in robotics and machine learning. I loved it. The worst part was that it was too short.</div>
-        <div class="pcard-source">NB3 Intensive participant</div>
-      </div>
-      <div class="pcard">
-        <div class="pcard-stars">★★★★★</div>
-        <div class="pcard-quote">It was very beneficial. I learnt a lot. I love the experience, it helped me start my interest in robotics. Recommend to any student looking to apply for a career in STEM.</div>
-        <div class="pcard-source">Build a Brain participant</div>
-      </div>
-      <div class="pcard">
-        <div class="pcard-stars">★★★★★</div>
-        <div class="pcard-quote">A great experience that has given an open path introducing robotics and the fundamentals of technology for those who may lack basic understanding. Would love to do it all again.</div>
-        <div class="pcard-source">Build a Brain participant · London</div>
-      </div>
+<!-- ============ 6. ORDER, AND WHERE THE MONEY GOES ============ -->
+<section class="fsec partner wall" id="order">
+  <div class="fin">
+    <span class="kicker">Our mission</span>
+    <h2>Your kit helps pay <mark>for someone else's.</mark></h2>
+    <p class="lead">Profit from the kits we sell supports the No Black Boxes Foundation, which gives schools free kits and runs courses for anyone, anywhere.</p>
+    <div class="cta">
+      <!-- ORDER BUTTON -->
+      <a class="buy" href="https://buy.stripe.com/bJebJ37fB6eJe3u7V3a3u00" target="_blank" rel="noopener">Order the kit</a>
+      <a class="quiet" href="/nbb-foundation/">See what the Foundation does</a>
     </div>
+    <p class="cant">Can't afford a kit? <a href="mailto:info@noblackboxes.org?subject=Kit">Get in touch</a>: info@noblackboxes.org</p>
   </div>
-  <div class="carousel-nav">
-    <div class="carousel-dots" id="carouselDots"></div>
-    <div class="carousel-arrows">
-      <button class="carousel-btn" onclick="carouselMove(-1)">←</button>
-      <button class="carousel-btn" onclick="carouselMove(1)">→</button>
-    </div>
-  </div>
-</div>
+</section>
 
-{% include footer.html %}
+{% include footer-new.html %}
 
-<script>
-
-function switchImg(thumb,src){
-  document.getElementById('mainImg').src=src;
-  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
-  thumb.classList.add('active');
-}
-// Carousel
-let carouselIndex=0;
-const track=document.getElementById('carouselTrack');
-const cards=track?track.querySelectorAll('.pcard'):[];
-const dotsContainer=document.getElementById('carouselDots');
-function buildDots(){
-  if(!dotsContainer)return;
-  cards.forEach((_,i)=>{
-    const d=document.createElement('div');
-    d.className='carousel-dot'+(i===0?' active':'');
-    d.onclick=()=>carouselGoTo(i);
-    dotsContainer.appendChild(d);
-  });
-}
-function carouselGoTo(i){
-  carouselIndex=Math.max(0,Math.min(i,cards.length-1));
-  track.style.transform=`translateX(-${carouselIndex*100}%)`;
-  document.querySelectorAll('.carousel-dot').forEach((d,j)=>d.classList.toggle('active',j===carouselIndex));
-}
-function carouselMove(dir){carouselGoTo((carouselIndex+dir+cards.length)%cards.length)}
-buildDots();
-</script>
 </body>
 </html>
