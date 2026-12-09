@@ -31,16 +31,14 @@
 <body>
 
 <!-- ============ 1. PAGE HEADER ============ -->
-<section class="pagehero wall">
+<!-- "donatehero" makes this header shorter than on other pages, so the tiles below show on the first screen -->
+<section class="pagehero donatehero wall">
   {% include nav-new.html %}
   <div class="pageheroin">
     <span class="kicker">Donate to the Foundation</span>
     <h1>Someone is waiting to build their first robot.</h1>
     <!-- the yellow line under the title: what the visitor can do on this page -->
     <p class="herosub">Fund a robot kit, part of one, or the course behind it.</p>
-    <p>Gifts start at £15. Every gift goes to The No Black Boxes Foundation.</p>
-    <!-- the charity number opens the Foundation's entry on the Charity Commission register, in a new tab -->
-    <p class="tag charity"><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5279838/governing-document" target="_blank" rel="noopener">Registered charity 1218261</a></p>
   </div>
 </section>
 
@@ -99,6 +97,8 @@
         <span class="other">I would like to give £ <input type="number" id="otheramount" min="1" step="1" inputmode="numeric" placeholder="amount" aria-label="Amount in pounds"> to the course</span>
       </label>
     </div>
+    <!-- who receives the money. The charity number opens the Foundation's entry on the Charity Commission register, in a new tab -->
+    <p class="trust">Every gift goes to The No Black Boxes Foundation, <a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5279838/governing-document" target="_blank" rel="noopener">registered charity 1218261</a>.</p>
   </div>
 </section>
 
