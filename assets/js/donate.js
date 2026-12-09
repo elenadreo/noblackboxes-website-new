@@ -38,7 +38,11 @@ const CARD_LINKS = {
   function update() {
     const c = choice();
     const company = document.querySelector('input[name=who]:checked').value === 'company';
-    const aid = document.querySelector('input[name=aid]:checked').value === 'yes';
+    /* Gift Aid starts with neither answer chosen, so "aidPick" can be empty */
+    const aidPick = document.querySelector('input[name=aid]:checked');
+    const aid = !!aidPick && aidPick.value === 'yes';
+    /* a personal donor must pick one of the two Gift Aid answers; a company is not asked */
+    document.querySelectorAll('input[name=aid]').forEach(i => { i.required = !company; });
 
     /* a company cannot use Gift Aid, so that block is swapped for a short note */
     el('giftaid').hidden = company;
@@ -102,7 +106,8 @@ const CARD_LINKS = {
   el('details').addEventListener('submit', e => {
     const c = choice();
     const company = document.querySelector('input[name=who]:checked').value === 'company';
-    const claim = !company && document.querySelector('input[name=aid]:checked').value === 'yes';
+    const aidPick = document.querySelector('input[name=aid]:checked');
+    const claim = !company && !!aidPick && aidPick.value === 'yes';
     const typed = ['f_email', 'f_first', 'f_last'].some(id => el(id).value.trim());
     if (!c || !c.amount) {            // no amount yet: go back to step 1
       e.preventDefault(); el('kit').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return;
@@ -112,7 +117,7 @@ const CARD_LINKS = {
       el('f_what').value = c.what;
       el('f_who').value = company ? 'Company' : 'Personal';
       el('f_aid').value = claim ? 'Yes' : 'No';
-      el('f_updates').value = el('updates').checked ? 'Yes' : 'No';
+      el('f_updates').value = el('noupdates').checked ? 'No' : 'Yes';   // ticking the box means "do not email me"
       el('sent').hidden = false;      // the form now goes to JotForm, inside the invisible frame
     } else {
       e.preventDefault();

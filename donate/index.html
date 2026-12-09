@@ -102,7 +102,7 @@
       <label class="step wide" id="course">
         <input type="radio" name="gift" value="other" data-for="the course" data-ref="COURSE">
         <span class="name">Or back the people behind it</span>
-        <span class="what">The parts only become a robot because four people build the course, film the lectures and keep it at university level as technology changes. That team does not need to grow as we do, so your gift reaches further every year.</span>
+        <span class="what">The parts only become a robot because our experts build the course, film the lectures and keep it updated as technology changes.</span>
         <span class="other">I would like to give £ <input type="number" id="otheramount" min="1" step="1" inputmode="numeric" placeholder="amount" aria-label="Amount in pounds"> to the course</span>
       </label>
     </div>
@@ -143,10 +143,12 @@
         <!-- this sentence is rewritten by donate.js with the real amounts -->
         <p id="giftaidline">If you pay UK tax, Gift Aid adds 25% to your donation at no extra cost to you.</p>
         <p class="small">Gift Aid is a government scheme that lets UK charities reclaim the tax you have already paid on your donation.</p>
+        <!-- neither answer is chosen at the start: "required" makes the browser ask for one of the two
+             before the Continue button works (donate.js switches this off for a company donation) -->
         <!-- the declaration: the wording follows the model published by HM Revenue and Customs -->
-        <label><input type="radio" name="aid" value="yes"> <span>I want to Gift Aid this donation, and any donations I make in the future or have made in the past four years, to The No Black Boxes Foundation.
+        <label><input type="radio" name="aid" value="yes" required> <span>I want to Gift Aid this donation, and any donations I make in the future or have made in the past four years, to The No Black Boxes Foundation.
           <span class="tax">I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations in that tax year, it is my responsibility to pay any difference.</span></span></label>
-        <label><input type="radio" name="aid" value="no" checked> I do not wish to claim Gift Aid, or I am not a UK taxpayer</label>
+        <label><input type="radio" name="aid" value="no" required> I do not wish to claim Gift Aid, or I am not a UK taxpayer</label>
       </fieldset>
       <p class="note" id="companynote" hidden>Gift Aid applies to personal donations only. If your company needs a receipt or an invoice, add your email below or write to <a href="mailto:info@noblackboxes.org?subject=Company%20donation">info@noblackboxes.org</a>.</p>
 
@@ -173,10 +175,11 @@
         </div>
       </fieldset>
 
-      <!-- the invitation to hear back, then the tick box. Ticked or not, the answer goes to JotForm as Yes or No -->
-      <p class="showyou">We would like to show you what your gift did: the robots that were built and the projects that came out of them.</p>
-      <label class="tick"><input type="checkbox" id="updates"> Yes, email me now and then</label>
-      <p class="small">We use these details only to record your donation, claim Gift Aid if you asked us to, and write to you if you ticked the box. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+      <!-- emails about what the gift did: sent unless the donor ticks this box to refuse.
+           Left unticked, JotForm records "Yes" (email me); ticked, it records "No" -->
+      <p class="showyou">We will email you now and then to show what your gift did.</p>
+      <label class="tick"><input type="checkbox" id="noupdates"> No thanks, do not email me</label>
+      <p class="small">We use these details only to record your donation, claim Gift Aid if you asked us to, and write to you unless you ticked the box above. See our <a href="/privacy-policy/">privacy policy</a>.</p>
 
       <div class="cta">
         <button class="buy" type="submit" id="continue">Continue to step 3</button>
@@ -188,22 +191,28 @@
   </div>
 </section>
 
-<!-- ============ 4. HOW TO GIVE ============ -->
-<section class="fsec how wall" id="how">
+<!-- ============ 4. HOW TO GIVE: BY CARD ============ -->
+<!-- light background and one action only: the card button -->
+<section class="fsec how" id="how">
   <div class="fin">
     <span class="kicker">Step 3 · Give</span>
     <h2>Give by card.</h2>
 
-    <!-- A. BY CARD: the main way to give. The button opens the payment page for the chosen amount.
+    <!-- The button opens the payment page for the chosen amount. It appears once a tile is chosen in Step 1.
          The links are listed at the top of /assets/js/donate.js -->
     <div class="pay main" id="cardpanel" hidden>
       <p>Pay securely by card, Apple Pay or Google Pay. The payment page opens in a new tab.</p>
       <a class="buy" id="cardbutton" href="#" target="_blank" rel="noopener">Give by card</a>
     </div>
+  </div>
+</section>
 
-    <!-- B. BY BANK TRANSFER: closed until the visitor clicks the line, so it does not compete with the card button.
-         <details> is built into every browser, so no script is needed to open and close it.
-         The Amount and Reference lines follow the chosen tile. -->
+<!-- ============ 4b. OTHER WAYS TO GIVE ============ -->
+<!-- a small black section with two lines. Each line opens when clicked (the + becomes a −).
+     <details> is built into every browser, so no script is needed to open and close it.
+     The Amount and Reference lines follow the chosen tile. -->
+<section class="fsec bankway wall" id="bank">
+  <div class="fin">
     <details class="banktoggle">
       <summary>Prefer a bank transfer? No fees are taken, so the whole of your gift arrives.</summary>
       <dl class="bank">
@@ -215,11 +224,10 @@
         <div><dt>Reference</dt><dd id="bankref">KIT or COURSE</dd></div>
       </dl>
     </details>
-
-    <div class="pay extra">
-      <h3>Giving from outside the UK?</h3>
-      <p>The card button works from most countries, and your bank converts the amount into pounds. For an international bank transfer, write to <a href="mailto:info@noblackboxes.org?subject=International%20donation">info@noblackboxes.org</a> and we will send the details.</p>
-    </div>
+    <details class="banktoggle">
+      <summary>Giving from outside the UK?</summary>
+      <p class="abroad">The card button works from most countries, and your bank converts the amount into pounds. For an international bank transfer, write to <a href="mailto:info@noblackboxes.org?subject=International%20donation">info@noblackboxes.org</a> and we will send the details.</p>
+    </details>
   </div>
 </section>
 
@@ -228,7 +236,7 @@
   <div class="fin">
     <span class="kicker">Larger gifts and partnerships</span>
     <h2>Funding a class, a school or a year of the course?</h2>
-    <p class="lead">Talk to us first. We will tell you exactly what your gift would pay for, and report back on what it did.</p>
+    <p class="lead">Write to us. We will tell you what your gift would pay for, and report back on what it did.</p>
     <div class="cta">
       <a class="line" href="mailto:info@noblackboxes.org?subject=Partnering%20with%20the%20Foundation">Write to us</a>
       <span class="mailto">info@noblackboxes.org</span>

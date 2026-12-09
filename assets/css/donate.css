@@ -81,23 +81,25 @@ iframe[hidden]{display:none}
 .note{margin-top:16px!important;padding:14px 18px;background:rgba(255,212,0,.22);border-left:4px solid var(--yellow);font-size:17px!important}
 
 /* 4. Step 3: how to give ----------------------------------- */
-.pay h3{color:var(--chalk)}
-.pay h3+p{margin-top:10px}
+/* Step 3 is a light section with a line above it, like Step 2 */
+.how{border-top:1px solid var(--ink)}
+/* the small black section under Step 3: two lines, each opens when clicked */
+.bankway{padding-top:36px;padding-bottom:44px}
+.banktoggle{max-width:640px;border-bottom:1px solid #3a3a37}
+.banktoggle summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--chalk)}
+.banktoggle summary::-webkit-details-marker{display:none}   /* hides the browser's own small triangle */
+.banktoggle summary::after{content:"+";font-size:24px;line-height:1;color:var(--yellow)}
+.banktoggle[open] summary::after{content:"−"}
+.banktoggle summary:hover{color:var(--yellow)}
+.banktoggle summary:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+.banktoggle .bank{margin:4px 0 22px}
+.abroad{margin:0 0 20px!important;font-size:16px!important;color:#d9d7d0}
+.abroad a{color:var(--yellow);text-underline-offset:4px}
 .pay .buy{margin-top:22px}
 .pay a:not(.buy){color:var(--yellow);text-underline-offset:4px}
 /* the card panel: the one main action of this step */
 .pay.main{margin-top:28px;max-width:640px}
 .pay.main .buy{margin-top:20px;font-size:16px;padding:16px 28px}
-/* the bank transfer line: click it to open the bank details underneath */
-.banktoggle{margin-top:44px;max-width:640px;border-top:1px solid #3a3a37}
-.banktoggle summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--chalk)}
-.banktoggle summary::-webkit-details-marker{display:none}
-.banktoggle summary::after{content:"+";font-size:24px;line-height:1;color:var(--yellow)}
-.banktoggle[open] summary::after{content:"−"}
-.banktoggle summary:hover{color:var(--yellow)}
-.banktoggle summary:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
-.banktoggle .bank{margin-top:4px}
-.pay.extra{margin-top:36px;max-width:640px}
 /* the bank details: one line each, label on the left, value on the right in large type */
 .bank{margin:22px 0 0;border:1px solid #3a3a37;border-top:2px solid var(--yellow);background:rgba(16,16,16,.6);padding:6px 26px}
 .bank>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid #2e2e2c}
