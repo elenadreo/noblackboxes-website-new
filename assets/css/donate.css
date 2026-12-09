@@ -57,6 +57,9 @@
 .fields input{display:block;width:100%;margin-top:6px;padding:11px 12px;font:400 17px/1.3 var(--sans,Inter,system-ui,sans-serif);border:1.5px solid var(--ink);background:#fff;border-radius:0}
 .fields input:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
 .fields .pair{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+/* the sentence above the email tick box; the box then sits close under it */
+.showyou{margin:28px 0 0;font-size:17px;line-height:1.5;max-width:60ch}
+.showyou + .tick{margin-top:12px}
 .tick{display:flex;gap:12px;align-items:flex-start;margin-top:28px;font-size:17px;line-height:1.5;cursor:pointer}
 .tick input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink)}
 #details .cta{margin-top:28px}
