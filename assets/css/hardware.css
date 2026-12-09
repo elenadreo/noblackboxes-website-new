@@ -1,0 +1,78 @@
+/* ============================================================
+   No Black Boxes: styles used only on the "Hardware" page
+   (sections, titles and text sizes come from foundation.css;
+    colours, fonts, buttons, the top bar and the footer from site.css)
+
+   Contents
+   1. Page header: short, so the tiles show on the first screen
+   2. The row of nine small tiles: eight systems, then the AI forebrain
+   3. One block per system: the robot growing on the left; text, then photograph or video, on the right
+   4. What kind of robot it is, and what happens next
+   5. Phones and small screens
+   ============================================================ */
+
+/* 1. Page header ------------------------------------------- */
+.hwhero .pageheroin{padding-top:44px;padding-bottom:44px}
+.hwhero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px;max-width:none}
+/* the yellow line under the title */
+.pagehero .herosub{margin-top:12px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
+
+/* 2. The nine tiles ---------------------------------------- */
+#systems{padding-top:56px}
+#systems h2{max-width:none}
+.sysnav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-top:32px}
+/* each tile is a link: a drawing, a number and a name. It turns yellow when pointed at */
+.systile{display:block;border:1px solid var(--ink);background:var(--paper);padding:8px 10px 12px;text-decoration:none;color:var(--ink)}
+.systile:hover,.systile:focus-visible{background:var(--yellow)}
+.systile img{display:block;width:100%;height:72px;object-fit:contain}
+.systile b{display:block;margin-top:6px;font-family:var(--mono);font-weight:400;font-size:11px;color:var(--soft)}
+.systile:hover b{color:var(--ink)}
+.systile span{display:block;font-family:var(--mono);font-weight:700;font-size:12px;line-height:1.3}
+.links{margin-top:24px!important}
+.links .quiet{font-size:15px}
+
+/* 3. One block per system ---------------------------------- */
+/* left: the robot as it stands after this step. right: the name, the text, then a photograph or video */
+.sys{display:grid;grid-template-columns:46% minmax(0,1fr);gap:56px;align-items:start;padding:56px 0;border-top:1px solid var(--ink);scroll-margin-top:16px}
+.links + .sys{margin-top:56px}
+/* the drawing stays in view while the text beside it is read */
+.sys .layer{display:block;width:100%;height:auto;position:sticky;top:24px}
+.sys .tag{color:var(--ink);font-weight:700}
+.sys h3{font-size:28px;line-height:1.2;margin-top:10px;max-width:30ch}
+.sys p{margin-top:14px}
+.sysmedia{margin-top:28px}
+/* two pieces side by side (a photograph and an upright video) */
+.sysmedia.two{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start}
+.sys .photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--ink)}
+/* "whole" shows a square picture uncut, on the black it was made with */
+.sys .photo.whole{aspect-ratio:1/1;object-fit:contain;background:#000;max-width:340px}
+/* a video sits in a black frame of its own shape: "wide" for landscape clips, "tall" for clips filmed upright on a phone */
+.vid{position:relative;background:#111;border:1px solid var(--ink)}
+.vid.wide{aspect-ratio:16/9}
+.vid.tall{aspect-ratio:9/16;max-width:240px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#systems .cta{margin-top:8px;padding-top:48px;border-top:1px solid var(--ink)}
+
+/* 4. What kind of robot it is, and what happens next ------- */
+.kind{border-top:1px solid var(--ink)}
+.kind img{height:auto;aspect-ratio:1/1;border:1px solid var(--ink)}
+.kind .principles{margin-top:32px}
+
+/* 5. Phones and small screens ------------------------------ */
+@media (max-width:1100px){
+  /* the nine tiles wrap into three rows of three */
+  .sysnav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .systile img{height:76px}
+}
+@media (max-width:980px){
+  /* the drawing first, then the text and media under it */
+  .sys{grid-template-columns:1fr;gap:20px;padding:44px 0}
+  .sys .layer{position:static;max-width:520px}
+}
+@media (max-width:820px){
+  .hwhero .pageheroin{padding-top:26px;padding-bottom:28px}
+  .hwhero h1{font-size:28px;line-height:1.12;margin-top:12px}
+  .pagehero .herosub{font-size:16px}
+  #systems{padding-top:32px}
+  .sys h3{font-size:24px}
+}

@@ -6,11 +6,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.m
 // ---------- the systems (names and text from the hardware page) ----------
 const SYSTEMS = {
   eyes:    {name:'The eyes',           what:'Camera v3',        at:'camera',     text:'A 12 megapixel autofocus camera. You write the code that makes it see.'},
-  brain:   {name:'The brain',          what:'Raspberry Pi 4b',  at:'pi',         text:'A Raspberry Pi running a full Linux operating system. You boot it, configure it, and program it in Python.'},
-  brain2:  {name:'The enhanced brain',  what:'AI unit',          at:'coral',      text:'An AI unit that sits on top of the Raspberry Pi, so your robot can run neural networks on board.'},
+  brain:   {name:'The midbrain',       what:'Raspberry Pi 4b',  at:'pi',         text:'A Raspberry Pi running a full Linux operating system. You boot it, configure it, and program it in Python.'},
+  brain2:  {name:'The AI forebrain',   what:'On selected courses', at:'coral',   text:'An AI unit that sits on top of the Raspberry Pi, so your robot can run neural networks on board. Not in the standard kit: we add it on selected courses.'},
   voice:   {name:'The voice',          what:'3W speaker',       at:'speaker',    text:'First you wind a coil and turn it into a speaker yourself. Then the real speaker goes in.'},
   ears:    {name:'The ears',           what:'Two microphones',  at:'ear_L',      text:'Two digital microphones give your robot stereo hearing. You build a sound localiser that tells it where a sound came from.'},
-  reflexes:{name:'The reflexes',       what:'Arduino Nano',     at:'nano',       text:'The Arduino Nano gives your robot real-time control at hardware speed. You write the code in C, from bare registers.'},
+  reflexes:{name:'The hindbrain',      what:'Reflexes · Arduino Nano',     at:'nano',       text:'The Arduino Nano gives your robot real-time control at hardware speed. You write the code in C, from bare registers.'},
   nervous: {name:'The nervous system', what:'Breadboards',      at:'mini_spinal_L', text:'Resistors, transistors, capacitors. Individual components on breadboards. You wire them yourself. Nothing is hidden.'},
   spine:   {name:'The spine',          what:'NB3 body',         at:'body',       text:'A custom printed circuit board, shaped like a vertebrate brain. Its power board supplies clean, stable voltage to every layer above it.'},
   muscles: {name:'The muscles',        what:'Servo motors',     at:'wheel_L',    text:'Servo motors drive the wheels. You write the code that controls speed, direction and position.'},

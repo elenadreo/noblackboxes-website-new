@@ -5,867 +5,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The NB3 Robot — No Black Boxes</title>
+<title>The hardware: the NB3 robot — No Black Boxes</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="The NB3 robot — built layer by layer from a single circuit to a working AI. Raspberry Pi 4b, Arduino Nano, camera, microphones, motors and sensors. Real hardware, nothing hidden.">
+<meta name="description" content="The NB3 robot, system by system: a spine, a nervous system, a hindbrain, muscles, a midbrain, a voice, ears and eyes. Raspberry Pi 4b, Arduino Nano, camera, microphones, motors and sensors.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/hardware/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/hardware/">
-<meta property="og:title" content="The NB3 Robot — No Black Boxes">
-<meta property="og:description" content="The NB3 robot — built layer by layer from a single circuit to a working AI. Raspberry Pi 4b, Arduino Nano, camera, microphones, motors and sensors. Real hardware, nothing hidden.">
-<meta property="og:image" content="https://www.noblackboxes.org/image/Hardware/Hero_NB3_2.webp">
+<meta property="og:title" content="The hardware: the NB3 robot — No Black Boxes">
+<meta property="og:description" content="The NB3 robot, system by system: a spine, a nervous system, a hindbrain, muscles, a midbrain, a voice, ears and eyes.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/Kit/kit-robot.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/hardware/">
-<meta name="twitter:title" content="The NB3 Robot — No Black Boxes">
-<meta name="twitter:description" content="The NB3 robot — built layer by layer from a single circuit to a working AI. Raspberry Pi 4b, Arduino Nano, camera, microphones, motors and sensors. Real hardware, nothing hidden.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/Hardware/Hero_NB3_2.webp">
+{% include head-new.html %}
 
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  display: grid; grid-template-columns: 1fr 1fr;
-  position: relative; overflow: hidden; padding-top: 64px;
-}
-.hero-left {
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 5rem 3.5rem 5rem 4rem; position: relative; z-index: 2;
-}
-.hero-eyebrow {
-  font-family: var(--font-mono); font-size: 0.65rem;
-  letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 1.8rem;
-  display: flex; align-items: center; gap: 0.75rem;
-}
-
-h1 {
-  font-family: var(--font-serif); font-size: clamp(3rem,4.5vw,5rem);
-  font-weight: 900; line-height: 1.02; margin-bottom: 1rem;
-  color: var(--text);
-}
-
-.hero-sub {
-  font-size: 1.05rem; color: var(--text-2); max-width: 460px;
-  line-height: 1.75; margin-bottom: 2.5rem;
-}
-.hero-pills {
-  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem;
-}
-.pill {
-  font-family: var(--font-mono); font-size: 0.72rem;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  border: 1px solid var(--border-2); color: var(--text-2);
-  padding: 0.45rem 1rem; font-weight: 500;
-}
-.hero-cta { display: flex; gap: 1rem; align-items: center; }
-
-  .btn-outline {
-  background: transparent; color: var(--text-2);
-  border: 1px solid var(--border-2);
-}
-.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-
-/* stats row */
-.hero-stats {
-  display: flex; gap: 2.5rem; margin-top: 3rem;
-  padding-top: 2rem; border-top: 1px solid var(--border);
-}
-.stat-num {
-  font-family: var(--font-serif); font-size: 2.2rem;
-  font-weight: 700; color: var(--text); line-height: 1;
-}
-.stat-label {
-  font-family: var(--font-mono); font-size: 0.6rem;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3);
-  margin-top: 0.25rem;
-}
-
-/* HERO RIGHT — robot diagram */
-.hero-right {
-  position: relative; overflow: hidden;
-  border-left: 1px solid var(--border);
-  background: var(--bg-2);
-}
-.hero-right-inner {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-}
-.robot-wrap {
-  width: 70%; max-width: 380px;
-  animation: float 7s ease-in-out infinite;
-}
-@keyframes float {
-  0%,100% { transform: translateY(0) rotate(0deg); }
-  40%     { transform: translateY(-14px) rotate(0.4deg); }
-  70%     { transform: translateY(-6px) rotate(-0.3deg); }
-}
-/* annotation labels */
-.ann {
-  position: absolute;
-  font-family: var(--font-mono); font-size: 0.58rem;
-  letter-spacing: 0.08em; color: var(--text-3);
-  display: flex; align-items: center; gap: 0.5rem;
-  opacity: 0; animation: fadeUp 0.4s ease forwards;
-}
-.ann::before { content:''; flex-shrink:0; width:1.5rem; height:1px; background: var(--gold-line); }
-.ann.r { flex-direction: row-reverse; }
-.ann.r::before { order:1; }
-.a1{top:18%;left:4%;animation-delay:1s}
-.a2{top:32%;left:3%;animation-delay:1.3s}
-.a3{top:52%;left:4%;animation-delay:1.6s}
-.a4{top:20%;right:3%;animation-delay:1.1s}
-.a5{top:42%;right:3%;animation-delay:1.5s}
-.a6{top:64%;right:4%;animation-delay:1.9s}
-@keyframes fadeUp { to { opacity:1; } }
-
-/* corner marks */
-.corner-mark {
-  position: absolute; width: 16px; height: 16px;
-  font-family: var(--font-mono); font-size: 0.55rem;
-  color: var(--text-3);
-}
-.corner-mark.tl { top: 1.5rem; left: 1.5rem; border-top: 1px solid var(--border-2); border-left: 1px solid var(--border-2); padding: 0.2rem 0.4rem; }
-.corner-mark.br { bottom: 1.5rem; right: 1.5rem; border-bottom: 1px solid var(--border-2); border-right: 1px solid var(--border-2); padding: 0.2rem 0.4rem; text-align:right; width:auto; height:auto; }
-
-/* ── SECTION SCAFFOLDING ── */
-
-.section-inner { max-width: 1160px; margin: 0 auto; padding: 0 4rem; }
-
-.section-eyebrow {
-  font-family: var(--font-mono); font-size: 0.62rem;
-  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
-  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;
-}
-.section-eyebrow::before { content:''; width:2rem; height:1px; background:var(--gold); }
-
-h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.5vw, 3.2rem);
-  font-weight: 700; line-height: 1.1; color: var(--text);
-}
-
-.section-lead {
-  font-size: 1rem; color: var(--text-2); line-height: 1.8;
-  max-width: 580px; margin-top: 1.25rem;
-}
-
-/* ── CLAIM STRIP ── */
-.claim-strip {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-2);
-  padding: 0;
-}
-.claim-strip-inner {
-  display: grid; grid-template-columns: repeat(3,1fr);
-}
-.claim-item {
-  padding: 3.5rem 3rem;
-  border-right: 1px solid var(--border);
-  position: relative;
-}
-.claim-item:last-child { border-right: none; }
-.claim-num {
-  font-family: var(--font-mono); font-size: 0.68rem;
-  letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1.25rem; display: block;
-  font-weight: 500; text-transform: uppercase;
-}
-.claim-title {
-  font-family: var(--font-serif); font-size: 1.65rem;
-  font-weight: 700; margin-bottom: 1.25rem; color: var(--text);
-  line-height: 1.2;
-}
-.claim-body { font-size: 0.92rem; color: var(--text-2); line-height: 1.8; }
-
-/* ── PROGRESSION ── */
-.progression { padding: 7rem 0; }
-.prog-header { text-align: center; margin-bottom: 5rem; }
-.prog-header h2 { max-width: 640px; margin: 0 auto; }
-.prog-header .section-lead { margin: 1.25rem auto 0; }
-.prog-header .section-eyebrow { justify-content: center; }
-.prog-header .section-eyebrow::before { display: none; }
-
-.prog-spine {
-  display: grid; grid-template-columns: 1fr 60px 1fr;
-  gap: 0;
-  max-width: 1000px; margin: 0 auto; padding: 0 4rem;
-}
-.prog-left { display: flex; flex-direction: column; gap: 0; }
-.prog-right { display: flex; flex-direction: column; gap: 0; }
-.prog-center {
-  display: flex; flex-direction: column; align-items: center;
-}
-.prog-line {
-  width: 1px; flex: 1; background: linear-gradient(to bottom, transparent, var(--gold-line) 10%, var(--gold-line) 90%, transparent);
-}
-.prog-dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--gold); flex-shrink: 0; margin: 0;
-  box-shadow: 0 0 12px rgba(200,160,74,0.5);
-}
-
-/* stage cards */
-.stage-card {
-  padding: 2.5rem;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  margin: 0.5rem 0;
-  position: relative;
-  transition: border-color 0.25s, background 0.25s;
-  cursor: default;
-}
-.stage-card:hover {
-  border-color: var(--gold-line);
-  background: var(--bg-3);
-}
-.stage-card.right { text-align: left; }
-.stage-card.left { text-align: right; }
-.stage-num {
-  font-family: var(--font-mono); font-size: 0.68rem;
-  letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.6rem; display: block;
-  font-weight: 500;
-}
-.stage-name {
-  font-family: var(--font-serif); font-size: 1.2rem;
-  font-weight: 700; margin-bottom: 0.4rem; color: var(--text);
-}
-.stage-scope {
-  font-family: var(--font-mono); font-size: 0.68rem;
-  letter-spacing: 0.05em; color: var(--gold); margin-bottom: 0.75rem;
-}
-.stage-desc {
-  font-size: 0.84rem; color: var(--text-2); line-height: 1.65; margin-bottom: 1rem;
-}
-.stage-tags {
-  display: flex; flex-wrap: wrap; gap: 0.3rem;
-}
-.stage-card.left .stage-tags { justify-content: flex-end; }
-.stage-tag {
-  font-family: var(--font-mono); font-size: 0.56rem;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  border: 1px solid var(--border); color: var(--text-3);
-  padding: 0.18rem 0.5rem;
-}
-.prog-spacer { height: 3rem; }
-
-/* ── INSIDE THE NB3 ── */
-.inside-section {
-  padding: 7rem 0 0;
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.inside-inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
-.inside-header { margin-bottom: 5rem; }
-
-.inside-row {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 0; border: 1px solid var(--border);
-  margin-bottom: 2px; overflow: hidden;
-}
-.inside-row.rev { direction: rtl; }
-.inside-row.rev > * { direction: ltr; }
-
-.inside-text {
-  padding: 3.5rem 3.5rem;
-  background: var(--bg-card);
-  border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; justify-content: center;
-}
-.inside-row.rev .inside-text {
-  border-right: none; border-left: 1px solid var(--border);
-}
-.inside-tag {
-  font-family: var(--font-mono); font-size: 0.65rem;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--gold); font-weight: 500;
-  margin-bottom: 1.25rem; display: block;
-}
-.inside-title {
-  font-family: var(--font-serif); font-size: clamp(1.5rem, 2.2vw, 2.2rem);
-  font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem;
-}
-.inside-title em { font-style: italic; color: var(--gold); }
-.inside-body {
-  font-size: 0.95rem; color: var(--text-2); line-height: 1.85;
-}
-
-.inside-visual {
-  background: var(--bg-2);
-  display: flex; align-items: center; justify-content: center;
-  min-height: 320px; position: relative; overflow: hidden;
-}
-/* placeholder label for rows without a photo */
-.inside-placeholder {
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  width: 100%; height: 100%; padding: 3rem;
-  text-align: center;
-}
-.inside-placeholder-word {
-  font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 5rem);
-  font-weight: 900; color: var(--gold); opacity: 0.15;
-  line-height: 1; margin-bottom: 1rem; letter-spacing: -0.02em;
-}
-.inside-placeholder-label {
-  font-family: var(--font-mono); font-size: 0.62rem;
-  letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-3);
-}
-/* photo rows */
-.inside-photo {
-  width: 100%; height: 100%; min-height: 320px;
-  object-fit: cover; display: block;
-}
-
-/* ── ANATOMY OF INTELLIGENCE ── */
-.anatomy-section {
-  padding: 7rem 0;
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.anatomy-inner {
-  max-width: 1160px; margin: 0 auto; padding: 0 4rem;
-}
-.anatomy-layout {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 6rem; align-items: start; margin-top: 4rem;
-}
-
-/* Left — the stacked layer diagram */
-.anatomy-diagram {
-  position: relative;
-  display: flex; flex-direction: column; gap: 0;
-}
-.anatomy-layer {
-  display: grid; grid-template-columns: 3rem 1fr 160px;
-  gap: 0; border: 1px solid var(--border); margin-bottom: 2px;
-  position: relative; overflow: hidden;
-  transition: border-color 0.25s;
-  cursor: default;
-}
-.anatomy-layer:hover { border-color: var(--border-2); }
-.anatomy-layer-bar {
-  display: flex; align-items: center; justify-content: center;
-  writing-mode: vertical-rl; font-family: var(--font-mono);
-  font-size: 0.5rem; letter-spacing: 0.15em; text-transform: uppercase;
-  border-right: 1px solid var(--border);
-  padding: 1rem 0;
-}
-.anatomy-layer-body {
-  padding: 1.25rem 1.5rem;
-  background: var(--bg-card);
-}
-.anatomy-layer-title {
-  font-family: var(--font-serif); font-size: 1rem;
-  font-weight: 700; color: var(--text); margin-bottom: 0.2rem;
-}
-.anatomy-layer-sub {
-  font-family: var(--font-mono); font-size: 0.6rem;
-  letter-spacing: 0.08em; color: var(--text-3); margin-bottom: 0.6rem;
-}
-.anatomy-layer-desc {
-  font-size: 0.78rem; color: var(--text-2); line-height: 1.6;
-}
-.anatomy-layer-bio {
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 1rem 1.25rem; border-left: 1px solid var(--border);
-  background: var(--bg-2);
-}
-.anatomy-bio-label {
-  font-family: var(--font-mono); font-size: 0.5rem;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-3); margin-bottom: 0.3rem; display: block;
-}
-.anatomy-bio-name {
-  font-family: var(--font-serif); font-size: 0.88rem;
-  font-weight: 700; color: var(--text); line-height: 1.2;
-}
-.anatomy-bio-role {
-  font-size: 0.7rem; color: var(--text-3); margin-top: 0.2rem; font-style: italic;
-}
-
-/* connector arrow between layers */
-.anatomy-connector {
-  display: flex; align-items: center; justify-content: center;
-  height: 16px; position: relative;
-}
-.anatomy-connector::before {
-  content: ''; position: absolute;
-  left: calc(1.5rem + 0.5px); top: 0; bottom: 0;
-  width: 1px; background: var(--gold-line);
-}
-
-/* Right — the principles list */
-.anatomy-right {}
-.anatomy-headline {
-  font-family: var(--font-serif); font-size: 1.4rem;
-  font-style: italic; color: var(--gold); line-height: 1.35;
-  margin-bottom: 2rem; padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
-}
-.anatomy-principles { display: flex; flex-direction: column; }
-.anatomy-principle {
-  display: grid; grid-template-columns: 2.5rem 1fr;
-  gap: 1rem; padding: 1.5rem 0;
-  border-bottom: 1px solid var(--border);
-  align-items: start;
-}
-.anatomy-p-num {
-  font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold);
-}
-.anatomy-p-title {
-  font-family: var(--font-serif); font-size: 1rem;
-  font-weight: 700; margin-bottom: 0.35rem; color: var(--text);
-}
-.anatomy-p-body { font-size: 0.83rem; color: var(--text-2); line-height: 1.7; }
-
-/* bio equiv table */
-.bio-table {
-  width: 100%; border-collapse: collapse;
-  margin-top: 2.5rem; border: 1px solid var(--border);
-}
-.bio-table th {
-  font-family: var(--font-mono); font-size: 0.58rem;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--text-3); text-align: left;
-  padding: 0.8rem 1rem; border-bottom: 1px solid var(--border);
-  background: var(--bg-2);
-}
-.bio-table td {
-  padding: 0.85rem 1rem; border-bottom: 1px solid var(--border);
-  font-size: 0.83rem; vertical-align: middle;
-}
-.bio-table tr:last-child td { border-bottom: none; }
-.bio-table tr:hover td { background: var(--dim); }
-.bt-component { color: var(--text); font-family: var(--font-sans); font-weight: 500; }
-.bt-bio { color: var(--gold); font-family: var(--font-mono); font-size: 0.72rem; }
-.bt-role { color: var(--text-3); font-size: 0.78rem; font-style: italic; }
-
-/* ── NOTHING HIDDEN ── */
-.nothing-hidden {
-  background: var(--bg-2); padding: 7rem 0;
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-}
-.nh-inner {
-  max-width: 1160px; margin: 0 auto; padding: 0 4rem;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
-}
-.nh-diagram {
-  border: 1px solid var(--border-2);
-  background: var(--bg-3);
-  padding: 2rem; position: relative;
-  overflow: hidden;
-}
-.nh-diagram-label {
-  font-family: var(--font-mono); font-size: 0.58rem;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3);
-  position: absolute; bottom: 0.75rem; left: 1rem;
-}
-.nh-right {}
-.nh-features { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0; }
-.nh-feat {
-  display: grid; grid-template-columns: 2.5rem 1fr;
-  gap: 1rem; align-items: start;
-  padding: 1.4rem 0; border-bottom: 1px solid var(--border);
-}
-.nh-feat:first-child { border-top: 1px solid var(--border); }
-.nh-feat-num {
-  font-family: var(--font-mono); font-size: 0.72rem;
-  color: var(--gold); padding-top: 0.1rem;
-}
-.nh-feat-title {
-  font-family: var(--font-serif); font-size: 1rem;
-  font-weight: 700; margin-bottom: 0.3rem; color: var(--text);
-}
-.nh-feat-body { font-size: 0.83rem; color: var(--text-2); line-height: 1.65; }
-
-/* ── AFTER SECTION ── */
-.after-section { padding: 7rem 0; }
-.after-inner { max-width: 1160px; margin: 0 auto; padding: 0 4rem; }
-.after-grid {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  gap: 1px; background: var(--border);
-  border: 1px solid var(--border); margin-top: 3.5rem;
-}
-.after-card {
-  background: var(--bg-card); padding: 2.5rem 2rem;
-  transition: background 0.25s;
-}
-.after-card:hover { background: var(--bg-3); }
-.after-card-tag {
-  font-family: var(--font-mono); font-size: 0.58rem;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 1rem; display: block;
-}
-.after-card-title {
-  font-family: var(--font-serif); font-size: 1.1rem;
-  font-weight: 700; margin-bottom: 0.6rem; color: var(--text); line-height: 1.25;
-}
-.after-card-body { font-size: 0.84rem; color: var(--text-2); line-height: 1.7; }
-
-/* ── CTA SECTION ── */
-.cta-section {
-  padding: 8rem 0;
-  background: var(--bg-2);
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-.cta-inner { max-width: 700px; margin: 0 auto; padding: 0 2rem; }
-.cta-section .section-eyebrow { justify-content: center; }
-.cta-section .section-eyebrow::before { display: none; }
-.cta-section h2 { margin-top: 0.5rem; font-size: clamp(2.5rem,4vw,4rem); }
-.cta-body { font-size: 1rem; color: var(--text-2); margin: 1.5rem auto 2.5rem; line-height: 1.8; }
-.cta-actions { display: flex; gap: 1rem; justify-content: center; align-items: center; margin-bottom: 2.5rem; }
-.cta-fine {
-  font-family: var(--font-mono); font-size: 0.62rem;
-  letter-spacing: 0.1em; color: var(--text-3); line-height: 2;
-}
-.cta-fine span { margin: 0 0.75rem; }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-left { padding: 4rem 2rem 3rem; }
-  .hero-right { height: 380px; }
-  .claim-strip-inner { grid-template-columns: 1fr; }
-  .claim-item { border-right: none; border-bottom: 1px solid var(--border); }
-  .claim-item:last-child { border-bottom: none; }
-  .prog-spine { grid-template-columns: 1fr 40px 1fr; padding: 0 2rem; }
-  .inside-inner { padding: 0 2rem; }
-  .inside-row, .inside-row.rev { grid-template-columns: 1fr; direction: ltr; }
-  .inside-text, .inside-row.rev .inside-text { border-right: none; border-left: none; border-bottom: 1px solid var(--border); padding: 2.5rem 2rem; }
-  .inside-visual { min-height: 240px; }
-  .nh-inner { grid-template-columns: 1fr; gap: 3rem; padding: 0 2rem; }
-  .anatomy-layout { grid-template-columns: 1fr; gap: 3rem; }
-  .anatomy-layer { grid-template-columns: 2.5rem 1fr; }
-  .anatomy-layer-bio { display: none; }
-  .anatomy-inner { padding: 0 2rem; }
-  .after-grid { grid-template-columns: 1fr; }
-
-  .section-inner { padding: 0 2rem; }
-
-  .after-inner { padding: 0 2rem; }
-}
-</style>
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own rules for the nine systems and their videos (hardware.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/hardware.css">
 </head>
 <body>
 
-{% include nav.html %}
-
-  
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">The hardware</div>
-    <h1>The <em>NB3</em><br>Robot</h1>
-    <p class="hero-sub">
-      Not a kit you snap together. A system you build from first principles — one layer at a time, from a single circuit to a working AI. Every wire visible. Nothing hidden.
-    </p>
-
-  <div class="hero-cta" style="display:flex;flex-direction:column;align-items:flex-start;gap:.75rem">
-    <a href="#whats-inside" class="btn btn-primary">Explore the hardware ↓</a>
-    <a href="/curriculum/" class="btn btn-ghost" style="padding:.5rem 1.25rem;font-size:.65rem;opacity:.7">Or discover the curriculum →</a>
-  </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="corner-mark tl">NB3 / REV.04</div>
-    <div class="corner-mark br">2026</div>
-
-    
-    <div class="hero-right-inner">
-      <img src="../image/Hardware/Hero_NB3_2.webp" alt="NB3 Robot" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover">
-    </div>
-
-    
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero hwhero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">The hardware</span>
+    <h1>Eight systems. You build every one.</h1>
+    <!-- the yellow line under the title -->
+    <p class="herosub">Spine first. Eyes last.</p>
   </div>
 </section>
 
-<!-- ── CLAIM STRIP ── -->
-<div class="claim-strip">
-  <div class="claim-strip-inner">
-    <div class="claim-item reveal">
-      <span class="claim-num">The equipment.</span>
-      <div class="claim-title">Real hardware.<br><em style="font-style:italic;color:var(--gold)">No toys. No shortcuts.</em></div>
-      <p class="claim-body">Every component is the same technology used by researchers and engineers. Not simplified, not simulated — the actual parts. And when the course ends, the hardware is yours to repurpose for whatever comes next.</p>
-    </div>
-    <div class="claim-item reveal rd1">
-      <span class="claim-num">The robot.</span>
-      <div class="claim-title">Yours alone.<br><em style="font-style:italic;color:var(--gold)">No two are ever the same.</em></div>
-      <p class="claim-body">Every design choice, experiment, and extension makes your NB3 diverge from every other. It's not a standardised kit with a fixed outcome — it becomes a unique expression of your understanding.</p>
-    </div>
-    <div class="claim-item reveal rd2">
-      <span class="claim-num">The architecture.</span>
-      <div class="claim-title">Built like a brain.<br><em style="font-style:italic;color:var(--gold)">Because it is one.</em></div>
-      <p class="claim-body">The NB3 mirrors the structure of a vertebrate nervous system — spine, hindbrain, cortex, perception layer. As you build it, you're not just assembling a robot. You're growing an artificial brain, layer by layer.</p>
-    </div>
-  </div>
-</div>
+<!-- ============ 2. THE EIGHT SYSTEMS, AND THE AI FOREBRAIN ============ -->
+<!-- First a row of nine small tiles (eight systems, then the AI forebrain, which only some courses include); each one jumps down to its system.
+     Then one <article class="sys"> per system. On the left is a drawing of the robot as it stands after that step:
+     the new system in yellow, everything built before it in grey. On the right: the name, the text, and a photograph or video.
+     The drawings are made from the same 3D model as the robot on the home page.
+     To change a video, change the number after /video/ in its line. -->
+<section class="fsec dots" id="systems">
+  <div class="fin">
+    <span class="kicker">Eight systems · One robot</span>
+    <h2>Every system <mark>adds a new layer.</mark></h2>
+    <p class="lead">As you progress, the robot grows, from a single circuit to a full intelligent system. Hardware and software are always introduced together.</p>
+    <nav class="sysnav" aria-label="The eight systems, and the AI forebrain">
+      <a class="systile" href="#spine"><img src="/image/Hardware/layer-1.webp" alt="" width="950" height="708"><b>01</b><span>The spine</span></a>
+      <a class="systile" href="#nervous"><img src="/image/Hardware/layer-2.webp" alt="" width="950" height="708"><b>02</b><span>The nervous system</span></a>
+      <a class="systile" href="#hindbrain"><img src="/image/Hardware/layer-3.webp" alt="" width="950" height="708"><b>03</b><span>The hindbrain</span></a>
+      <a class="systile" href="#muscles"><img src="/image/Hardware/layer-4.webp" alt="" width="950" height="708"><b>04</b><span>The muscles</span></a>
+      <a class="systile" href="#midbrain"><img src="/image/Hardware/layer-5.webp" alt="" width="950" height="708"><b>05</b><span>The midbrain</span></a>
+      <a class="systile" href="#voice"><img src="/image/Hardware/layer-6.webp" alt="" width="950" height="708"><b>06</b><span>The voice</span></a>
+      <a class="systile" href="#ears"><img src="/image/Hardware/layer-7.webp" alt="" width="950" height="708"><b>07</b><span>The ears</span></a>
+      <a class="systile" href="#eyes"><img src="/image/Hardware/layer-8.webp" alt="" width="950" height="708"><b>08</b><span>The eyes</span></a>
+      <a class="systile" href="#forebrain"><img src="/image/Hardware/layer-9.webp" alt="" width="950" height="708"><b>Selected courses</b><span>The AI forebrain</span></a>
+    </nav>
+    <p class="links"><a class="quiet" href="/#hardware">See the robot taken apart in 3D</a></p>
 
-<!-- ── INSIDE THE NB3 ── -->
-<section class="inside-section" id="whats-inside">
-  <div class="inside-inner">
-    <div class="inside-header reveal" style="text-align:center">
-      <div class="section-eyebrow" style="justify-content:center;margin-bottom:1.5rem"><span>The NB3 · Nine systems · One robot</span></div>
-      <h2 style="max-width:700px;margin:0 auto">Every module adds a <em>new layer.</em></h2>
-      <p class="section-lead" style="margin:1.5rem auto 0">As you progress, the robot grows — from a single circuit to a full intelligent system. Hardware and software are always introduced together. Every component is real. Every system is the same technology used by engineers and researchers.</p>
-    </div>
-
-    <!-- 1. POWER & CHASSIS -->
-    <div class="inside-row reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The spine.</span>
-        <div class="inside-title">Where it all begins.<br><em>The skeleton of an artificial brain.</em></div>
-        <p class="inside-body">The NB3 Body is a custom-engineered Printed Circuit Board (PCB) — not a generic board, but a framework designed to grow with you. The regulated power board supplies clean, stable voltage to every layer above it. But the design goes further than function: the NB3 is shaped like a vertebrate brain. Spinal cord, hindbrain, midbrain, forebrain — each layer of the robot corresponds to a layer of biological intelligence. You don't just build a robot. You grow an artificial brain.</p>
+    <article class="sys" id="spine">
+      <img class="layer" src="/image/Hardware/layer-1.webp" alt="The robot with the spine added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">01 · The spine · NB3 body</span>
+        <h3>Where it all begins. The skeleton of an artificial brain.</h3>
+        <p>The NB3 Body is a custom-engineered Printed Circuit Board (PCB): not a generic board, but a framework designed to grow with you. The regulated power board supplies clean, stable voltage to every layer above it.</p>
+        <p>But the design goes further than function: the NB3 is shaped like a vertebrate brain. Spinal cord, hindbrain, midbrain, forebrain: each layer of the robot corresponds to a layer of biological intelligence. You don't just build a robot. You grow an artificial brain.</p>
+        <div class="sysmedia"><img class="photo whole" src="/image/Hardware/NB3_render6.webp" alt="The NB3 body, a circuit board shaped like a brain" width="1920" height="1920" loading="lazy"></div>
       </div>
-      
-      <div class="inside-visual">
-        <img src="../image/Hardware/NB3_render6.webp" alt="NB3 Body PCB" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
+    </article>
+
+    <article class="sys" id="nervous">
+      <img class="layer" src="/image/Hardware/layer-2.webp" alt="The robot with the nervous system added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">02 · The nervous system · Breadboards and sensors</span>
+        <h3>Real components. Resistors, transistors, capacitors.</h3>
+        <p>Not a pre-wired shield. Not a module hiding the complexity. Individual components on a breadboard, the same parts that built the modern world, from the first transistor radio to the latest smartphone. You wire them yourself. Nothing is hidden.</p>
+        <p><b>The nerve endings: the world becomes data.</b> A photoresistor that sees light. A thermistor that feels heat. A piezo element that responds to pressure and sound. These are the same transducers used in scientific instruments and industrial systems, and you build every circuit that connects them to the rest of the robot.</p>
+        <div class="sysmedia two"><img class="photo" src="/image/Hardware/Resistors.webp" alt="Resistors, a transistor and wires on the NB3 breadboards" width="1110" height="996" loading="lazy"><div class="vid tall"><iframe src="https://player.vimeo.com/video/1189591190?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: a sensor circuit responding" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
       </div>
-      
-    </div>
+    </article>
 
-    <!-- 2. ELECTRONICS -->
-    <div class="inside-row rev reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The nervous system.</span>
-        <div class="inside-title">Real components.<br><em>Resistors, transistors, capacitors.</em></div>
-        <p class="inside-body">Not a pre-wired shield. Not a module hiding the complexity. Individual components on a breadboard — the same parts that built the modern world, from the first transistor radio to the latest smartphone. You wire them yourself. Nothing is hidden.</p>
+    <article class="sys" id="hindbrain">
+      <img class="layer" src="/image/Hardware/layer-3.webp" alt="The robot with the hindbrain added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">03 · The hindbrain · Reflexes · Arduino Nano</span>
+        <h3>A real microcontroller. Written in C. No drag-and-drop.</h3>
+        <p>The Arduino Nano gives your robot real-time control of motors, sensors and timing, at hardware speed. You write the code in C, from bare registers. No libraries hiding what's happening. No abstraction between you and the machine. The same chip architecture behind thousands of real products.</p>
+        <div class="sysmedia"><div class="vid wide"><iframe src="https://player.vimeo.com/video/1189571538?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: the Arduino Nano at work" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
       </div>
-     
-      <div class="inside-visual">
-        <img src="../image/Hardware/Resistors.webp" alt="Resistors LEDs Capacitors Transistors" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
+    </article>
+
+    <article class="sys" id="muscles">
+      <img class="layer" src="/image/Hardware/layer-4.webp" alt="The robot with the muscles added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">04 · The muscles · Servo motors</span>
+        <h3>The robot moves. Precisely. Because you wrote the controller.</h3>
+        <p>Servo motors drive the wheels and handle precision movement. You write the code that controls speed, direction, and position, and you tune the feedback loops that keep the robot on track. Movement that comes from understanding, not from pressing play.</p>
+        <div class="sysmedia"><div class="vid wide"><iframe src="https://player.vimeo.com/video/1189576018?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: the NB3 driving" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
       </div>
+    </article>
 
-      
-    </div>
-
-    <!-- 3. SENSORS -->
-    <div class="inside-row reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The nerve endings.</span>
-        <div class="inside-title">The world becomes data.<br><em>Light, heat, pressure — all converted.</em></div>
-        <p class="inside-body">A photoresistor that sees light. A thermistor that feels heat. A piezo element that responds to pressure and sound. These are the same transducers used in scientific instruments and industrial systems — and you build every circuit that connects them to the rest of the robot.</p>
+    <article class="sys" id="midbrain">
+      <img class="layer" src="/image/Hardware/layer-5.webp" alt="The robot with the midbrain added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">05 · The midbrain · Raspberry Pi 4b</span>
+        <h3>A real computer. Running Linux. Yours to command.</h3>
+        <p>A Raspberry Pi 4b running a full Linux operating system. Not a toy computer, not a simulator. The same board used by researchers, engineers, and makers worldwide. You boot it, configure it, connect it to the network, and program it in Python. By the time it goes into the NB3, you understand every layer beneath it, including how to run real AI models directly on the hardware.</p>
+        <div class="sysmedia"><img class="photo" src="/image/Hardware/P9290386A.webp" alt="Several NB3 robots with their Raspberry Pi boards" width="5184" height="3888" loading="lazy"></div>
       </div>
+    </article>
 
-      
-      <div class="inside-visual" style="position:relative;min-height:320px;overflow:hidden">
-        <iframe id="sensor-video" src="https://player.vimeo.com/video/1189591190?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&loop=1&muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180%;height:180%;border:none" title="Sensors"></iframe>
-        <button onclick="toggleMuteSensor(this)" style="position:absolute;bottom:1rem;right:1rem;z-index:10;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);color:#fff;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;cursor:pointer">🔇 Unmute</button>
+    <article class="sys" id="voice">
+      <img class="layer" src="/image/Hardware/layer-6.webp" alt="The robot with the voice added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">06 · The voice · 3W speaker</span>
+        <h3>The robot speaks. First you build one. Then you connect the real thing.</h3>
+        <p>Before the hi-fi speaker goes in, you wind a coil and turn it into a speaker yourself, understanding exactly how magnetism creates sound. By the time the real 3W speaker is mounted, nothing about how it works is a mystery.</p>
+        <div class="sysmedia"><img class="photo" src="/image/Hardware/P9200020A.webp" alt="The speaker mounted on the NB3" width="5184" height="3888" loading="lazy"></div>
       </div>
+    </article>
 
-      
-    </div>
-
-    <!-- 4. MOTORS & SERVOS -->
-    <div class="inside-row rev reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The muscles.</span>
-        <div class="inside-title">The robot moves.<br><em>Precisely. Because you wrote the controller.</em></div>
-        <p class="inside-body">Servo motors drive the wheels and handle precision movement. You write the code that controls speed, direction, and position — and you tune the feedback loops that keep the robot on track. Movement that comes from understanding, not from pressing play.</p>
+    <article class="sys" id="ears">
+      <img class="layer" src="/image/Hardware/layer-7.webp" alt="The robot with the ears added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">07 · The ears · Two microphones</span>
+        <h3>The robot listens. And knows where sound is coming from.</h3>
+        <p>Two I²S MEMS microphones, the same digital microphone technology inside your phone, give your robot stereo hearing. You process the audio in real time and build a sound localiser that tells the robot which direction a sound came from. Hearing, understood from first principles.</p>
+        <div class="sysmedia"><div class="vid tall"><iframe src="https://player.vimeo.com/video/1189581587?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: the NB3 turning towards a sound" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
       </div>
+    </article>
 
-      
-      <div class="inside-visual" style="position:relative;min-height:320px;overflow:hidden">
-        <iframe id="motors-video" src="https://player.vimeo.com/video/1189576018?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&loop=1&muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none" title="Servo Motors"></iframe>
-        <button onclick="toggleMuteMotors(this)" style="position:absolute;bottom:1rem;right:1rem;z-index:10;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);color:#fff;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;cursor:pointer">🔇 Unmute</button>
+    <article class="sys" id="eyes">
+      <img class="layer" src="/image/Hardware/layer-8.webp" alt="The robot with the eyes added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">08 · The eyes · Camera v3</span>
+        <h3>A real camera. 12 megapixels. You write the vision.</h3>
+        <p>The Raspberry Pi Camera v3 (12 megapixels, autofocus) is the same module used in robotics research and computer vision projects worldwide. You write the code that makes it see: detecting objects, tracking colour, processing images in real time. Vision that you understand because you built it.</p>
+        <div class="sysmedia"><img class="photo" src="/image/story/Annika.jpeg" alt="The NB3 camera detecting a face, shown on a laptop screen" width="815" height="611" loading="lazy"></div>
       </div>
+    </article>
 
-      
-    </div>
-
-    <!-- 5. SPEAKER -->
-    <div class="inside-row reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The voice.</span>
-        <div class="inside-title">The robot speaks.<br><em>First you build one. Then you connect the real thing.</em></div>
-        <p class="inside-body">Before the hi-fi speaker goes in, you wind a coil and turn it into a speaker yourself — understanding exactly how magnetism creates sound. By the time the real 3W speaker is mounted, nothing about how it works is a mystery.</p>
+    <article class="sys" id="forebrain">
+      <img class="layer" src="/image/Hardware/layer-9.webp" alt="The robot with the AI forebrain added, shown in yellow" width="950" height="708" loading="lazy">
+      <div class="systext">
+        <span class="tag">Selected courses · The AI forebrain · AI unit</span>
+        <h3>Neural networks, running on the robot itself.</h3>
+        <p>An AI unit that sits on top of the Raspberry Pi, so the robot can run neural networks on board.</p>
+        <p>The AI forebrain is not part of the standard kit. We add it on selected courses.</p>
       </div>
-      <div class="inside-visual">
-        <img src="../image/Hardware/P9200020A.webp" alt="Hi-Fi Speaker NB3" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
-        
-      </div>
-    </div>
+    </article>
 
-    <!-- 6. MICROPHONES -->
-    <div class="inside-row rev reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The ears.</span>
-        <div class="inside-title">The robot listens.<br><em>And knows where sound is coming from.</em></div>
-        <p class="inside-body">Two I²S MEMS microphones — the same digital microphone technology inside your phone — give your robot stereo hearing. You process the audio in real time and build a sound localiser that tells the robot which direction a sound came from. Hearing, understood from first principles.</p>
-      </div>
-      
-      <div class="inside-visual" style="position:relative;min-height:320px;overflow:hidden">
-        <iframe id="mic-video" src="https://player.vimeo.com/video/1189581587?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&loop=1&muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180%;height:180%;border:none" title="MEMS Microphones"></iframe>
-        <button onclick="toggleMute(this)" style="position:absolute;bottom:1rem;right:1rem;z-index:10;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);color:#fff;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;cursor:pointer">🔇 Unmute</button>
-      </div>
-            
-    </div>
-
-    <!-- 7. ARDUINO -->
-    <div class="inside-row reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The reflexes.</span>
-        <div class="inside-title">A real microcontroller.<br><em>Written in C. No drag-and-drop.</em></div>
-        <p class="inside-body">The Arduino Nano gives your robot real-time control — motors, sensors, timing — at hardware speed. You write the code in C, from bare registers. No libraries hiding what's happening. No abstraction between you and the machine. The same chip architecture behind thousands of real products.</p>
-      </div>
-      
-      <div class="inside-visual">
-        <iframe src="https://player.vimeo.com/video/1189571538?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&loop=1&background=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none" title="Arduino Nano"></iframe>
-      </div>
-
-      
-    </div>
-
-    <!-- 8. CAMERA -->
-    <div class="inside-row rev reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The eyes.</span>
-        <div class="inside-title">A real camera.<br><em>12 megapixels. You write the vision.</em></div>
-        <p class="inside-body">The Raspberry Pi Camera v3 — 12 megapixels, autofocus — is the same module used in robotics research and computer vision projects worldwide. You write the code that makes it see: detecting objects, tracking colour, processing images in real time. Vision that you understand because you built it.</p>
-      </div>
-
-      
-      <div class="inside-visual" style="position:relative;min-height:320px">
-        <img src="../image/story/Annika.jpeg" alt="RPi Camera Computer Vision" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover">
-      </div>
-
-      
-    </div>
-
-    <!-- 9. RASPBERRY PI -->
-    <div class="inside-row reveal">
-      <div class="inside-text">
-        <span class="inside-tag">The brain.</span>
-        <div class="inside-title">A real computer.<br><em>Running Linux. Yours to command.</em></div>
-        <p class="inside-body">A Raspberry Pi 4b running a full Linux operating system — not a toy computer, not a simulator. The same board used by researchers, engineers, and makers worldwide. You boot it, configure it, connect it to the network, and program it in Python. By the time it goes into the NB3, you understand every layer beneath it — including how to run real AI models directly on the hardware.</p>
-      </div>
-      <div class="inside-visual"> 
-        <img src="../image/Hardware/P9290386A.webp" alt="Raspberry Pi 4b" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0">
-      </div>
-    </div>
-
-    <div style="display:flex;gap:1rem;justify-content:center;padding:3.5rem 0">
-      <a href="/order-kit/" class="btn btn-primary" style="background:#6ba8c4;color:#0a0a0a">Order the Kit</a>
-      <a href="/online-courses/" class="btn btn-primary" style="background:#c86828;color:#0a0a0a">Apply for a course →</a>
-    </div>
-
-  </div>
-</section>
-
-
-  
-<!-- ── AFTER THE COURSE ── -->
-<section class="after-section">
-  <div class="after-inner">
-    <div class="section-eyebrow reveal" style="justify-content:center">What happens next</div>
-    <h2 class="reveal rd1" style="text-align:center;max-width:700px;margin:0 auto">NB3 isn't a finish line.<br><em>It's a starting point.</em></h2>
-    <p class="section-lead reveal rd2" style="text-align:center;margin:1.5rem auto 3.5rem">The course ends. The building doesn't.</p>
-
-    <div class="after-grid">
-      <div class="after-card reveal">
-        <span class="after-card-tag">The platform lives on</span>
-        <div class="after-card-title">Modify, extend,<br>rebuild</div>
-        <p class="after-card-body">Every design decision you made is yours to revisit. Every module you learned is a tool you now own. The NB3 supports increasingly advanced projects long after the final lesson — there is no ceiling.</p>
-      </div>
-      <div class="after-card reveal rd1">
-        <span class="after-card-tag">Open and always evolving</span>
-        <div class="after-card-title">Current today.<br>Current tomorrow.</div>
-        <p class="after-card-body">All curriculum materials are open and updated as the field moves. Technology evolves fast — so does the course. What you learn is current, and it stays current. The knowledge belongs to you, permanently.</p>
-      </div>
-      <div class="after-card reveal rd2">
-        <span class="after-card-tag">Real skills, recognised</span>
-        <div class="after-card-title">Earn a certificate,<br>Get connected.</div>
-        <p class="after-card-body">Complete the curriculum and earn a certificate that proves you built and understood a complete intelligent system. The best projects are shared with <a href="#" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line)">our network of labs and companies</a>. Past students have gone on to internships and research placements.</p>
-      </div>
+    <div class="cta">
+      <a class="buy" href="/order-kit/">Order the kit</a>
+      <a class="quiet" href="/online-courses/">See the live courses</a>
     </div>
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section style="padding:5rem 2rem;background:var(--bg-2);border-top:1px solid var(--border);text-align:center">
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:.5rem">Be the first to know.</h2>
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;font-style:italic;color:var(--gold);margin-bottom:2.5rem">Join our newsletter.</h2>
- 
-  
-  <form action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank" style="max-width:580px;margin:0 auto">
-    <input type="hidden" name="formID" value="241096255305352">
-    <div style="display:flex;align-items:center;gap:.75rem">
-      <input type="text" name="q4_name[first]" placeholder="First name" style="flex:1;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <input type="email" name="q5_email" placeholder="Email address" style="flex:1.4;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <button type="submit" style="background:var(--gold);color:var(--bg);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.75rem 1.5rem;cursor:pointer;font-weight:500;white-space:nowrap">Subscribe</button>
+<!-- ============ 3. WHAT KIND OF ROBOT IT IS ============ -->
+<section class="fsec kind" id="kind">
+  <div class="fin split">
+    <div>
+      <span class="kicker">The robot</span>
+      <h2>Yours alone. <mark>No two are ever the same.</mark></h2>
+      <dl class="principles">
+        <div><dt>Real hardware</dt><dd>No toys. No shortcuts. Every component is the same technology used by researchers and engineers. Not simplified, not simulated. And when the course ends, the hardware is yours to repurpose for whatever comes next.</dd></div>
+        <div><dt>Your own robot</dt><dd>Every design choice, experiment and extension makes your NB3 diverge from every other. It is not a standardised kit with a fixed outcome. It becomes a unique expression of your understanding.</dd></div>
+        <div><dt>Built like a brain</dt><dd>The NB3 mirrors the structure of a vertebrate nervous system: spine, hindbrain, midbrain, forebrain. As you build it, you are growing an artificial brain, layer by layer.</dd></div>
+      </dl>
     </div>
-  </form>
-  
+    <img src="/image/Hardware/Robot_Collage.webp" alt="Participants holding the robots they built, each one different" width="1080" height="1080" loading="lazy">
+  </div>
 </section>
 
+<!-- ============ 4. AFTER THE COURSE ============ -->
+<section class="fsec dots" id="next">
+  <div class="fin">
+    <span class="kicker">What happens next</span>
+    <h2>NB3 isn't a finish line. <mark>It's a starting point.</mark></h2>
+    <div class="three">
+      <div>
+        <h3>Modify, extend, rebuild</h3>
+        <p>Every design decision you made is yours to revisit. Every module you learned is a tool you now own. The NB3 supports increasingly advanced projects long after the final lesson.</p>
+      </div>
+      <div>
+        <h3>Current today, current tomorrow</h3>
+        <p>The curriculum is updated as the field moves. Technology evolves fast, and so does the course. What you learn is current, and it stays current.</p>
+      </div>
+      <div>
+        <h3>Earn a certificate, get connected</h3>
+        <p>Send us a project and earn a certificate that shows you built and understood a complete intelligent system. Every year we pick the students whose projects were brilliant. We are building a network of companies and research labs to take them on as interns, and they will be first in line.</p>
+      </div>
+    </div>
+    <p class="links"><a class="quiet" href="/projects/">See student projects</a></p>
+  </div>
+</section>
 
-{% include footer.html %}
+<!-- ============ 5. HOW TO START ============ -->
+<section class="fsec partner wall" id="start">
+  <div class="fin">
+    <span class="kicker">How to start</span>
+    <h2>All eight systems <mark>come in one box.</mark></h2>
+    <p class="lead">Order the kit and build at your own pace, or join a live course and build with the team.</p>
+    <div class="cta">
+      <a class="buy" href="/order-kit/">Order the kit</a>
+      <a class="quiet" href="/online-courses/">See the live courses</a>
+      <a class="quiet" href="/curriculum/">See the curriculum</a>
+    </div>
+  </div>
+</section>
 
-<script>
-// Tabs
-document.querySelectorAll('.cat-tab').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.parts-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    const panel = document.getElementById('panel-' + btn.dataset.panel);
-    if (panel) panel.classList.add('active');
-  });
-});
+{% include footer-new.html %}
 
-
-</script>
-
-<script src="https://player.vimeo.com/api/player.js"></script>
-<script>
-function toggleMute(btn) {
-  const iframe = document.getElementById('mic-video');
-  const player = new Vimeo.Player(iframe);
-  player.getMuted().then(muted => {
-    player.setMuted(!muted);
-    btn.textContent = muted ? '🔊 Mute' : '🔇 Unmute';
-  });
-}
-</script>
-
-
-<script>
-function toggleMuteSensor(btn) {
-  const iframe = document.getElementById('sensor-video');
-  const player = new Vimeo.Player(iframe);
-  player.getMuted().then(muted => {
-    player.setMuted(!muted);
-    btn.textContent = muted ? '🔊 Mute' : '🔇 Unmute';
-  });
-}
-</script>
-<script>
-function toggleMuteMotors(btn) {
-  const iframe = document.getElementById('motors-video');
-  const player = new Vimeo.Player(iframe);
-  player.getMuted().then(muted => {
-    player.setMuted(!muted);
-    btn.textContent = muted ? '🔊 Mute' : '🔇 Unmute';
-  });
-}
-</script>
-
-</body>
-</html>
-  
 </body>
 </html>
