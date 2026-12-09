@@ -1,271 +1,174 @@
 ---
 ---
-e  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Team — No Black Boxes</title>
+<title>Our team — No Black Boxes</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="Meet the No Black Boxes team — neuroscientists, educators, and researchers from UCL, the Sainsbury Wellcome Centre, Neurogears, and institutions worldwide.">
+<meta name="description" content="The people who teach the No Black Boxes course: working scientists and engineers from the Sainsbury Wellcome Centre, UCL, Neurogears and beyond.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/our-team/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/our-team/">
-<meta property="og:title" content="Our Team — No Black Boxes">
-<meta property="og:description" content="Meet the No Black Boxes team — neuroscientists, educators, and researchers from UCL, the Sainsbury Wellcome Centre, Neurogears, and institutions worldwide.">
-<meta property="og:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
+<meta property="og:title" content="Our team — No Black Boxes">
+<meta property="og:description" content="The people who teach the No Black Boxes course: working scientists and engineers from the Sainsbury Wellcome Centre, UCL, Neurogears and beyond.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/story/story-hero.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/our-team/">
-<meta name="twitter:title" content="Our Team — No Black Boxes">
-<meta name="twitter:description" content="Meet the No Black Boxes team — neuroscientists, educators, and researchers from UCL, the Sainsbury Wellcome Centre, Neurogears, and institutions worldwide.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/Index/230728_J-TYE_UCL_180_Robotics-Workshop_3235.webp">
+{% include head-new.html %}
 
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-/* HERO */
-.hero{min-height:60vh;display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 3rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-
-h1{font-family:var(--font-serif);font-size:clamp(3rem,4.5vw,5rem);font-weight:900;line-height:1.02;margin-bottom:1.5rem;max-width:800px}
-
-.hero-sub{font-size:1.1rem;color:var(--text-2);line-height:1.85;max-width:640px}
-
-/* PERSON GRID */
-.people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.person-card{background:var(--bg-card);padding:2rem;display:flex;flex-direction:column;transition:background .2s;position:relative}
-.person-card:hover{background:var(--bg-3)}
-.person-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:0;transition:opacity .2s}
-.person-card:hover::before{opacity:.5}
-.person-photo{width:100%;aspect-ratio:1/1;background:var(--bg-2);border:1px solid var(--border);margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.person-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(20%)}
-.person-photo-placeholder{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);text-align:center;padding:.5rem;line-height:1.6}
-.person-name{font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:.25rem}
-.person-role{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;display:block}
-.person-org{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;color:var(--text-3);margin-bottom:.75rem;display:block}
-.person-bio{font-size:.8rem;color:var(--text-2);line-height:1.65}
-.person-card.placeholder{opacity:.4;cursor:default}
-.person-card.placeholder:hover{background:var(--bg-card)}
-.person-card.placeholder::before{display:none}
-.person-card.placeholder .person-photo{border-style:dashed}
-
-/* JOIN BOX */
-.join-box{border:1px dashed var(--border-2);padding:2.5rem;display:flex;flex-direction:column;gap:1rem;background:transparent;margin-top:2rem}
-.join-box-title{font-family:var(--font-serif);font-size:1.1rem;font-weight:700;color:var(--text);line-height:1.2}
-.join-box-title em{font-style:italic;color:var(--gold)}
-.join-box-body{font-size:.88rem;color:var(--text-2);line-height:1.75}
-.join-link{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line);padding-bottom:2px;display:inline-block;transition:opacity .2s}
-.join-link:hover{opacity:.75}
-
-/* MOBILE */
-
-@media(max-width:960px){
-
-  .hero{padding:7rem 2rem 4rem}
-  .people-grid{grid-template-columns:1fr 1fr}
-  .team-inner{padding:0 2rem!important}
-
-}
-@media(max-width:600px){
-  .people-grid{grid-template-columns:1fr}
-}
-</style>
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own few rules for the grid of people (team.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/team.css">
 </head>
 <body>
 
-{% include nav.html %}
-
-  
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">Our team</div>
-  <h1>The people behind<br><em>No Black Boxes.</em></h1>
-  <p class="hero-sub">A growing team of neuroscientists, educators, engineers, and researchers — united by a single belief: that understanding technology should not be a privilege.</p>
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">Our team</span>
+    <h1>Your teachers are<br><mark>working scientists and engineers.</mark></h1>
+    <p>From the Sainsbury Wellcome Centre, UCL, Neurogears and beyond.</p>
+  </div>
 </section>
 
-<!-- TEACHING TEAM -->
-<section style="padding:3rem 0;position:relative;z-index:1">
-  <div class="team-inner" style="max-width:1200px;margin:0 auto;padding:0 4rem">
-    <div class="people-grid reveal">
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Elena_Dreosti_2026.webp" alt="Elena Dreosti">
-        </div>
-        <div class="person-name">Elena Dreosti</div>
-        <span class="person-role">Co-founder &amp; Director</span>
-        <span class="person-org">No Black Boxes · UCL · London</span>
-        <p class="person-bio">Neuroscientist, co-founder of No Black Boxes, and trustee of the No Black Boxes Foundation. Leads the organisation, oversees curriculum development, and teaches across all courses. Honorary researcher at UCL.</p>
-      </div>
-
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Viktor-Plattner.webp" alt="Viktor Plattner">
-        </div>
-        <div class="person-name">Viktor Plattner</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">No Black Boxes · Sainsbury Wellcome Centre · London</span>
-        <p class="person-bio">Teacher at NBB and researcher at the Sainsbury Wellcome Centre contributing to hardware and systems curriculum.</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Quentin-Pajot-Moric.webp" alt="Quentin Pajot-Moric">
-        </div>
-        <div class="person-name">Quentin Pajot-Moric</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">Sainsbury Wellcome Centre · London</span>
-        <p class="person-bio">Teacher at NBB and researcher at the Sainsbury Wellcome Centre contributing to hardware and systems curriculum.</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Thomas-Ryan.webp" alt="Tom Ryan">
-        </div>
-        <div class="person-name">Tom Ryan</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">Neurogears Ltd. · London</span>
-        <p class="person-bio">Neuroscientist contributing to teaching hardware and systems curriculum.</p>
-      </div>
-
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Nicholas_Guilbeault.jpeg" alt="Nicholas Guilbeault">
-        </div>
-        <div class="person-name">Nicholas Guilbeault</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">Neurogears · London</span>
-        <p class="person-bio">Based at the Sainsbury Wellcome Centre, UCL, contributing expertise in computational neuroscience.</p>
-      </div>
-      
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Andreas_Kits.webp" alt="Andreas Kist">
-        </div>
-        <div class="person-name">Andreas Kist</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">AIBE · Erlangen, Germany</span>
-        <p class="person-bio">Neuroscientist contributing to teaching hardware and systems curriculum</p>
-      </div>
-      
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Robb_Barrett.webp" alt="Robb Barrett">
-        </div>
-        <div class="person-name">Robb Barrett</div>
-        <span class="person-role">Head of Innovation &amp; Advanced Fabrication</span>
-        <span class="person-org">Sainsbury Wellcome Centre · London</span>
-        <p class="person-bio">Leads the SWC Advanced Fabrication Laboratory, overseeing scientific mechanical design and manufacture.</p>
-      </div>
-       
-     <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Eirinn_Mackay.webp" alt="Eirinn Mackay">
-        </div>
-        <div class="person-name">Eirinn Mackay</div>
-        <span class="person-role">Researcher, engineer &amp; designer</span>
-        <span class="person-org">Spinifex Studio · London</span>
-        <p class="person-bio">Researcher, engineer and designer working across neuroscience, lab instrumentation and art-science.</p>
-     </div>
-      
-
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Linus.webp" alt="Andreas Kist">
-        </div>
-        <div class="person-name">Linus Meienberg</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">Sainsbury Wellcome Centre · London</span>
-        <p class="person-bio">Neuroscientist contributing to teaching hardware and systems curriculum.</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/mehul_rastogi_cropped.webp" alt="Mehul Rastogi">
-        </div>
-        <div class="person-name">Mehul Rastogi</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">—Sainsbury Wellcome Centre · London</span>
-        <p class="person-bio">Neuroscientist contributing to teaching hardware and systems curriculum.</p>
-      </div>
-
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Andrew-Erskine.webp" alt="Andrew Erskine">
-        </div>
-        <div class="person-name">Andrew Erskine</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">Neurogears</span>
-        <p class="person-bio">Neuroscientist contributing to teaching hardware and systems curriculum.</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Danbee.jpeg" alt="Andrew Erskine">
-        </div>
-        <div class="person-name">Danbee Kim</div>
-        <span class="person-role">Educator</span>
-        <span class="person-org">—No Black Boxes team</span>
-        <p class="person-bio">Neuroscientist contributing to teaching hardware and systems curriculum.</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Matthias_Loidolt.webp" alt="Matthias Loidolt">
-        </div>
-        <div class="person-name">Matthias Loidolt</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">UCL</span>
-        <p class="person-bio">Neuroscientist contributing to teaching hardware and systems curriculum.</p>
-      </div>
-
-      <div class="person-card">
-        <div class="person-photo">
-          <img src="../image/People/Valerio_Modugno.jpeg" alt="Valerio Modugno">
-        </div>
-        <div class="person-name">Valerio Modugno</div>
-        <span class="person-role">Educator &amp; researcher</span>
-        <span class="person-org">UCL</span>
-        <p class="person-bio">Enngineer contributing to teaching hardware and systems curriculum.</p>
-      </div>
-      
-      
-    </div>     
-    </div>
-
-    <div class="join-box reveal rd2">
-      <div class="join-box-title">Interested in teaching with us?<br><em>We are always looking for new collaborators.</em></div>
-      <p class="join-box-body">Our team is growing. If you are a researcher, educator, or technologist who shares our commitment to open, hands-on technology education — we'd love to hear from you.</p>
-      <a href="mailto:info@noblackboxes.org" class="join-link">Get in touch → info@noblackboxes.org</a>
+<!-- ============ 2. THE PEOPLE ============ -->
+<!-- One block per person: photograph, name, role, where they work, and one optional sentence.
+     To add someone, copy one <article class="member"> ... </article> block and change its contents.
+     The photographs live in /image/People/ and are shown square, whatever their shape. -->
+<section class="fsec dots" id="team">
+  <div class="fin">
+    <div class="members">
+      <article class="member">
+        <img src="/image/People/Elena_Dreosti_2026_light.webp" alt="Elena Dreosti" loading="lazy">
+        <h3>Elena Dreosti</h3>
+        <span class="role">Co-founder and Director</span>
+        <span class="org">No Black Boxes · UCL · London</span>
+        <p>Neuroscientist and Chair of the No Black Boxes Foundation. Leads the organisation, oversees the curriculum and teaches across all courses.</p>
+      </article>
+      <article class="member">
+        <img src="/image/People/Viktor-Plattner.webp" alt="Viktor Plattner" loading="lazy">
+        <h3>Viktor Plattner</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">No Black Boxes · Sainsbury Wellcome Centre · London</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Quentin-Pajot-Moric.webp" alt="Quentin Pajot-Moric" loading="lazy">
+        <h3>Quentin Pajot-Moric</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">Sainsbury Wellcome Centre · London</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Thomas-Ryan.webp" alt="Tom Ryan" loading="lazy">
+        <h3>Tom Ryan</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">Neurogears · London</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Nicholas_Guilbeault.jpeg" alt="Nicholas Guilbeault" loading="lazy">
+        <h3>Nicholas Guilbeault</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">Neurogears · London</span>
+        <p>Brings expertise in computational neuroscience.</p>
+      </article>
+      <article class="member">
+        <img src="/image/People/Andreas_Kits.webp" alt="Andreas Kist" loading="lazy">
+        <h3>Andreas Kist</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">AIBE · Erlangen, Germany</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Robb_Barrett.webp" alt="Robb Barrett" loading="lazy">
+        <h3>Robb Barrett</h3>
+        <span class="role">Head of Innovation and Advanced Fabrication</span>
+        <span class="org">Sainsbury Wellcome Centre · London</span>
+        <p>Leads the SWC Advanced Fabrication Laboratory, overseeing scientific mechanical design and manufacture.</p>
+      </article>
+      <article class="member">
+        <img src="/image/People/Eirinn_Mackay.webp" alt="Eirinn Mackay" loading="lazy">
+        <h3>Eirinn Mackay</h3>
+        <span class="role">Researcher, engineer and designer</span>
+        <span class="org">Spinifex Studio · London</span>
+        <p>Works across neuroscience, lab instrumentation and art-science.</p>
+      </article>
+      <article class="member">
+        <img src="/image/People/Linus.webp" alt="Linus Meienberg" loading="lazy">
+        <h3>Linus Meienberg</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">Sainsbury Wellcome Centre · London</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/mehul_rastogi_cropped.webp" alt="Mehul Rastogi" loading="lazy">
+        <h3>Mehul Rastogi</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">Sainsbury Wellcome Centre · London</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Andrew-Erskine.webp" alt="Andrew Erskine" loading="lazy">
+        <h3>Andrew Erskine</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">Neurogears</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Danbee.jpeg" alt="Danbee Kim" loading="lazy">
+        <h3>Danbee Kim</h3>
+        <span class="role">Educator</span>
+        <span class="org">No Black Boxes</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Matthias_Loidolt.webp" alt="Matthias Loidolt" loading="lazy">
+        <h3>Matthias Loidolt</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">UCL</span>
+      </article>
+      <article class="member">
+        <img src="/image/People/Valerio_Modugno.jpeg" alt="Valerio Modugno" loading="lazy">
+        <h3>Valerio Modugno</h3>
+        <span class="role">Educator and researcher</span>
+        <span class="org">UCL</span>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section style="padding:5rem 2rem;background:var(--bg-2);border-top:1px solid var(--border);text-align:center">
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:.5rem">Be the first to know.</h2>
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;font-style:italic;color:var(--gold);margin-bottom:2.5rem">Join our newsletter.</h2>
-  <div style="display:flex;align-items:center;gap:.75rem;max-width:580px;margin:0 auto">
-    <input type="text" placeholder="Full name" style="flex:1;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-    <input type="email" placeholder="Email address" style="flex:1.4;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-    <button style="background:var(--gold);color:var(--bg);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.75rem 1.5rem;cursor:pointer;font-weight:500;white-space:nowrap">Subscribe</button>
+<!-- ============ 3. TRUSTEES AND STORY ============ -->
+<section class="fsec also" id="more">
+  <div class="fin two who">
+    <div>
+      <h3>The Foundation's trustees</h3>
+      <p>The No Black Boxes Foundation is run by a board of three trustees, with four advisory boards now being formed.</p>
+      <p class="links"><a class="quiet" href="/governance/">See the governance page</a></p>
+    </div>
+    <div>
+      <h3>How it started</h3>
+      <p>Adam Kampff and Elena Dreosti taught this course to scientists for 15 years before it was opened to everyone.</p>
+      <p class="links"><a class="quiet" href="/our-story/">Read our story</a></p>
+    </div>
   </div>
 </section>
 
-{% include footer.html %}
+<!-- ============ 4. TEACH WITH US ============ -->
+<section class="fsec partner wall" id="join">
+  <div class="fin">
+    <span class="kicker">Teach with us</span>
+    <h2>We are looking for <mark>new teachers.</mark></h2>
+    <p class="lead">If you are a researcher, educator or engineer who wants to teach technology hands-on, write to us.</p>
+    <div class="cta">
+      <a class="buy" href="mailto:info@noblackboxes.org?subject=Teaching%20with%20No%20Black%20Boxes">Write to us</a>
+      <span class="mailto">info@noblackboxes.org</span>
+    </div>
+  </div>
+</section>
+
+{% include footer-new.html %}
 
 </body>
 </html>
