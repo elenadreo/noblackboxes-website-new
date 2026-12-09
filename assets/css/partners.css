@@ -1,27 +1,43 @@
 /* ============================================================
-   No Black Boxes: styles used only on the "Partner with us" page
+   No Black Boxes: styles used only on the Partners page
    (sections, titles and text sizes come from foundation.css;
     colours, fonts, buttons, the top bar and the footer from site.css)
 
    Contents
-   1. Page header: the email address and the charity number
-   2. The four ways to partner: four boxes, two by two
-   3. Who works with us: one box per partner, with its logo
+   1. Page header: the charity number
+   2. Our partners: one box per partner, with its logo and what it does
+   3. The open places: four boxes, two by two
    4. What a partner starts with: text beside a photograph
    5. Phones and small screens
    ============================================================ */
 
 /* 1. Page header ------------------------------------------- */
-/* the email address written out next to a button, for visitors whose computer does not open an email program */
-.mailto{font-family:var(--mono);font-size:13px}
-.pagehero .cta{margin-top:36px}
 .pagehero .charity{margin-top:32px;font-size:11px;line-height:1.4;color:#b5b3ac}
 .pagehero .charity a{color:inherit;text-underline-offset:4px}
 
-/* 2. The four ways ----------------------------------------- */
+/* 2. Our partners: one box per partner, three to a row ------ */
+.partnergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:48px}
+.partnercard{border-top:2px solid var(--ink);padding-top:20px}
+/* every logo sits in a white box of the same height, so they line up */
+.partnercard img,.logotext{display:block;width:100%;height:96px;background:#fff;border:1px solid var(--line);padding:14px 18px}
+.partnercard img{object-fit:contain}
+/* a partner whose logo file has not arrived yet: its name is written in the same white box */
+.logotext{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-weight:700;font-size:16px;line-height:1.3}
+/* what the partner does with us (Funder, Host, Teaching); the place follows in lighter type */
+.role{display:block;margin-top:18px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.role i{font-style:normal;font-weight:400;color:var(--soft);margin-left:10px}
+.partnercard p{font-size:16px!important;line-height:1.5;margin-top:8px}
+/* the place kept for internship partners: a dashed outline, because it is still empty */
+.opencard{margin-top:36px;border:1.5px dashed var(--ink);padding:20px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px}
+.opencard .role{margin-top:0}
+.opencard p{margin:0!important;font-size:17px!important}
+.opencard a{color:inherit;font-weight:600;text-underline-offset:4px}
+
+/* 3. The open places: four boxes, two by two ---------------- */
+.open{border-top:1px solid var(--ink)}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:48px}
 /* each box: white, black outline, a thicker line on top. It is a column, so the link sits at the bottom */
-.way{background:#fff;border:1px solid var(--ink);border-top:3px solid var(--ink);padding:26px 30px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.way{background:#fff;border:1px solid var(--ink);border-top:3px solid var(--ink);padding:26px 30px 28px;display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:24px}
 .way h3{margin-top:10px;font-size:26px}
 .way dl{margin:18px 0 24px;width:100%}
 /* "You bring" / "We bring": the label on the left, the explanation on the right */
@@ -29,25 +45,14 @@
 .way dt{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:5px}
 .way dd{margin:0;font-size:17px!important;line-height:1.5}
 .way .quiet{margin-top:auto}
-.also{margin-top:36px!important;max-width:none!important;font-size:17px!important}
-
-/* 3. Who works with us ------------------------------------- */
-.already{border-top:1px solid var(--ink)}
-.partnergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
-.partnercard{border-top:2px solid var(--ink);padding-top:20px}
-/* every logo sits in a white box of the same height, so the four line up */
-.partnercard img{display:block;width:100%;height:96px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:14px 18px}
-.partnercard .tag{display:block;margin-top:18px;color:var(--ink);font-weight:700}
-.partnercard p{font-size:16px!important;line-height:1.5;margin-top:8px}
-.supportline{margin-top:44px!important;max-width:none!important;font-family:var(--mono);font-size:17px!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.supportline .tag{margin-right:8px}
-.supportline i{width:5px;height:5px;background:var(--ink)}   /* small square between the names */
 
 /* 4. What a partner starts with ---------------------------- */
 /* height:auto lets the photograph keep the 4:3 shape set in foundation.css */
 #why img{height:auto;border:1px solid var(--ink)}
 .links{margin-top:28px!important}
 .links .quiet{font-size:15px}
+/* the email address in the last section */
+.reach{color:var(--yellow);font-weight:600;text-underline-offset:4px}
 
 /* 5. Phones and small screens ------------------------------ */
 @media (max-width:980px){

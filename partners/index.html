@@ -5,18 +5,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Partner with us — No Black Boxes Foundation</title>
+<title>Partners — No Black Boxes Foundation</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="Four ways to work with The No Black Boxes Foundation: host the course, fund a class, offer an internship, or join an advisory board. Registered charity 1218261.">
+<meta name="description" content="The organisations that fund, host and teach the No Black Boxes course, and four ways to join them: fund a class, host the course, teach with us, or take an intern. Registered charity 1218261.">
 <meta name="author" content="No Black Boxes">
 <link rel="canonical" href="https://www.noblackboxes.org/partners/">
 
 <!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/partners/">
-<meta property="og:title" content="Partner with us — No Black Boxes Foundation">
-<meta property="og:description" content="Four ways to work with The No Black Boxes Foundation: host the course, fund a class, offer an internship, or join an advisory board. Registered charity 1218261.">
+<meta property="og:title" content="Partners — No Black Boxes Foundation">
+<meta property="og:description" content="The organisations that fund, host and teach the No Black Boxes course, and four ways to join them: fund a class, host the course, teach with us, or take an intern. Registered charity 1218261.">
 <meta property="og:image" content="https://www.noblackboxes.org/image/partners/robot-in-hand.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
@@ -34,106 +34,116 @@
 <section class="pagehero wall">
   {% include nav-new.html %}
   <div class="pageheroin">
-    <span class="kicker">Partner with us</span>
-    <h1>Four ways to work with us.<br><mark>One email to start.</mark></h1>
+    <span class="kicker">Partners</span>
+    <h1>The organisations behind the course.<br><mark>And the places still open.</mark></h1>
     <p>For schools, research institutes, companies and funders.</p>
-    <div class="cta">
-      <a class="buy" href="mailto:info@noblackboxes.org?subject=Partnership">Write to us</a>
-      <span class="mailto">info@noblackboxes.org</span>
-    </div>
     <!-- the charity number opens the Foundation's entry on the Charity Commission register, in a new tab -->
     <p class="tag charity"><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5279838/governing-document" target="_blank" rel="noopener">Registered charity 1218261</a></p>
   </div>
 </section>
 
-<!-- ============ 2. THE FOUR WAYS ============ -->
-<!-- Each box is one way to partner. The small line at the top says who it is for.
-     "You bring" and "We bring" are the two halves of the arrangement. -->
-<section class="fsec dots" id="ways">
+<!-- ============ 2. OUR PARTNERS ============ -->
+<!-- One box per partner: logo, what it does with us (Funder, Host, Teaching), where it is, and one sentence.
+     To add a partner, copy one <div class="partnercard"> ... </div> block and change its contents.
+     The funders come first. -->
+<section class="fsec dots" id="partners">
   <div class="fin">
-    <span class="kicker">Ways to partner</span>
-    <h2>What you bring, <mark>and what we bring.</mark></h2>
+    <span class="kicker">Our partners</span>
+    <h2>Who funds, hosts<br><mark>and teaches with us.</mark></h2>
+
+    <div class="partnergrid">
+      <div class="partnercard">
+        <!-- no logo file yet: the name is written in the box. Replace this line with an <img> like the ones below when the logo arrives -->
+        <span class="logotext">OceanRe</span>
+        <span class="role">Funder</span>
+        <p>Funds the work of the Foundation.</p>
+      </div>
+      <div class="partnercard">
+        <span class="logotext">Jean-François de Clermont-Tonnerre Foundation</span>
+        <span class="role">Funder</span>
+        <p>Funds the work of the Foundation.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/logos/SWC_logo_Bk.png" alt="Sainsbury Wellcome Centre" width="718" height="248" loading="lazy">
+        <span class="role">Funder · Host <i>London</i></span>
+        <p>Home of the Experimental Neuroscience Bootcamp since its earliest editions, and a founding partner in developing the curriculum.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/logos/CF_logo_BK.png" alt="Champalimaud Foundation" width="746" height="276" loading="lazy">
+        <span class="role">Funder · Host <i>Lisbon</i></span>
+        <p>A long-standing partner in teaching the course to researchers and students across Europe and beyond.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/LAIC-Logo.png" alt="London AI Campus" width="919" height="324" loading="lazy">
+        <span class="role">Host <i>London</i></span>
+        <p>Where the course was first taught to secondary school students: 60 of them, from different schools. Provides the Chromebooks they work on.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/logos/neurogears.png" alt="Neurogears" width="570" height="208" loading="lazy">
+        <span class="role">Teaching <i>UK</i></span>
+        <p>Provides teaching assistants who work beside our team during the courses.</p>
+      </div>
+    </div>
+
+    <!-- the internship network is being built: this box holds the place for the first names -->
+    <div class="opencard">
+      <span class="role">Internship partners</span>
+      <p>We are building this network now. <a href="#intern">Be among the first.</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. THE OPEN PLACES ============ -->
+<!-- Each box is one way to join. The small line at the top says who it is for.
+     "You bring" and "We bring" are the two halves of the arrangement. -->
+<section class="fsec open" id="ways">
+  <div class="fin">
+    <span class="kicker">What we are looking for</span>
+    <h2>Four places <mark>are open.</mark></h2>
 
     <div class="ways">
+      <article class="way" id="fund">
+        <span class="tag">Companies and foundations</span>
+        <h3>Fund a class</h3>
+        <dl>
+          <div><dt>You bring</dt><dd>£750 for one complete robot kit, or £2,250 for a set of three, enough for a small class.</dd></div>
+          <div><dt>We bring</dt><dd>The kits to the participants. We tell you who received them and show you what they built.</dd></div>
+        </dl>
+        <a class="quiet" href="/donate/">Go to the donate page</a>
+      </article>
+
       <article class="way" id="host">
         <span class="tag">Schools, universities and institutes</span>
         <h3>Host the course</h3>
         <dl>
           <div><dt>You bring</dt><dd>A room and a group of participants, from age 14.</dd></div>
-          <div><dt>We bring</dt><dd>The robot kits, the filmed lectures and every lesson, ready to use. Your teacher does not need to be an expert.</dd></div>
+          <div><dt>We bring</dt><dd>The robot kits, the filmed lectures and the tutors. Your teacher does not need to be an expert.</dd></div>
           <!-- the lending network: a host keeps its kits and lends them on -->
-          <div><dt>As a hub</dt><dd>You keep the kits and lend them to the next participants near you. Our own hub in London has started.</dd></div>
+          <div><dt>As a hub</dt><dd>You keep the kits and lend them to the next participants near you, as our hub in London does.</dd></div>
         </dl>
         <a class="quiet" href="/curriculum/">See the curriculum</a>
       </article>
 
-      <article class="way" id="fund">
-        <span class="tag">Companies and foundations</span>
-        <h3>Fund a class</h3>
+      <article class="way" id="teach">
+        <span class="tag">Companies and research labs</span>
+        <h3>Teach with us</h3>
         <dl>
-          <div><dt>You bring</dt><dd>£750 for one complete robot kit, or £2,250 for a set of three that stays in a school and is reused every year.</dd></div>
-          <div><dt>We bring</dt><dd>The kits to the participants, and a report of what was built with them.</dd></div>
+          <div><dt>You bring</dt><dd>Engineers or scientists who join a course as teaching assistants.</dd></div>
+          <div><dt>We bring</dt><dd>The course, the kits and a place beside our team, with participants who are building their first robot.</dd></div>
         </dl>
-        <a class="quiet" href="/donate/">Go to the donate page</a>
+        <a class="quiet" href="/our-team/">Meet the team</a>
       </article>
 
-      <article class="way" id="doors">
+      <article class="way" id="intern">
         <span class="tag">Companies and research labs</span>
-        <h3>Open a door</h3>
+        <h3>Take an intern</h3>
         <dl>
-          <div><dt>You bring</dt><dd>An internship, a supervised project or a placement.</dd></div>
-          <div><dt>We bring</dt><dd>The participants whose projects stood out in our yearly awards, wherever they are.</dd></div>
+          <div><dt>You bring</dt><dd>An internship. The length and the format are flexible: we agree them with you.</dd></div>
+          <div><dt>We bring</dt><dd>The participants whose projects were brilliant, picked out every year. You get a first look at talent you would not otherwise have found.</dd></div>
         </dl>
         <a class="quiet" href="/projects/">See their projects</a>
       </article>
-
-      <article class="way" id="advise">
-        <span class="tag">Specialists</span>
-        <h3>Advise us</h3>
-        <dl>
-          <div><dt>You bring</dt><dd>Your expertise in neuroscience, education, finance or industry.</dd></div>
-          <div><dt>We bring</dt><dd>A seat on one of the four advisory boards now being formed.</dd></div>
-        </dl>
-        <a class="quiet" href="/governance/#advisory">See the boards</a>
-      </article>
     </div>
-
-    <p class="also">None of these? An introduction to a school, a lab or a funder helps just as much. <a href="mailto:info@noblackboxes.org?subject=Introduction">Write to us</a>.</p>
-  </div>
-</section>
-
-<!-- ============ 3. WHO ALREADY WORKS WITH US ============ -->
-<!-- One box per partner: logo, what kind of organisation it is, and what it does with us.
-     To add a partner, copy one <div class="partnercard"> ... </div> block and change its contents. -->
-<section class="fsec already" id="partners">
-  <div class="fin">
-    <span class="kicker">Who works with us</span>
-    <h2>Our partners <mark>and supporters.</mark></h2>
-
-    <div class="partnergrid">
-      <div class="partnercard">
-        <img src="/image/logos/SWC_logo_Bk.png" alt="Sainsbury Wellcome Centre" width="718" height="248" loading="lazy">
-        <span class="tag">Research institute · London</span>
-        <p>Home of the Experimental Neuroscience Bootcamp since its earliest editions, and a founding partner in developing the curriculum.</p>
-      </div>
-      <div class="partnercard">
-        <img src="/image/logos/CF_logo_BK.png" alt="Champalimaud Foundation" width="746" height="276" loading="lazy">
-        <span class="tag">Research institute · Lisbon</span>
-        <p>A long-standing partner in teaching the course to researchers and students across Europe and beyond.</p>
-      </div>
-      <div class="partnercard">
-        <img src="/image/LAIC-Logo.png" alt="London AI Campus" width="919" height="324" loading="lazy">
-        <span class="tag">Education partner · London</span>
-        <p>Where the course was first taught to secondary school students: 60 of them, from different schools.</p>
-      </div>
-      <div class="partnercard">
-        <img src="/image/logos/neurogears.png" alt="Neurogears" width="570" height="208" loading="lazy">
-        <span class="tag">Industry partner · UK</span>
-        <p>Contributes expertise, teaching assistants and connections to the No Black Boxes network.</p>
-      </div>
-    </div>
-
-    <p class="supportline"><span class="tag">Also supported by</span> Allen Institute <i></i> OceanRe</p>
   </div>
 </section>
 
@@ -143,11 +153,11 @@
     <div>
       <span class="kicker">Why partner with us</span>
       <h2>You start with a finished course, <mark>not a plan.</mark></h2>
-      <p class="lead">The course was built for PhD students and researchers, and taught for 15 years before the Foundation existed. The lectures are filmed and every lesson is open source, so a partner can begin with the next group of participants.</p>
+      <p class="lead">The course was built for PhD students and researchers, and taught for 15 years before the Foundation existed. The lectures are filmed and every lesson is ready to use, so a partner can begin with the next group of participants.</p>
       <!-- the same three results as on the Foundation page -->
       <dl class="figures">
-        <div><dt>2,000+</dt><dd>people taught</dd></div>
-        <div><dt>60+</dt><dd>countries</dd></div>
+        <div><dt>2,400+</dt><dd>people taught</dd></div>
+        <div><dt>64</dt><dd>countries</dd></div>
         <div><dt>15+</dt><dd>years</dd></div>
       </dl>
       <p class="links"><a class="quiet" href="/nbb-foundation/">Read about the Foundation</a></p>
@@ -157,15 +167,12 @@
 </section>
 
 <!-- ============ 5. CONTACT ============ -->
+<!-- one sentence with the address written out, so it can be read and copied; clicking it also opens the visitor's email program -->
 <section class="fsec partner wall" id="contact">
   <div class="fin">
-    <span class="kicker">Get in touch</span>
-    <h2>Tell us who you are <mark>and what you have in mind.</mark></h2>
-    <p class="lead">There is no form to fill in. Write one email and a person will reply.</p>
-    <div class="cta">
-      <a class="buy" href="mailto:info@noblackboxes.org?subject=Partnership">Write to us</a>
-      <span class="mailto">info@noblackboxes.org</span>
-    </div>
+    <span class="kicker">Start</span>
+    <h2>One email <mark>is enough.</mark></h2>
+    <p class="lead">Tell us which of the four interests you, and we will reply with what it involves. Write to us at <a class="reach" href="mailto:info@noblackboxes.org?subject=Partnership">info@noblackboxes.org</a>.</p>
   </div>
 </section>
 
