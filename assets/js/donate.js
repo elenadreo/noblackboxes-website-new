@@ -6,14 +6,16 @@
 /* ---- CARD PAYMENT LINKS -------------------------------------------------
    Paste each Stripe payment link between the quotes, next to its amount.
    "other" is the link where the donor types the amount (used for the course).
-   While a link is empty, the "By card" panel stays hidden for that amount. */
+   While a link is empty, the card button for that amount opens the "other" link instead,
+   where the donor types the amount themselves. */
 const CARD_LINKS = {
   15:    'https://buy.stripe.com/3cI00l4yf2sEfNY5Ry4Rq05',   // the ears
   25:    'https://buy.stripe.com/7sY4gBfcTaZaeJU0xe4Rq04',   // the eyes
   55:    'https://buy.stripe.com/3cIaEZggX3wIeJU4Nu4Rq03',   // the brain
   120:   'https://buy.stripe.com/5kQ8wR4yfaZadFQcfW4Rq02',   // the spine
-  670:   'https://buy.stripe.com/cNicN7fcT7MY59k5Ry4Rq01',   // a whole robot
-  2000:  'https://buy.stripe.com/cNi4gB1m3d7i8lwgwc4Rq06',   // a classroom set
+  350:   '',                                                 // a place on a course   (link still to be made)
+  750:   '',                                                 // a whole robot         (link still to be made)
+  2250:  '',                                                 // a classroom set       (link still to be made)
   other: 'https://buy.stripe.com/4gM00ld4L0kwatE4Nu4Rq07'    // the course: the donor types the amount
 };
 

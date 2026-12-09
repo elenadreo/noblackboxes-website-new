@@ -5,320 +5,214 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Courses — No Black Boxes</title>
+<title>Online courses — No Black Boxes</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="Five-day intensive online courses for ages 15–18, 18+, and scientists. Build a Brain, No Black Boxes Intensive, and Experimental Neuroscience Bootcamp. Limited places, applications open.">
+<meta name="description" content="Five-day intensive online courses for ages 15 to 18, adults and scientists: Build a Brain, No Black Boxes Intensive and the Experimental Neuroscience Bootcamp. 2027 dates announced soon.">
 <meta name="author" content="No Black Boxes">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.noblackboxes.org/online-courses/">
 
-<!-- SEO: Open Graph -->
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/online-courses/">
-<meta property="og:title" content="Online Courses — No Black Boxes">
-<meta property="og:description" content="Five-day intensive online courses for ages 15–18, 18+, and scientists. Build a Brain, No Black Boxes Intensive, and Experimental Neuroscience Bootcamp. Limited places, applications open.">
-<meta property="og:image" content="https://www.noblackboxes.org/image/Courses/P3120601.webp">
+<meta property="og:title" content="Online courses — No Black Boxes">
+<meta property="og:description" content="Five-day intensive online courses for ages 15 to 18, adults and scientists. 2027 dates announced soon.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/Courses/course-build-a-brain.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
 
-<!-- SEO: Twitter/X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://www.noblackboxes.org/online-courses/">
-<meta name="twitter:title" content="Online Courses — No Black Boxes">
-<meta name="twitter:description" content="Five-day intensive online courses for ages 15–18, 18+, and scientists. Build a Brain, No Black Boxes Intensive, and Experimental Neuroscience Bootcamp. Limited places, applications open.">
-<meta name="twitter:image" content="https://www.noblackboxes.org/image/Courses/P3120601.webp">
+{% include head-new.html %}
 
-{% include head.html %}
-
-<!-- Styles used only on this page -->
-<style>
-/* NAV */
-
-.eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;font-weight:500}
-.eyebrow::before{content:'';width:2rem;height:1px;background:var(--orange);flex-shrink:0}
-
-/* HERO */
-.hero{min-height:auto;display:flex;flex-direction:column;justify-content:center;padding:7rem 4rem 2.5rem;border-bottom:1px solid var(--border)}
-.hero-eyebrow{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem;font-weight:500}
-.hero-eyebrow::before{content:'';width:2rem;height:1px;background:var(--orange)}
-h1{font-family:var(--font-serif);font-size:clamp(3rem,4.5vw,5rem);font-weight:900;line-height:1.02;margin-bottom:1.5rem;max-width:800px}
-h1 em{font-style:italic;color:var(--orange)}
-.hero-sub{font-size:1.05rem;color:var(--text-2);line-height:1.85;max-width:560px}
-
-/* CARDS */
-.cards-section{padding:4rem 0 4rem}
-.cards-inner{max-width:1200px;margin:0 auto;padding:0 4rem}
-.cards-header{text-align:center;margin-bottom:3rem}
-.cards-header h2{max-width:560px;margin:0 auto}
-.cards-header p{font-size:.95rem;color:var(--text-2);font-family:var(--font-sans);margin-top:1.25rem;line-height:1.85}
-.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:stretch}
-
-.card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--orange);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.25,.46,.45,.94),box-shadow .3s,border-color .3s}
-.card:hover{transform:translateY(-10px);box-shadow:0 28px 60px rgba(0,0,0,0.6);border-color:rgba(200,104,40,0.6)}
-
-.card-img{width:100%;aspect-ratio:16/9;overflow:hidden;flex-shrink:0;background:var(--bg-2)}
-.card-img img{width:100%;height:100%;object-fit:cover;display:block}
-.card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
-.card-img-placeholder span{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);border:1px dashed var(--border-2);padding:.5rem .9rem;text-align:center;line-height:1.7}
-
-.card-body{padding:1.75rem;display:flex;flex-direction:column;align-items:center;text-align:center}
-
-/* 1 — who: big serif, orange */
-.card-age{font-family:var(--font-serif);font-size:2.4rem;font-weight:900;color:var(--orange);line-height:1;margin-bottom:.15rem}
-/* 2 — category: quiet mono beneath age */
-.card-category{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);display:block;margin-bottom:.85rem}
-/* 3 — title: white serif, fixed min-height keeps cards aligned */
-.card-name{font-family:var(--font-serif);font-size:1.45rem;font-weight:700;color:var(--text);line-height:1.3;min-height:3.4rem;margin-bottom:.85rem;width:100%;display:flex;align-items:center;justify-content:center}
-/* thin rule separates identity from info */
-.card-rule{border:none;border-top:1px solid var(--border);margin-bottom:.85rem;width:100%}
-/* 4 — date: mono bold, most prominent info line */
-.card-date{font-family:var(--font-mono);font-size:.82rem;font-weight:500;color:var(--text);display:block;margin-bottom:1.5rem}
-/* 5 — details link: quiet, above button */
-.card-link{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;color:var(--text-3);display:inline-block;margin-top:.65rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border-2);transition:color .2s}
-.card-link:not(.disabled){color:var(--text-2)}
-.card-link:not(.disabled):hover{color:var(--gold)}
-.card-link.disabled{cursor:default;pointer-events:none;text-decoration:none}
-/* 6 — button: black with orange text */
-.card-btn{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.6rem .75rem;text-decoration:none;text-align:center;display:block;width:100%;background:var(--orange);color:#0a0a0a;font-weight:500;transition:all .2s;border:1px solid var(--orange)}
-.card-btn:hover{background:#0a0a0a;color:var(--orange)}
-
-/* ACCORDION */
-.faq-section{padding:4rem 0 7rem;background:var(--bg-2);border-top:1px solid var(--border)}
-.faq-inner{max-width:900px;margin:0 auto;padding:0 4rem}
-.faq-header{margin-bottom:3rem}
-.accordion{border:1px solid var(--border)}
-.acc-item{border-bottom:1px solid var(--border)}
-.acc-item:last-child{border-bottom:none}
-.acc-trigger{width:100%;background:none;border:none;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .2s;text-align:left}
-.acc-trigger:hover{background:var(--bg-3)}
-.acc-title{font-family:var(--font-serif);font-size:1rem;font-weight:700;color:var(--text-2);letter-spacing:.01em}
-.acc-icon{font-family:var(--font-mono);font-size:.9rem;color:var(--orange);transition:transform .3s;flex-shrink:0;margin-left:1rem}
-.acc-item.open .acc-icon{transform:rotate(45deg)}
-.acc-item.open .acc-trigger{background:var(--bg-3)}
-.acc-item.open .acc-title{color:var(--text);font-weight:600}
-.acc-body{display:none;padding:0 2rem 1.75rem;font-size:.9rem;color:var(--text-2);line-height:1.9}
-.acc-item.open .acc-body{display:block}
-.acc-body p{margin-bottom:.85rem}
-.acc-body p:last-child{margin-bottom:0}
-.acc-body ul{margin:.5rem 0 .85rem;display:flex;flex-direction:column;gap:.35rem}
-.acc-body ul li{display:flex;align-items:flex-start;gap:.6rem}
-.acc-body ul li::before{content:'→';color:var(--orange);font-family:var(--font-mono);font-size:.68rem;margin-top:.18rem;flex-shrink:0}
-
-/* MOBILE */
-
-@media(max-width:960px){
-
-  .hero{padding:7rem 2rem 4rem}
-  .cards-inner,.faq-inner{padding:0 2rem}
-  .cards-grid{grid-template-columns:1fr}
-
-  .faq-inner{padding:0 2rem}
-  form>div{flex-direction:column!important}
-  form>div input, form>div button{width:100%!important;min-width:0!important}
-}
-</style>
+<!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
+     and adds its own few rules for the course cards, the questions and the newsletter form (courses.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/courses.css">
 </head>
 <body>
 
-{% include nav.html %}
-  
-<script>
-
-document.getElementById('mobileMenu').querySelectorAll('a').forEach(a=>{
-  a.addEventListener('click',()=>{
-    document.querySelector('.hamburger').classList.remove('open');
-    document.getElementById('mobileMenu').classList.remove('open');
-    document.body.style.overflow='';
-  });
-});
-</script>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">Online courses</div>
-  <h1>Learn with the <em>team.</em></h1>
-  <p class="hero-sub">Five intensive days. Three tracks, one for every audience.</p>
-</section>
-
-<!-- CARDS -->
-<section class="cards-section">
-  <div class="cards-inner">
-    <div class="cards-grid">
-
-      <!-- 15–18 -->
-      <div class="card reveal">
-        <div class="card-img">
-          <img src="../image/Courses/P3120601.webp" alt="Secondary school student building NB3">
-        </div>
-        <div class="card-body">
-          <div class="card-age">15 – 18</div>
-          <span class="card-category">Secondary school</span>
-          <div class="card-name">"Build a Brain"</div>
-          <hr class="card-rule">
-          <span class="card-date">2026, dates TBC</span>
-          <a href="mailto:info@noblackboxes.org?subject=Interest%20NB3%20Intensive%20November%202025" class="card-btn">Express your interest →</a>
-          <span class="card-link disabled">Full course details</span>
-        </div>
-      </div>
-
-      <!-- 18+ -->
-      <div class="card reveal rd1">
-        <div class="card-img">
-          <img src="../image/Courses/P7120074.webp" alt="Student building NB3">
-        </div>
-        <div class="card-body">
-          <div class="card-age">18+</div>
-          <span class="card-category">Open to all</span>
-          <div class="card-name">"No Black Boxes Intensive"</div>
-          <hr class="card-rule">
-          <span class="card-date">November 2026, dates TBC</span>
-          <a href="mailto:info@noblackboxes.org?subject=Interest%20NB3%20Intensive%20November%202025" class="card-btn">Express your interest →</a>
-          <span class="card-link disabled">Full course details</span>
-        </div>
-      </div>
-
-      <!-- Scientists -->
-      <div class="card reveal rd2">
-        <div class="card-img">
-          <img src="../image/Courses/P9200088.webp" alt="Researcher with NB3 robot">
-        </div>
-        <div class="card-body">
-          <div class="card-age">Scientists</div>
-          <span class="card-category">Researchers &amp; students</span>
-          <div class="card-name">"Experimental Neuroscience Bootcamp"</div>
-          <hr class="card-rule">
-          <span class="card-date">19 – 23 October 2026</span>
-          <a href="https://form.jotform.com/261404712240343" target="_blank" class="card-btn">Apply now →</a>
-          <a href="/esb-course/" class="card-link" style="color:var(--gold);border:1px solid var(--gold-line);padding:.4rem .9rem;text-decoration:none;margin-top:.65rem;display:inline-block;transition:all .2s" onmouseover="this.style.borderColor='var(--gold)';this.style.opacity='.75'" onmouseout="this.style.borderColor='var(--gold-line)';this.style.opacity='1'">Full course details →</a>
-        </div>
-      </div>
-
-    </div>
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero courseshero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">Online courses</span>
+    <h1>Five days with the team.</h1>
+    <!-- the yellow line under the title -->
+    <p class="herosub">Three courses. 2027 dates announced soon.</p>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq-section">
-  <div class="faq-inner">
-    <div class="faq-header reveal">
-      <div class="eyebrow" style="color:var(--orange)">Before you apply</div>
-      <h2>Everything you<br><em style="color:var(--orange)">need to know.</em></h2>
+<!-- ============ 2. THE THREE COURSES ============ -->
+<!-- One box per course. To change a date, change the text inside <p class="when">.
+     When applications open, replace the "Express your interest" link with the application form link. -->
+<section class="fsec dots" id="courses">
+  <div class="fin">
+    <div class="courses">
+
+      <article class="course">
+        <img src="/image/Courses/course-build-a-brain.webp" alt="A secondary school student building the NB3 robot" width="1000" height="750">
+        <div class="coursein">
+          <span class="tag">Ages 15 to 18 · Secondary school</span>
+          <h3>Build a Brain</h3>
+          <p class="when">2027 dates soon</p>
+          <a class="buy" href="mailto:info@noblackboxes.org?subject=Interest%3A%20Build%20a%20Brain%202027">Express your interest</a>
+        </div>
+      </article>
+
+      <article class="course">
+        <img src="/image/Courses/course-intensive.webp" alt="A participant building the NB3 robot" width="1000" height="750">
+        <div class="coursein">
+          <span class="tag">18 and over · Open to all</span>
+          <h3>No Black Boxes Intensive</h3>
+          <p class="when">2027 dates soon</p>
+          <a class="buy" href="mailto:info@noblackboxes.org?subject=Interest%3A%20No%20Black%20Boxes%20Intensive%202027">Express your interest</a>
+        </div>
+      </article>
+
+      <article class="course">
+        <img src="/image/Courses/course-bootcamp.webp" alt="Researchers working with the NB3 robot" width="1000" height="750">
+        <div class="coursein">
+          <span class="tag">Scientists · Researchers and students</span>
+          <h3>Experimental Neuroscience Bootcamp</h3>
+          <p class="when closed">Applications closed</p>
+          <p class="note">The 2026 course ran from 19 to 23 October. 2027 dates soon.</p>
+          <a class="buy" href="mailto:info@noblackboxes.org?subject=Interest%3A%20Experimental%20Neuroscience%20Bootcamp%202027">Express your interest</a>
+          <a class="quiet" href="/esb-course/">Full course details</a>
+        </div>
+      </article>
+
     </div>
-    <div class="accordion reveal rd1">
+    <p class="hint">A course with the kit is £950, or £350 with a borrowed kit. <a href="#prices">See the prices</a>. To hear the dates first, <a href="#newsletter">join the newsletter</a>.</p>
+  </div>
+</section>
 
-      <div class="acc-item open">
-        <button class="acc-trigger" onclick="toggleAcc(this)">
-          <span class="acc-title">How do I apply?</span>
-          <span class="acc-icon">+</span>
-        </button>
-        <div class="acc-body">
-          <p>To Apply fill in the application form.</p>
-          <p>If applications are not opened, express your interest and we will contact you when applications open.</p>
+<!-- ============ 3. PRICES ============ -->
+<!-- one line per price: what it is on the left, the price and what it includes on the right.
+     To change a price, change the number inside <b class="amt">. The same prices appear on the
+     "Order the kit" page and the Terms page, so change them there too. -->
+<section class="fsec prices" id="prices">
+  <div class="fin">
+    <span class="kicker">Prices</span>
+    <h2>Four ways <mark>to take part.</mark></h2>
+    <dl class="principles pricelist">
+      <div>
+        <dt>A course with the kit</dt>
+        <dd><b class="amt">£950</b> Five days taught live, the NB3 kit sent to you, all lectures and materials, Discord support and a certificate on completion. A saving of £150 on buying the two separately. Build a Brain, for school students, is £900.</dd>
+      </div>
+      <div>
+        <dt>A place on a course, without buying a kit</dt>
+        <dd><b class="amt">£350</b> For a participant who borrows a reused kit from a hub, or shares a kit with someone on the same course. Maximum 3 people per kit.</dd>
+      </div>
+      <div>
+        <dt>The kit on its own</dt>
+        <dd><b class="amt">£750</b> Learn at your own pace with the recorded lectures. No dates, no application. <a href="/order-kit/">Order the kit</a></dd>
+      </div>
+      <!-- the lending network. To add a hub, add its name to the "Lending today" sentence -->
+      <div id="borrow">
+        <dt>Borrow a kit</dt>
+        <dd><b class="amt">Free</b> Schools and institutes that received kits through the No Black Boxes Foundation lend them to participants near them. Lending today: our hub in London. More hubs will follow. Kits are limited, so you may have to wait. Write to <a href="mailto:info@noblackboxes.org?subject=Borrow%20a%20kit">info@noblackboxes.org</a> and tell us where you are.</dd>
+      </div>
+    </dl>
+    <p class="smallprint">Prices are for the UK and Europe and include shipping. For the rest of the world, a course with the kit is £990 and the kit on its own is £770. Customs charges, where they apply, are paid by the buyer.</p>
+  </div>
+</section>
+
+<!-- ============ 4. QUESTIONS ============ -->
+<!-- Each question is a <details> block: the visitor clicks the question (<summary>) and the answer opens.
+     This is built into every browser, so the page needs no script. "open" on the first one shows it already opened. -->
+<section class="fsec questions" id="questions">
+  <div class="fin">
+    <span class="kicker">Before you apply</span>
+    <h2>Everything you <mark>need to know.</mark></h2>
+
+    <div class="faq">
+      <details open>
+        <summary>How do I apply?</summary>
+        <div>
           <ul>
-            <li>join the newsletter to receive information on our next courses.</li>
-            <li>Selected applicants will be notified by email</li>
+            <li>To apply, fill in the application form.</li>
+            <li>If applications are not open, express your interest and we will contact you when they open.</li>
+            <li>Join the newsletter to receive information on our next courses.</li>
+            <li>Selected applicants will be notified by email.</li>
           </ul>
         </div>
-      </div>
+      </details>
 
-      <div class="acc-item">
-        <button class="acc-trigger" onclick="toggleAcc(this)">
-          <span class="acc-title">Who gets selected?</span>
-          <span class="acc-icon">+</span>
-        </button>
-        <div class="acc-body">
-          <p>Places are limited. We select based on motivation and curiosity, not prior technical experience. No background in electronics, programming, or neuroscience is required.</p>
+      <details>
+        <summary>Who gets selected?</summary>
+        <div>
+          <p>Places are limited. We select based on motivation and curiosity, not prior technical experience. No background in electronics, programming or neuroscience is required.</p>
           <ul>
-            <li>We look for genuine curiosity and desire to understand</li>
-            <li>We aim for a diverse group by background, career stage, and geography</li>
-            <li>All applicants are treated equally regardless of institution</li>
+            <li>We look for genuine curiosity and desire to understand.</li>
+            <li>We aim for a diverse group by background, career stage and geography.</li>
+            <li>All applicants are treated equally regardless of institution.</li>
           </ul>
         </div>
-      </div>
+      </details>
 
-      <div class="acc-item">
-        <button class="acc-trigger" onclick="toggleAcc(this)">
-          <span class="acc-title">What does it cost?</span>
-          <span class="acc-icon">+</span>
-        </button>
-        <div class="acc-body">
-          <p>£670 per person — UK & Europe. £690 rest of world shipping included. Includes the NB3 kit, all lectures and materials, Discord support, and certificate on completion.</p>
-          <p><strong style="color:var(--text)">Group rate:</strong> £670 for one person + kit, £350 per additional participant sharing the same kit. Maximum 3 per kit.</p>
+      <details>
+        <summary>What does it cost?</summary>
+        <div>
+          <p>£950 per person for a course with the NB3 kit (£900 for Build a Brain). This includes five days taught live, all lectures and materials, Discord support, and a certificate on completion.</p>
+          <p><b>Without buying a kit:</b> £350 for a participant who borrows a reused kit from a hub, or shares a kit with someone on the same course. Maximum 3 per kit.</p>
+          <p>Prices are for the UK and Europe and include shipping. For the rest of the world, a course with the kit is £990. <a href="#prices">See all prices</a></p>
         </div>
-      </div>
+      </details>
 
-      <div class="acc-item">
-        <button class="acc-trigger" onclick="toggleAcc(this)">
-          <span class="acc-title">Can I get a bursary?</span>
-          <span class="acc-icon">+</span>
-        </button>
-        <div class="acc-body">
+      <details>
+        <summary>Can I get a bursary?</summary>
+        <div>
           <p>Through the No Black Boxes Foundation we are committed to making this accessible to everyone. If the fee is a barrier, get in touch.</p>
           <ul>
-            <li>A limited number of bursary places are available for every course</li>
-            <li>Priority given to applicants from under-resourced institutions and lower-income countries</li>
-            <li>Include a brief note with your application explaining your circumstances</li>
+            <li>A limited number of bursary places are available for every course.</li>
+            <li>Priority is given to applicants from under-resourced institutions and lower-income countries.</li>
+            <li>Include a brief note with your application explaining your circumstances.</li>
           </ul>
         </div>
-      </div>
+      </details>
 
-      <div class="acc-item">
-        <button class="acc-trigger" onclick="toggleAcc(this)">
-          <span class="acc-title">What happens after the course?</span>
-          <span class="acc-icon">+</span>
-        </button>
-        <div class="acc-body">
+      <details>
+        <summary>What happens after the course?</summary>
+        <div>
           <ul>
-            <li>Submit a short video and written summary of your final project</li>
-            <li>You receive a certificate confirming you built a complete intelligent system from first principles</li>
-            <li>Your NB3 kit is yours to keep and continue building with and watch new updated lectures</li>
-            <li>Outstanding projects are featured and ranked</li>
-            <li>Top students are connected with research labs and industry</li>
+            <li>Submit a short video and written summary of your final project.</li>
+            <li>You receive a certificate confirming you built a complete intelligent system from first principles.</li>
+            <li>Your NB3 kit is yours to keep. You can continue building with it and watch new and updated lectures.</li>
+            <li>Outstanding projects are featured and ranked.</li>
+            <li>Top students are connected with research labs and industry.</li>
           </ul>
         </div>
-      </div>
+      </details>
 
-      <div class="acc-item">
-        <button class="acc-trigger" onclick="toggleAcc(this)">
-          <span class="acc-title">Who are the teaching assistants?</span>
-          <span class="acc-icon">+</span>
-        </button>
-        <div class="acc-body">
-          <p>Every course is supported by <a href="/our-team/" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-line)">our Teaching Assistants (TAs)</a>, researchers from leading institutions available throughout the five days via Discord. Past TAs have come from the Champalimaud Foundation, Sainsbury Wellcome Centre, Neurogears, and more.</p>
-          <p>Interested in becoming one of our TAs? Email <a href="mailto:info@noblackboxes.org" style="color:var(--gold);text-decoration:none">info@noblackboxes.org</a></p>
+      <details>
+        <summary>Who are the teaching assistants?</summary>
+        <div>
+          <p>Every course is supported by <a href="/our-team/">our teaching assistants (TAs)</a>, researchers from leading institutions available throughout the five days via Discord. Past TAs have come from the Champalimaud Foundation, Sainsbury Wellcome Centre, Neurogears and more.</p>
+          <p>Interested in becoming one of our TAs? Email <a href="mailto:info@noblackboxes.org?subject=Teaching%20assistant">info@noblackboxes.org</a></p>
         </div>
-      </div>
-
+      </details>
     </div>
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section style="padding:5rem 2rem;background:var(--bg-2);border-top:1px solid var(--border);text-align:center;position:relative;z-index:1">
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:.5rem">Be the first to know.</h2>
-  <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.15;font-style:italic;color:var(--gold);margin-bottom:2.5rem">Join our newsletter.</h2>
- 
-  <form action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank" style="max-width:580px;margin:0 auto">
-    <input type="hidden" name="formID" value="241096255305352">
-    <div style="display:flex;align-items:center;gap:.75rem">
-      <input type="text" name="q4_name[first]" placeholder="First name" style="flex:1;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <input type="email" name="q5_email" placeholder="Email address" style="flex:1.4;background:var(--bg);border:1px solid var(--border-2);color:var(--text);font-family:var(--font-sans);font-size:.9rem;padding:.75rem 1.25rem;outline:none;min-width:0">
-      <button type="submit" style="background:var(--gold);color:var(--bg);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.75rem 1.5rem;cursor:pointer;font-weight:500;white-space:nowrap">Subscribe</button>
+<!-- ============ 5. NEWSLETTER (sends to the same JotForm as the home page) ============ -->
+<section class="news dots" id="newsletter">
+  <div class="newsin">
+    <div>
+      <span class="kicker">Newsletter</span>
+      <h2>Be the first to know<br><mark>the 2027 dates.</mark></h2>
+      <p class="newsp">Course dates, new video lectures and student projects, straight to your inbox.</p>
     </div>
-  </form>
-    
+    <form class="newsform" action="https://eu-submit.jotform.com/submit/241096255305352" method="POST" target="_blank">
+      <input type="hidden" name="formID" value="241096255305352">
+      <label class="fld"><span>First name</span><input type="text" name="q4_name[first]" autocomplete="given-name"></label>
+      <label class="fld"><span>Surname</span><input type="text" name="q4_name[last]" autocomplete="family-name"></label>
+      <label class="fld"><span>Email</span><input type="email" name="q5_email" placeholder="you@example.com" autocomplete="email" required></label>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
 </section>
 
-{% include footer.html %}
+{% include footer-new.html %}
 
-<script>
-function toggleAcc(trigger){
-  const item=trigger.closest('.acc-item');
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));
-  if(!isOpen) item.classList.add('open');
-}
-</script>
 </body>
 </html>

@@ -1,0 +1,95 @@
+/* ============================================================
+   No Black Boxes: styles used only on the "Online courses" page
+   (sections, titles and text sizes come from foundation.css;
+    colours, fonts, buttons, the top bar and the footer from site.css)
+
+   Contents
+   1. Page header: short, so the three courses show on the first screen
+   2. The three courses: one box each
+   3. The questions: click a question to open its answer
+   4. The newsletter form (the same rules as on the home page)
+   5. Phones and small screens
+   ============================================================ */
+
+/* 1. Page header ------------------------------------------- */
+.courseshero .pageheroin{padding-top:44px;padding-bottom:44px}
+.courseshero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px}
+/* the yellow line under the title */
+.pagehero .herosub{margin-top:12px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
+
+/* 2. The three courses ------------------------------------- */
+#courses{padding-top:48px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+/* each box is a column, so the buttons sit at the bottom and line up across the three */
+.course{background:#fff;border:1px solid var(--ink);display:flex;flex-direction:column}
+.course img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-bottom:1px solid var(--ink)}
+.coursein{padding:22px 24px 26px;display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:0}
+.course .tag{color:var(--ink);font-weight:700}
+.course h3{margin-top:10px;font-size:24px}
+/* the date line. "closed" turns it grey */
+.course .when{margin:12px 0 0;font-family:var(--mono);font-weight:700;font-size:15px!important;background:var(--yellow);padding:3px 9px}
+.course .when.closed{background:var(--ink);color:var(--chalk)}
+.course .note{margin:12px 0 0;font-size:15px!important;line-height:1.5;color:#3d3c39}
+/* the button is pushed to the bottom of the box; the text above it keeps at least 24px of space */
+.coursein .buy{margin-top:auto}
+.coursein .when:last-of-type,.coursein .note{margin-bottom:24px}
+.course .quiet{margin-top:14px}
+.hint{margin-top:28px!important;max-width:none!important;font-size:16px!important}
+.hint a{text-underline-offset:4px}
+
+/* The prices: rows from foundation.css ("principles"), with the amount large at the start of each answer */
+.prices{border-top:1px solid var(--ink)}
+.pricelist .amt{display:block;font-family:var(--mono);font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.03em;margin-bottom:6px}
+.pricelist a{text-underline-offset:4px}
+.smallprint{margin-top:24px!important;font-size:15px!important;color:var(--soft);max-width:none!important}
+
+/* 3. The questions ----------------------------------------- */
+.questions{border-top:1px solid var(--ink);background-image:radial-gradient(circle,#d9d7d0 1px,transparent 1.2px);background-size:14px 14px;background-position:7px 7px}
+.faq{margin-top:44px;border-bottom:1px solid var(--ink)}
+.faq details{border-top:1px solid var(--ink)}
+/* the question: bold, with a + on the right that turns into a − when open */
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq summary:hover{background:rgba(255,212,0,.25)}
+.faq summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.faq details>div{padding:0 0 26px;max-width:70ch}
+.faq p{margin:0 0 12px}
+.faq ul{margin:0;padding-left:22px}
+.faq li{font-size:18px;line-height:1.6;margin-top:6px}
+.faq a{text-underline-offset:4px}
+
+/* 4. The newsletter form ----------------------------------- */
+.news{padding:80px 36px 84px;border-top:1px solid var(--ink);background-image:none}
+.news h2{font-size:clamp(26px,2.7vw,38px);line-height:1.18;margin-top:18px}
+.newsin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px;align-items:center}
+.newsp{margin:16px 0 0;color:#3b3a37;max-width:44ch}
+/* first name and surname side by side, then email and the button */
+.newsform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 32px;align-items:end}
+.fld{display:block;min-width:0}
+.fld span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#55534e;margin-bottom:2px}
+/* each entry is a single line to write on, like a paper form */
+.fld input{display:block;width:100%;min-width:0;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;padding:8px 0 10px;font-family:var(--mono);font-size:16px;color:var(--ink)}
+.fld input::placeholder{color:#8a8880}
+.fld input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.newsform button{border:1.5px solid var(--ink);border-radius:0;background:var(--yellow);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:14px;padding:14px 26px;cursor:pointer;justify-self:start;text-transform:uppercase;letter-spacing:.08em}
+.newsform button:hover{background:var(--ink);color:var(--yellow)}
+
+/* 5. Phones and small screens ------------------------------ */
+@media (max-width:980px){
+  .courses{grid-template-columns:1fr;max-width:520px}
+}
+@media (max-width:860px){
+  .newsin{grid-template-columns:1fr;align-items:start}
+  .newsform{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .courseshero .pageheroin{padding-top:26px;padding-bottom:28px}
+  .courseshero h1{font-size:28px;line-height:1.12;margin-top:12px}
+  .pagehero .herosub{font-size:16px}
+  #courses{padding-top:28px}
+  .news{padding:64px 24px 68px}
+  .faq summary{font-size:18px}
+  .faq li{font-size:17px}
+}
