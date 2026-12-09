@@ -13,6 +13,7 @@ const CARD_LINKS = {
   25:    'https://buy.stripe.com/7sY4gBfcTaZaeJU0xe4Rq04',   // the eyes
   55:    'https://buy.stripe.com/3cIaEZggX3wIeJU4Nu4Rq03',   // the brain
   120:   'https://buy.stripe.com/5kQ8wR4yfaZadFQcfW4Rq02',   // the spine
+  175:   '',                                                 // a tutor for one participant (link still to be made)
   350:   '',                                                 // a place on a course   (link still to be made)
   750:   '',                                                 // a whole robot         (link still to be made)
   2250:  '',                                                 // a classroom set       (link still to be made)
