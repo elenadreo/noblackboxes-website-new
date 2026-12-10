@@ -35,7 +35,7 @@
   {% include nav-new.html %}
   <div class="pageheroin">
     <span class="kicker">Partners</span>
-    <h1>The organisations behind the course.<br><mark>And the places still open.</mark></h1>
+    <h1>Meet our partners.<br><mark>Become one too.</mark></h1>
     <p>For schools, research institutes, companies and funders.</p>
     <!-- the charity number opens the Foundation's entry on the Charity Commission register, in a new tab -->
     <p class="tag charity"><a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5279838/governing-document" target="_blank" rel="noopener">Registered charity 1218261</a></p>
@@ -45,7 +45,7 @@
 <!-- ============ 2. OUR PARTNERS ============ -->
 <!-- One box per partner: logo, what it does with us (Funder, Host, Teaching), where it is, and one sentence.
      To add a partner, copy one <div class="partnercard"> ... </div> block and change its contents.
-     The funders come first. -->
+     The order of the boxes on the page is the order they are written here. -->
 <section class="fsec dots" id="partners">
   <div class="fin">
     <span class="kicker">Our partners</span>
@@ -53,25 +53,19 @@
 
     <div class="partnergrid">
       <div class="partnercard">
-        <!-- no logo file yet: the name is written in the box. Replace this line with an <img> like the ones below when the logo arrives -->
-        <span class="logotext">OceanRe</span>
-        <span class="role">Funder</span>
-        <p>Funds the work of the Foundation.</p>
-      </div>
-      <div class="partnercard">
-        <span class="logotext">Jean-François de Clermont-Tonnerre Foundation</span>
-        <span class="role">Funder</span>
-        <p>Funds the work of the Foundation.</p>
-      </div>
-      <div class="partnercard">
         <img src="/image/logos/SWC_logo_Bk.png" alt="Sainsbury Wellcome Centre" width="718" height="248" loading="lazy">
         <span class="role">Funder · Host <i>London</i></span>
         <p>Home of the Experimental Neuroscience Bootcamp since its earliest editions, and a founding partner in developing the curriculum.</p>
       </div>
       <div class="partnercard">
-        <img src="/image/logos/CF_logo_BK.png" alt="Champalimaud Foundation" width="746" height="276" loading="lazy">
-        <span class="role">Funder · Host <i>Lisbon</i></span>
-        <p>A long-standing partner in teaching the course to researchers and students across Europe and beyond.</p>
+        <img src="/image/logos/neurogears.png" alt="Neurogears" width="570" height="208" loading="lazy">
+        <span class="role">Teaching <i>UK</i></span>
+        <p>Provides teaching assistants who work beside our team during the courses.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/partners/logo-jfct.webp" alt="Fondation Jean-François de Clermont-Tonnerre" width="742" height="395" loading="lazy">
+        <span class="role">Funder</span>
+        <p>Funds the work of the Foundation.</p>
       </div>
       <div class="partnercard">
         <img src="/image/LAIC-Logo.png" alt="London AI Campus" width="919" height="324" loading="lazy">
@@ -79,16 +73,26 @@
         <p>Where the course was first taught to secondary school students: 60 of them, from different schools. Provides the Chromebooks they work on.</p>
       </div>
       <div class="partnercard">
-        <img src="/image/logos/neurogears.png" alt="Neurogears" width="570" height="208" loading="lazy">
-        <span class="role">Teaching <i>UK</i></span>
-        <p>Provides teaching assistants who work beside our team during the courses.</p>
+        <img src="/image/partners/logo-ritchie.webp" alt="Ritchie Studio" width="423" height="173" loading="lazy">
+        <span class="role">Adviser</span>
+        <p>Supports the Foundation with strategic advice, fundraising guidance and introductions.</p>
       </div>
-    </div>
-
-    <!-- the internship network is being built: this box holds the place for the first names -->
-    <div class="opencard">
-      <span class="role">Internship partners</span>
-      <p>We are building this network now. <a href="#intern">Be among the first.</a></p>
+      <div class="partnercard">
+        <img src="/image/partners/logo-oceanre.webp" alt="OceanRe" width="673" height="179" loading="lazy">
+        <span class="role">Funder</span>
+        <p>Funds the work of the Foundation.</p>
+      </div>
+      <div class="partnercard">
+        <img src="/image/logos/CF_logo_BK.png" alt="Champalimaud Foundation" width="746" height="276" loading="lazy">
+        <span class="role">Funder · Host <i>Lisbon</i></span>
+        <p>A long-standing partner in teaching the course to researchers and students across Europe and beyond.</p>
+      </div>
+      <!-- the eighth place: the internship network is being built, so this box is kept open for the first names -->
+      <div class="partnercard opencard">
+        <span class="openbox">Your logo here</span>
+        <span class="role">Internship partners</span>
+        <p>We are building this network now. <a href="#intern">Be among the first.</a></p>
+      </div>
     </div>
   </div>
 </section>
