@@ -93,3 +93,7 @@
   .faq summary{font-size:18px}
   .faq li{font-size:17px}
 }
+
+/* the short note on a course card (Build a Brain: group selected, next group, visits) */
+.course .cardnote{margin:6px 0 18px;font-size:15px;line-height:1.5}
+.course .cardnote a{color:inherit;font-weight:600;text-underline-offset:3px}
