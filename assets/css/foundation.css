@@ -139,3 +139,14 @@
   .fsec p,.fsec dd{font-size:17px}
   .fhero p{font-size:17px}
 }
+
+/* "Other ways to learn": a framed box with black buttons, under the questions on the kit page
+   and under the prices on the live courses page */
+.otherways{margin-top:48px;padding:28px 32px 32px;border:1px solid var(--ink);background:rgba(250,249,246,.9)}
+.otherways h3{font-family:var(--mono);font-size:20px;line-height:1.3;margin:0}
+.otherways .owlinks{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+.otherways .owlinks a{display:inline-block;padding:14px 20px;background:var(--ink);color:var(--chalk);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.otherways .owlinks a:hover{background:var(--yellow);color:var(--ink)}
+@media (max-width:760px){.otherways{padding:22px 20px 24px}.otherways .owlinks a{width:100%;text-align:center}}
+/* the "Prefer your own pace?" line under the prices */
+.ownpace{margin-top:24px;font-size:16px}
