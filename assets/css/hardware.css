@@ -12,7 +12,7 @@
    ============================================================ */
 
 /* 1. Page header ------------------------------------------- */
-.hwhero .pageheroin{padding-top:44px;padding-bottom:44px}
+.hwhero .pageheroin{padding-top:84px;padding-bottom:104px}  /* same height as the Curriculum page header */
 .hwhero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px;max-width:none}
 /* the yellow line under the title */
 .pagehero .herosub{margin-top:12px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
@@ -70,7 +70,7 @@
   .sys .layer{position:static;max-width:520px}
 }
 @media (max-width:820px){
-  .hwhero .pageheroin{padding-top:26px;padding-bottom:28px}
+  .hwhero .pageheroin{padding-top:48px;padding-bottom:64px}
   .hwhero h1{font-size:28px;line-height:1.12;margin-top:12px}
   .pagehero .herosub{font-size:16px}
   #systems{padding-top:32px}
