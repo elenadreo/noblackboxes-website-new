@@ -35,7 +35,7 @@
   {% include nav-new.html %}
   <div class="pageheroin">
     <span class="kicker">The hardware</span>
-    <h1>Eight systems. You build every one.</h1>
+    <h1>Build an artificial brain.<br><mark>Watch it grow smarter.</mark></h1>
     <!-- the yellow line under the title -->
     <p class="herosub">Spine first. Eyes last.</p>
   </div>
@@ -50,8 +50,16 @@
 <section class="fsec dots" id="systems">
   <div class="fin">
     <span class="kicker">Eight systems · One robot</span>
-    <h2>What will you build? <mark>A brain for your robot.</mark></h2>
-    <p class="lead">The robot is called NB3. Its layout follows the basic anatomy of a vertebrate brain. As you progress it grows, system by system, from a single circuit to a full intelligent machine, and hardware and software are always introduced together. The goal is an intelligent machine with no black boxes in it. That is where its name comes from: the No-Black-Box-Brain.</p>
+    <!-- the introduction: text on the left, the robot's brain-shaped board on the right -->
+    <div class="introsplit">
+      <div>
+        <h2>What will <mark>you build?</mark></h2>
+        <p class="lead">The robot is called NB3, the No Black Boxes (ro)Bot. It is shaped like a brain because you are building an artificial one: not a complex human brain, but one whose layout follows the basic anatomy of a simpler vertebrate brain.</p>
+        <p class="lead">You build eight systems, one after the other. With each one its abilities grow, from a single circuit to a full intelligent machine, and hardware and software always come together.</p>
+        <p class="lead goal">The goal is for you to understand how an intelligent machine works, with no black boxes in it.</p>
+      </div>
+      <img class="introboard" src="/image/Hardware/NB3_render6.webp" alt="The NB3 body, a circuit board shaped like a brain, with its forebrain, midbrain and hindbrain marked" width="1920" height="1920">
+    </div>
     <nav class="sysnav" aria-label="The eight systems, and the AI forebrain">
       <a class="systile" href="#spine"><img src="/image/Hardware/layer-1.webp" alt="" width="950" height="708"><b>01</b><span>The spine</span></a>
       <a class="systile" href="#nervous"><img src="/image/Hardware/layer-2.webp" alt="" width="950" height="708"><b>02</b><span>The nervous system</span></a>
@@ -71,8 +79,7 @@
         <span class="tag">01 · The spine · NB3 body</span>
         <h3>Where it all begins. The skeleton of an artificial brain.</h3>
         <p>The NB3 Body is a custom-engineered Printed Circuit Board (PCB): not a generic board, but a framework designed to grow with you. The regulated power board supplies clean, stable voltage to every layer above it.</p>
-        <p>But the design goes further than function: the NB3 is shaped like a vertebrate brain. Spinal cord, hindbrain, midbrain, forebrain: each layer of the robot corresponds to a layer of biological intelligence. You don't just build a robot. You grow an artificial brain.</p>
-        <div class="sysmedia"><img class="photo whole" src="/image/Hardware/NB3_render6.webp" alt="The NB3 body, a circuit board shaped like a brain" width="1920" height="1920" loading="lazy"></div>
+        <p>Each layer of the robot corresponds to a layer of biological intelligence: spinal cord, hindbrain, midbrain, forebrain.</p>
       </div>
     </article>
 
@@ -83,7 +90,9 @@
         <h3>Real components. Resistors, transistors, capacitors.</h3>
         <p>Not a pre-wired shield. Not a module hiding the complexity. Individual components on a breadboard, the same parts that built the modern world, from the first transistor radio to the latest smartphone. You wire them yourself. Nothing is hidden.</p>
         <p><b>The nerve endings: the world becomes data.</b> A photoresistor that sees light. A thermistor that feels heat. A piezo element that responds to pressure and sound. These are the same transducers used in scientific instruments and industrial systems, and you build every circuit that connects them to the rest of the robot.</p>
-        <div class="sysmedia two"><img class="photo" src="/image/Hardware/Resistors.webp" alt="Resistors, a transistor and wires on the NB3 breadboards" width="1110" height="996" loading="lazy"><div class="vid tall"><iframe src="https://player.vimeo.com/video/1189591190?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: a sensor circuit responding" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
+        <!-- the video was filmed with the phone sideways: the page turns it a quarter turn so it shows landscape.
+             If it ever appears upside down, change rotate(90deg) to rotate(-90deg) in hardware.css (.vid.turned) -->
+        <div class="sysmedia"><div class="vid wide turned"><iframe src="https://player.vimeo.com/video/1189591190?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: a sensor circuit responding" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
       </div>
     </article>
 
@@ -91,8 +100,8 @@
       <img class="layer" src="/image/Hardware/layer-3.webp" alt="The robot with the hindbrain added, shown in yellow" width="950" height="708" loading="lazy">
       <div class="systext">
         <span class="tag">03 · The hindbrain · Reflexes · Arduino Nano</span>
-        <h3>A real microcontroller. Written in C. No drag-and-drop.</h3>
-        <p>The Arduino Nano gives your robot real-time control of motors, sensors and timing, at hardware speed. You write the code in C, from bare registers. No libraries hiding what's happening. No abstraction between you and the machine. The same chip architecture behind thousands of real products.</p>
+        <h3>A real microcontroller. Real code. No drag-and-drop.</h3>
+        <p>The Arduino Nano gives your robot real-time control of motors, sensors and timing. You write the code yourself, in C++, and send it to the chip, where it runs directly on the hardware. You see how each line you write turns into electrical signals on the pins. The same kind of chip is behind thousands of real products.</p>
         <div class="sysmedia"><div class="vid wide"><iframe src="https://player.vimeo.com/video/1189571538?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: the Arduino Nano at work" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
       </div>
     </article>
@@ -132,8 +141,11 @@
       <div class="systext">
         <span class="tag">07 · The ears · Two microphones</span>
         <h3>The robot listens. And knows where sound is coming from.</h3>
-        <p>Two I²S MEMS microphones, the same digital microphone technology inside your phone, give your robot stereo hearing. You process the audio in real time and build a sound localiser that tells the robot which direction a sound came from. Hearing, understood from first principles.</p>
-        <div class="sysmedia"><div class="vid tall"><iframe src="https://player.vimeo.com/video/1189581587?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: the NB3 turning towards a sound" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
+        <!-- the video is tall, so the text sits beside it -->
+        <div class="beside">
+          <p>Two I²S MEMS microphones, the same digital microphone technology inside your phone, give your robot stereo hearing. You process the audio in real time and build a sound localiser that tells the robot which direction a sound came from. Hearing, understood from first principles.</p>
+          <div class="vid tall"><iframe src="https://player.vimeo.com/video/1189581587?badge=0&amp;autopause=0&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" title="Video: the NB3 turning towards a sound" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+        </div>
       </div>
     </article>
 
@@ -166,17 +178,16 @@
 
 <!-- ============ 3. WHAT KIND OF ROBOT IT IS ============ -->
 <section class="fsec kind" id="kind">
-  <div class="fin split">
+  <!-- two points, side by side, no picture -->
+  <div class="fin">
     <div>
       <span class="kicker">The robot</span>
       <h2>Yours alone. <mark>No two are ever the same.</mark></h2>
       <dl class="principles">
         <div><dt>Real hardware</dt><dd>No toys. No shortcuts. Every component is the same technology used by researchers and engineers. Not simplified, not simulated. And when the course ends, the hardware is yours to repurpose for whatever comes next.</dd></div>
         <div><dt>Your own robot</dt><dd>Every design choice, experiment and extension makes your NB3 diverge from every other. It is not a standardised kit with a fixed outcome. It becomes a unique expression of your understanding.</dd></div>
-        <div><dt>Built like a brain</dt><dd>The NB3 mirrors the structure of a vertebrate nervous system: spine, hindbrain, midbrain, forebrain. As you build it, you are growing an artificial brain, layer by layer.</dd></div>
       </dl>
     </div>
-    <img src="/image/Hardware/Robot_Collage.webp" alt="Participants holding the robots they built, each one different" width="1080" height="1080" loading="lazy">
   </div>
 </section>
 
