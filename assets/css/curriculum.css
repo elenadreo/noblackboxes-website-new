@@ -4,46 +4,107 @@
     colours, fonts, buttons, the top bar and the footer from site.css)
 
    Contents
-   1. Page header: short, so the list shows on the first screen
-   2. The list of 28 topics: five parts, one row per topic
-   3. Why it is taught this way
-   4. Two topics in depth
-   5. Phones and small screens
+   1. Page header
+   2. How we teach
+   3. All 28 topics: the table of boxes and the text of the open one
+   4. One topic in depth
+   5. What you can do at the end
+   6. Phones and small screens
    ============================================================ */
 
 /* 1. Page header ------------------------------------------- */
-.currhero .pageheroin{padding-top:44px;padding-bottom:44px}
+/* the height of the black header: space above the title and below it */
+.currhero .pageheroin{padding-top:84px;padding-bottom:104px}
 .currhero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px;max-width:none}
 /* the yellow line under the title */
 .pagehero .herosub{margin-top:12px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
 
-/* 2. The list of 28 topics --------------------------------- */
-#all{padding-top:56px}
+/* the four facts under the title, in one row */
+.facts{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
+.facts li{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk);border:1px solid #55544f;padding:7px 12px}
+
+/* 2. What you learn, and what you can do at the end --------- */
+.build .split{align-items:start}
+.links{margin-top:22px!important}
+/* the photograph of the finished robot: white background, thin outline */
+.robotphoto{width:100%;height:auto;background:#fff;border:1px solid var(--ink)}
+/* the small line under the Order button */
+.smallprint{margin-top:22px!important;font-size:15px!important;color:#b5b3ac;max-width:560px}
+/* the white box with the four lines */
+.cando{background:#fff;border:1px solid var(--ink);border-top:3px solid var(--ink);padding:28px 32px 30px}
+.cando h3{font-size:22px}
+.cando ul{list-style:none;margin:18px 0 0;padding:0}
+/* each line starts with a small yellow square */
+.cando li{position:relative;padding:14px 0 14px 28px;border-top:1px solid var(--line);font-size:17px;line-height:1.45}
+.cando li::before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;background:var(--yellow);border:1.5px solid var(--ink)}
+
+/* 2. How we teach: four rows, "Usually" on the left and "With us" on the right */
+.versus{margin-top:40px;border-top:2px solid var(--ink)}
+.vhead,.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:0 40px}
+.vhead span{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 0;color:var(--soft)}
+.vhead span+span{color:var(--ink)}
+.vrow{border-top:1px solid var(--line);padding:22px 0;align-items:baseline}
+/* the left side: a cross in a small box, then the words, in grey */
+.vrow .old{position:relative;margin:0;padding-left:34px;font-family:var(--mono);font-size:17px;line-height:1.4;color:var(--soft)}
+.vrow .old::before{content:"\00d7";position:absolute;left:0;top:1px;width:20px;height:20px;border:1.5px solid var(--soft);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+/* the right side: a yellow bar, a heading and one short text */
+.vrow .new{border-left:4px solid var(--yellow);padding-left:20px}
+.vrow h3{font-size:22px}
+.vrow .new p{margin-top:8px;font-size:17px;line-height:1.5;max-width:640px}
+.teach a{color:inherit;font-weight:600;text-underline-offset:3px}
+/* the video of a lesson, under the Transistors box (used once the video exists) */
+.lessonvideo{margin-top:28px;aspect-ratio:16/9;border:1px solid var(--ink);background:#000}
+.lessonvideo iframe{width:100%;height:100%;border:0;display:block}
+/* the last section has two paragraphs: a little room between them */
+#start .lead+.lead{margin-top:16px}
+
+/* 3. All 28 topics: the table of boxes ---------------------- */
+#all{border-top:1px solid var(--ink)}
 #all h2{max-width:none}
-.jump{margin-top:28px}
-/* each part starts with its name and a thick line */
-.part{margin-top:56px;scroll-margin-top:24px}
-.part>h3{font-size:26px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
-.part>h3 .tag{display:block;margin-bottom:8px;color:var(--ink)}
-/* one row per topic: name | the technology | in your brain */
-.cols,.topic{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);gap:8px 36px}
-/* the small column titles above the rows */
-.cols{padding:12px 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.topic{padding:16px 0;border-top:1px solid var(--line);align-items:start}
-.cols + .topic{border-top:1px solid var(--ink)}
-.topic .what b{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--soft);margin-right:10px}
-.topic .what h4{display:inline;font-size:19px}
-.topic .what span{display:block;margin-top:3px;font-family:var(--mono);font-size:12px;line-height:1.45;color:#3d3c39}
-.topic p{font-size:16px!important;line-height:1.5;margin:0!important;max-width:none!important}
-/* the brain column: a yellow bar on its left marks it as the twin */
-.topic .brain{padding-left:14px;border-left:3px solid var(--yellow)}
-#all .cta{margin-top:48px}
+/* the table: seven boxes to a row */
+.boxgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:44px}
+/* one box: its number above its name */
+.cbox{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:96px;padding:12px 12px 11px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);text-align:left;cursor:pointer;font:inherit;
+  /* the flight: each box starts a little after the one before it (--i is its place, 0 to 27) */
+  transform-origin:0 0;transition:transform 1.1s cubic-bezier(.2,.85,.25,1) calc(var(--i)*32ms),background .2s,color .2s}
+.cbox b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--soft)}
+.cbox span{font-family:var(--mono);font-weight:700;font-size:14px;line-height:1.2;letter-spacing:-.02em}
+.cbox b,.cbox span{transition:opacity .4s .5s}
+/* five boxes are black, as in the logo */
+.cbox.dk{background:var(--ink);color:#fff}
+.cbox.dk b{color:#b5b3ac}
+.cbox:hover{background:#fffbe0}
+.cbox.dk:hover{background:#3a3a38}
+/* the open box is yellow */
+.cbox.on,.cbox.dk.on{background:var(--yellow);color:var(--ink)}
+.cbox.on b{color:var(--ink)}
+.cbox:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* while the boxes form the brain, their numbers and names are hidden */
+.boxgrid.asbrain .cbox b,.boxgrid.asbrain .cbox span{opacity:0;transition:none}
+.boxgrid.asbrain .cbox{pointer-events:none}
+/* "jump" switches the movement off for an instant, so the brain appears without flying in */
+.boxgrid.jump .cbox{transition:none}
+.again{margin-top:14px;padding:0;border:0;background:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.again:hover{color:var(--ink)}
 
-/* 3. Why it is taught this way ----------------------------- */
-.why{border-top:1px solid var(--ink)}
-.why h3{font-size:21px}
+/* the text of the open box, under the table: number and name on the left, what it is on the right */
+.topicinfos{margin-top:28px}
+.topicinfo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:8px 40px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+/* the texts the script has closed stay hidden (display:grid above would otherwise show them) */
+.topicinfo[hidden]{display:none}
+/* once the script runs, only the open one is shown, in a white box */
+.topicinfos.one .topicinfo{background:#fff;border:1px solid var(--ink);border-top:3px solid var(--ink);padding:26px 30px 28px}
+.topicinfo h3{font-size:28px}
+.topicinfo h3 b{font-weight:400;color:var(--soft)}
+.topicinfo .kind{display:block;font-family:var(--mono);font-weight:700;font-size:14px}
+.topicinfo p{font-size:18px!important;line-height:1.5;margin:6px 0 0!important;max-width:none!important}
+.more{margin-top:20px!important}
 
-/* 4. Two topics in depth ----------------------------------- */
+/* 4. One topic in depth -------------------------------------- */
+.inside{border-top:1px solid var(--ink)}
+#end{border-top:1px solid var(--ink)}
+
+/* the white box of the topic -------------------------------- */
 /* a white box per topic, split in two: the explanation, then the pair, the task and a closing thought */
 .deep{margin-top:44px;background:#fff;border:1px solid var(--ink);border-top:3px solid var(--ink);padding:34px 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 56px;align-items:start}
 .deep .tag{color:var(--ink);font-weight:700}
@@ -66,15 +127,22 @@
   .deep{grid-template-columns:1fr;padding:26px 24px 28px}
 }
 @media (max-width:820px){
-  .currhero .pageheroin{padding-top:26px;padding-bottom:28px}
+  .currhero .pageheroin{padding-top:48px;padding-bottom:64px}
   .currhero h1{font-size:28px;line-height:1.12;margin-top:12px}
+  .currhero h1 br{display:none}   /* on a phone the title wraps by itself */
   .pagehero .herosub{font-size:16px}
-  #all{padding-top:32px}
-  /* on a phone each topic is stacked: name, then the technology, then the brain */
-  .cols{display:none}
-  .topic{grid-template-columns:1fr;gap:8px;padding:18px 0}
-  .part>h3 + .cols + .topic{border-top:0}
-  .part>h3{font-size:22px}
+  /* on a phone the two sides of a row are stacked, and the "Usually / With us" line is not needed */
+  .vhead{display:none}
+  .vrow{grid-template-columns:1fr;gap:12px;padding:20px 0}
+  .vrow h3{font-size:20px}
+  /* on a phone: four boxes to a row, and the text of the open box is stacked */
+  .boxgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:32px}
+  .cbox{height:68px;padding:8px 7px 7px}
+  .cbox b{font-size:10px}
+  .cbox span{font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:0}
+  .topicinfo{grid-template-columns:1fr;gap:12px}
+  .topicinfos.one .topicinfo{padding:20px 18px 22px}
+  .topicinfo h3{font-size:24px}
   .pair{grid-template-columns:1fr}
   .pair>div + div{border-left:0;border-top:1px solid var(--ink)}
 }
