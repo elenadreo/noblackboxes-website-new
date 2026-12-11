@@ -29,4 +29,36 @@
   /* a click anywhere else, or the Escape key, closes any open list */
   document.addEventListener('click', function (e) { if (!e.target.closest('.group')) closeAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); if (document.activeElement) document.activeElement.blur(); } });
+
+  /* 3. Phones only: the top bar comes back when you scroll up.
+        Reading down, the bar scrolls away as usual. As soon as you scroll up a little,
+        it slides in at the top of the screen, so the menu is always one small swipe away.
+        Back at the top of the page, it returns to its normal place. */
+  var bar = document.querySelector('header.bar');
+  var phone = window.matchMedia('(max-width:820px)');
+  if (bar) {
+    /* an empty block that keeps the bar's space while the bar floats, so the page does not jump */
+    var space = document.createElement('div');
+    space.className = 'barspace';
+    bar.parentNode.insertBefore(space, bar);
+    var lastY = window.scrollY, ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.scrollY, h = bar.offsetHeight;
+      if (!phone.matches || menu.classList.contains('open')) { lastY = y; return; }
+      if (y <= 0 || (y < h && !bar.classList.contains('float'))) {
+        /* at the top: the bar sits in its normal place */
+        bar.classList.remove('float', 'shown'); space.style.height = '0px';
+        document.body.classList.remove('barshown');
+      } else if (y > h) {
+        if (!bar.classList.contains('float')) { space.style.height = h + 'px'; bar.classList.add('float'); }
+        var up = y < lastY - 4, down = y > lastY + 4;
+        if (up) { bar.classList.add('shown'); document.body.classList.add('barshown'); }
+        if (down) { bar.classList.remove('shown'); document.body.classList.remove('barshown'); }
+      }
+      if (Math.abs(y - lastY) > 4) lastY = y;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    phone.addEventListener('change', function () { bar.classList.remove('float', 'shown'); space.style.height = '0px'; document.body.classList.remove('barshown'); });
+  }
 })();
