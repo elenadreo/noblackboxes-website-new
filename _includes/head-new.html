@@ -2,12 +2,15 @@
      Edit here once and every new-design page updates.
      (Pages still on the old design use head.html.) -->
 
-<!-- PREVIEW SITE ONLY. This line asks Google and other search engines not to list the test site.
-     DELETE this line on launch day. -->
-<meta name="robots" content="noindex, nofollow">
+<!-- Google tag (gtag.js): counts visitors, the same block as on the old site -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LHWV7992HH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
-<!-- Google Analytics is switched OFF on the preview site, so test visits are not counted as real visitors.
-     On launch day, copy the "Google tag" block from head.html to here. -->
+  gtag('config', 'G-LHWV7992HH');
+</script>
 
 <!-- Fonts: Space Mono for headings, labels and buttons; Inter for reading text -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
